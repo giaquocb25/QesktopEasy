@@ -1,0 +1,240 @@
+<Window x:Class="SimpleFences.App.Views.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        xmlns:views="clr-namespace:SimpleFences.App.Views"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance views:OnboardingViewModel}"
+        Title="{l:Tr Onboarding_Title}" Width="680" Height="600" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <!-- A selectable card (radio button) used for the graphics level and the box colours -->
+        <Style x:Key="ChoiceCard" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" CornerRadius="8" BorderThickness="2" Padding="16,12"
+                                Background="{DynamicResource SF.CardBackground}" BorderBrush="{DynamicResource SF.CardBorder}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource SF.ControlBorder}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource SF.Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource SF.AccentHover}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StepTitle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource SF.DisplayFont}" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="StepText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,8,0,18" />
+            <Setter Property="Foreground" Value="{DynamicResource SF.TextSecondary}" />
+        </Style>
+        <Style x:Key="Point" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="32,26,32,12">
+            <!-- 1. Welcome -->
+            <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsToVis}, ConverterParameter=0}">
+                <TextBlock Style="{StaticResource StepTitle}" Text="{l:Tr Onboarding_IntroTitle}" />
+                <TextBlock Style="{StaticResource StepText}" Text="{l:Tr Onboarding_IntroText}" />
+                <Border Style="{StaticResource SF.Card}">
+                    <StackPanel>
+                        <DockPanel Margin="0,2,0,10">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE8A9;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_IntroPoint1}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE945;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_IntroPoint2}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,2">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE72E;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_IntroPoint3}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <DockPanel Margin="0,16,0,0">
+                    <TextBlock Text="&#xE774;" FontFamily="{StaticResource SF.IconFont}" FontSize="16" VerticalAlignment="Center" Margin="2,0,12,0" />
+                    <ComboBox Width="220" HorizontalAlignment="Left" ItemsSource="{Binding LanguageOptions}" DisplayMemberPath="Label"
+                              SelectedValuePath="Value" SelectedValue="{Binding Language}" AutomationProperties.Name="Language" />
+                </DockPanel>
+            </StackPanel>
+
+            <!-- 2. Graphics level -->
+            <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsToVis}, ConverterParameter=1}">
+                <TextBlock Style="{StaticResource StepTitle}" Text="{l:Tr Onboarding_GraphicsTitle}" />
+                <TextBlock Style="{StaticResource StepText}" Text="{l:Tr Onboarding_GraphicsText}" />
+                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Preset"
+                             IsChecked="{Binding Preset, Converter={StaticResource EqualsConv}, ConverterParameter=Low}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{l:Tr Graphics_Low}" FontSize="15" FontWeight="SemiBold" />
+                            <Border Margin="10,0,0,0" CornerRadius="4" Padding="6,1" Background="{DynamicResource SF.Accent}"
+                                    Visibility="{Binding RecommendedPreset, Converter={StaticResource EqualsToVis}, ConverterParameter=Low}">
+                                <TextBlock Text="{l:Tr Onboarding_Recommended}" FontSize="11" Foreground="{DynamicResource SF.OnAccent}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding LowDescription}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Preset"
+                             IsChecked="{Binding Preset, Converter={StaticResource EqualsConv}, ConverterParameter=Medium}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{l:Tr Graphics_Medium}" FontSize="15" FontWeight="SemiBold" />
+                            <Border Margin="10,0,0,0" CornerRadius="4" Padding="6,1" Background="{DynamicResource SF.Accent}"
+                                    Visibility="{Binding RecommendedPreset, Converter={StaticResource EqualsToVis}, ConverterParameter=Medium}">
+                                <TextBlock Text="{l:Tr Onboarding_Recommended}" FontSize="11" Foreground="{DynamicResource SF.OnAccent}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding MediumDescription}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Preset"
+                             IsChecked="{Binding Preset, Converter={StaticResource EqualsConv}, ConverterParameter=High}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{l:Tr Graphics_High}" FontSize="15" FontWeight="SemiBold" />
+                            <Border Margin="10,0,0,0" CornerRadius="4" Padding="6,1" Background="{DynamicResource SF.Accent}"
+                                    Visibility="{Binding RecommendedPreset, Converter={StaticResource EqualsToVis}, ConverterParameter=High}">
+                                <TextBlock Text="{l:Tr Onboarding_Recommended}" FontSize="11" Foreground="{DynamicResource SF.OnAccent}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding HighDescription}" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+                    </StackPanel>
+                </RadioButton>
+                <Button Style="{StaticResource SF.SubtleButton}" HorizontalAlignment="Left" Content="{l:Tr Onboarding_UseRecommended}"
+                        Command="{Binding UseRecommendedCommand}" />
+            </StackPanel>
+
+            <!-- 3. Box colours -->
+            <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsToVis}, ConverterParameter=2}">
+                <TextBlock Style="{StaticResource StepTitle}" Text="{l:Tr Onboarding_ThemeTitle}" />
+                <TextBlock Style="{StaticResource StepText}" Text="{l:Tr Onboarding_ThemeText}" />
+                <UniformGrid Columns="3">
+                    <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Theme" Margin="0,0,8,0"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=Dark}">
+                        <StackPanel>
+                            <Border Height="80" CornerRadius="8" Background="#1E1F24" BorderBrush="#33FFFFFF" BorderThickness="1">
+                                <TextBlock Text="{l:Tr Onboarding_BoxApps}" Foreground="White" Margin="10,8" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Text="{l:Tr Theme_Dark}" Margin="0,8,0,0" FontSize="14" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Theme" Margin="4,0,4,0"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=Light}">
+                        <StackPanel>
+                            <Border Height="80" CornerRadius="8" Background="#F3F4F6" BorderBrush="#22000000" BorderThickness="1">
+                                <TextBlock Text="{l:Tr Onboarding_BoxApps}" Foreground="#1A1A1A" Margin="10,8" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Text="{l:Tr Theme_Light}" Margin="0,8,0,0" FontSize="14" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Theme" Margin="8,0,0,0"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=System}">
+                        <StackPanel>
+                            <Grid Height="80">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <Border CornerRadius="8,0,0,8" Background="#1E1F24" />
+                                <Border Grid.Column="1" CornerRadius="0,8,8,0" Background="#F3F4F6" />
+                            </Grid>
+                            <TextBlock Text="{l:Tr Theme_System}" Margin="0,8,0,0" FontSize="14" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </UniformGrid>
+            </StackPanel>
+
+            <!-- 4. Starter boxes -->
+            <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsToVis}, ConverterParameter=3}">
+                <TextBlock Style="{StaticResource StepTitle}" Text="{l:Tr Onboarding_BoxesTitle}" />
+                <TextBlock Style="{StaticResource StepText}" Text="{l:Tr Onboarding_BoxesText}" />
+                <Border Style="{StaticResource SF.Card}">
+                    <ItemsControl ItemsSource="{Binding StarterBoxes}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type views:StarterBox}">
+                                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,4" FontSize="14" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                <CheckBox Content="{l:Tr Onboarding_DrawAfter}" IsChecked="{Binding DrawAfter}" Margin="2,12,0,0" />
+            </StackPanel>
+
+            <!-- 5. How to use + startup -->
+            <StackPanel Visibility="{Binding Step, Converter={StaticResource EqualsToVis}, ConverterParameter=4}">
+                <TextBlock Style="{StaticResource StepTitle}" Text="{l:Tr Onboarding_HowTitle}" />
+                <Border Style="{StaticResource SF.Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,2,0,10">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7C9;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_HowDrag}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE8E5;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_HowOpen}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7C2;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{l:Tr Onboarding_HowMove}" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,2">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE765;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,14,0" />
+                            <TextBlock Style="{StaticResource Point}" Text="{Binding HowKeys}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <CheckBox Content="{l:Tr Onboarding_StartWithWindows}" IsChecked="{Binding StartWithWindows}" Margin="2,16,0,8" />
+                <CheckBox Content="{l:Tr Onboarding_DesktopMenu}" IsChecked="{Binding DesktopMenu}" Margin="2,0,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource SF.CardBackground}" BorderBrush="{DynamicResource SF.CardBorder}"
+                BorderThickness="0,1,0,0" Padding="32,14">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Style="{StaticResource SF.SubtleButton}" Content="{l:Tr Onboarding_Skip}"
+                        Command="{Binding SkipCommand}" />
+                <TextBlock DockPanel.Dock="Left" Text="{Binding StepText}" VerticalAlignment="Center" Margin="16,0,0,0"
+                           Foreground="{DynamicResource SF.TextTertiary}" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource SF.Button}" Content="{l:Tr Onboarding_Back}" Command="{Binding BackCommand}"
+                            Margin="0,0,8,0" Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVis}}" />
+                    <Button Style="{StaticResource SF.PrimaryButton}" Content="{Binding NextText}" Command="{Binding NextCommand}"
+                            IsDefault="True" MinWidth="120" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

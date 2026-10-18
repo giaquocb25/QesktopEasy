@@ -1,0 +1,27 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.DataPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Data}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Data_Subtitle}" />
+
+        <s:SettingCard Title="{l:Tr Backup_StorageFolder}" Description="{Binding StorageFolderPath}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Common_OpenFolder}" Command="{Binding OpenStorageFolderCommand}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Backup_DataFolder}" Description="{Binding DataFolderPath}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Common_OpenFolder}" Command="{Binding OpenDataFolderCommand}" />
+        </s:SettingCard>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Data_ResetSection}" />
+        <s:SettingCard Title="{l:Tr Backup_ResetEverything}" Description="{l:Tr Backup_ResetEverythingDesc}">
+            <Button Style="{StaticResource SF.DangerButton}" Content="{l:Tr Backup_ResetEverythingButton}" Command="{Binding ResetEverythingCommand}" />
+        </s:SettingCard>
+    </StackPanel>
+</UserControl>

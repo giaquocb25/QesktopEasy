@@ -1,0 +1,49 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.StartupPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Startup}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Startup_Subtitle}" />
+
+        <s:SettingCard Title="{l:Tr Backup_StartWithWindows}" Description="{l:Tr Backup_StartWithWindowsDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding StartWithWindows}" />
+        </s:SettingCard>
+
+        <!-- What "running in the background" means, in plain words -->
+        <Border Style="{StaticResource SF.Card}">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE9F5;" Foreground="{DynamicResource SF.Accent}" Margin="0,2,14,0" VerticalAlignment="Top" />
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Startup_BackgroundTitle}" />
+                    <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Startup_BackgroundText}" TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <s:SettingCard Title="{l:Tr Startup_Install}" Description="{Binding InstallStatusText}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Startup_InstallButton}" Command="{Binding InstallToThisPcCommand}"
+                    Visibility="{Binding CanInstall, Converter={StaticResource BoolToVis}}" />
+        </s:SettingCard>
+
+        <s:SettingCard Title="{l:Tr Update_SettingTitle}" Description="{l:Tr Update_SettingDesc}" IsEnabled="{Binding UpdatesConfigured}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding CheckForUpdates}" AutomationProperties.Name="{l:Tr Update_SettingTitle}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Update_CheckNowTitle}" Description="{Binding UpdateStatusText}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Update_CheckNow}" Command="{Binding CheckUpdatesNowCommand}" />
+        </s:SettingCard>
+
+        <s:SettingCard Title="{l:Tr Startup_Onboarding}" Description="{l:Tr Startup_OnboardingDesc}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Startup_OnboardingButton}" Command="{Binding RunOnboardingCommand}" />
+        </s:SettingCard>
+
+        <Button Style="{StaticResource SF.Button}" HorizontalAlignment="Left" Margin="0,22,0,0"
+                Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Startup" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,66 @@
+# Publishing a new version = pushing a tag:  git tag v0.9.1 && git push origin v0.9.1
+# GitHub then builds, tests and publishes a Release with the two zips and SHA256SUMS.txt.
+# Installed copies of Qesktop Easy look at the latest Release every 2 weeks (UpdateService).
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # create the Release and upload its files
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Version from tag
+        id: v
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must look like v1.2.3, got ${{ github.ref_name }}" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test tests/SimpleFences.Tests/SimpleFences.Tests.csproj -c Release -p:Version=${{ steps.v.outputs.version }}
+
+      - name: Publish and package
+        shell: pwsh
+        run: |
+          $v = '${{ steps.v.outputs.version }}'
+          $sc = "artifacts/QesktopEasy-$v-win-x64"
+          $fd = "artifacts/QesktopEasy-$v-win-x64-framework-dependent"
+          dotnet publish src/SimpleFences.App/SimpleFences.App.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false `
+            -p:PublishReadyToRun=true -p:DebugType=none -p:Version=$v -o $sc
+          dotnet publish src/SimpleFences.App/SimpleFences.App.csproj -c Release -r win-x64 --self-contained false `
+            -p:DebugType=none -p:Version=$v -o $fd
+          foreach ($dir in $sc, $fd) {
+            if (-not (Test-Path "$dir/app-files.txt")) { throw "app-files.txt missing in $dir" }
+            Copy-Item README.md $dir
+            Compress-Archive -Path $dir -DestinationPath "$dir.zip" -CompressionLevel Optimal
+          }
+          $lines = Get-ChildItem artifacts -Filter *.zip | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
+          [IO.File]::WriteAllLines("artifacts/SHA256SUMS.txt", $lines)
+          Get-Content artifacts/SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = '${{ steps.v.outputs.version }}'
+          $notes = "docs/release-notes/$v.md"
+          $files = @("artifacts/QesktopEasy-$v-win-x64.zip", "artifacts/QesktopEasy-$v-win-x64-framework-dependent.zip", 'artifacts/SHA256SUMS.txt')
+          if (Test-Path $notes) {
+            gh release create '${{ github.ref_name }}' @files --title "Qesktop Easy $v" --notes-file $notes
+          } else {
+            gh release create '${{ github.ref_name }}' @files --title "Qesktop Easy $v" --generate-notes
+          }

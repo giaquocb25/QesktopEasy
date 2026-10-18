@@ -1,0 +1,212 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.AppearancePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:views="clr-namespace:SimpleFences.App.Views"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Appearance}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Appearance_Subtitle}" />
+
+        <!-- Language first, labelled in both languages so it can always be found -->
+        <Border Style="{StaticResource SF.Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE774;" FontFamily="{StaticResource SF.IconFont}" FontSize="18" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="{DynamicResource SF.TextPrimary}" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Appearance_Language}" />
+                    <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Appearance_LanguageDesc}" />
+                </StackPanel>
+                <ComboBox Grid.Column="2" MinWidth="200" ItemsSource="{Binding LanguageOptions}" DisplayMemberPath="Label"
+                          SelectedValuePath="Value" SelectedValue="{Binding Language}" AutomationProperties.Name="Language" />
+            </Grid>
+        </Border>
+
+        <!-- Graphics level: plain words, the effect of each level described; fine-tuning folded away -->
+        <Border Style="{StaticResource SF.Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Graphics_Preset}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Graphics_PresetHint}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <RadioButton Style="{StaticResource SF.Segment}" GroupName="Graphics" Content="{l:Tr Graphics_Low}"
+                                     IsChecked="{Binding GraphicsPreset, Converter={StaticResource EqualsConv}, ConverterParameter=Low}" />
+                        <RadioButton Style="{StaticResource SF.Segment}" GroupName="Graphics" Content="{l:Tr Graphics_Medium}"
+                                     IsChecked="{Binding GraphicsPreset, Converter={StaticResource EqualsConv}, ConverterParameter=Medium}" />
+                        <RadioButton Style="{StaticResource SF.Segment}" GroupName="Graphics" Content="{l:Tr Graphics_High}"
+                                     IsChecked="{Binding GraphicsPreset, Converter={StaticResource EqualsConv}, ConverterParameter=High}" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Style="{StaticResource SF.RowDescription}" Margin="0,10,0,0" TextWrapping="Wrap" Text="{Binding GraphicsPresetDescription}" />
+                <TextBlock Style="{StaticResource SF.RowDescription}" Margin="0,4,0,0" TextWrapping="Wrap" Text="{Binding GraphicsStatus}" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource SF.Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Graphics_Recommended}" />
+                    <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Graphics_RecommendedDesc}" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource SF.Button}" Content="{l:Tr Graphics_RecommendedButton}"
+                        Command="{Binding UseRecommendedGraphicsCommand}" />
+            </Grid>
+        </Border>
+        <s:SettingCard Title="{l:Tr Laptop_Title}" Description="{l:Tr Laptop_Desc}">
+            <ComboBox MinWidth="220" ItemsSource="{Binding LaptopModeOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding LaptopMode}" AutomationProperties.Name="{l:Tr Laptop_Title}" />
+        </s:SettingCard>
+        <Expander Header="{l:Tr Graphics_More}" Margin="0,4,0,12">
+            <StackPanel Margin="0,10,0,0">
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Graphics_ReduceAnimations}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Graphics_ReduceAnimationsDesc}" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ReduceAnimations}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Graphics_ReduceTransparency}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Graphics_ReduceTransparencyDesc}" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ReduceTransparency}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Graphics_ReduceOnBattery}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Graphics_ReduceOnBatteryDesc}" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ReduceEffectsOnBattery}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Expander>
+
+        <!-- Live preview on a wallpaper-like background so transparency is visible -->
+        <Border CornerRadius="8" Height="260" Margin="0,0,0,12" ClipToBounds="True">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#2D4A7A" Offset="0" />
+                    <GradientStop Color="#6A4C93" Offset="0.5" />
+                    <GradientStop Color="#E07A5F" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <TextBlock Text="{l:Tr Appearance_Preview}" Foreground="#CCFFFFFF" FontSize="12" Margin="14,10" />
+                <views:BoxView DataContext="{Binding Preview}" Width="360" Height="200" IsHitTestVisible="False"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource SF.Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Appearance_Theme}" />
+                    <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Appearance_ThemeDesc}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton Style="{StaticResource SF.Segment}" GroupName="Theme" Content="{l:Tr Theme_Dark}"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=Dark}" />
+                    <RadioButton Style="{StaticResource SF.Segment}" GroupName="Theme" Content="{l:Tr Theme_Light}"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=Light}" />
+                    <RadioButton Style="{StaticResource SF.Segment}" GroupName="Theme" Content="{l:Tr Theme_System}"
+                                 IsChecked="{Binding Theme, Converter={StaticResource EqualsConv}, ConverterParameter=System}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Appearance_ColorsSection}" />
+        <views:StyleControls DataContext="{Binding DefaultStyle}" ShowAppearance="True" ShowIconLayout="False" />
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Layout_IconsSection}" />
+        <views:StyleControls DataContext="{Binding DefaultStyle}" ShowAppearance="False" ShowIconLayout="True" />
+
+        <Expander Header="{l:Tr Common_Advanced}" Margin="0,18,0,0">
+            <StackPanel Margin="0,10,0,0">
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Appearance_Arrows}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Appearance_ArrowsDesc}" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ShowShortcutArrows}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Appearance_Thumbnails}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Appearance_ThumbnailsDesc}" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ShowThumbnails}" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource SF.Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Appearance_ApplyAll}" />
+                            <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Appearance_ApplyAllDesc}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource SF.Button}" Content="{l:Tr Appearance_ApplyAllButton}"
+                                Command="{Binding ApplyStyleToAllCommand}" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Expander>
+
+        <Button Style="{StaticResource SF.Button}" HorizontalAlignment="Left" Margin="0,22,0,0"
+                Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Appearance" />
+    </StackPanel>
+</UserControl>

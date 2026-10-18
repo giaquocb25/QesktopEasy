@@ -1,0 +1,117 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.BoxesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Boxes}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Boxes_Subtitle}" />
+
+        <s:SettingCard Title="{l:Tr Behavior_OpenWith}">
+            <ComboBox MinWidth="200" ItemsSource="{Binding OpenOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding OpenWithSingleClick}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Behavior_TitleDoubleClick}" Description="{l:Tr Behavior_TitleDoubleClickDesc}">
+            <ComboBox MinWidth="200" ItemsSource="{Binding TitleDoubleClickOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding TitleDoubleClick}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Behavior_HoverExpand}" Description="{l:Tr Behavior_HoverExpandDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ExpandCollapsedOnHover}" />
+        </s:SettingCard>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Behavior_DragSection}" />
+        <s:SettingCard Title="{l:Tr Behavior_HideOnDesktop}" Description="{l:Tr Behavior_HideOnDesktopDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding HideOnDesktop}" />
+        </s:SettingCard>
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4" Background="{DynamicResource SF.WarningBackground}"
+                Visibility="{Binding ShowHiddenItemsWarning, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7BA;" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <TextBlock Text="{l:Tr Behavior_HiddenItemsVisibleWarning}" TextWrapping="Wrap" FontSize="13" />
+            </DockPanel>
+        </Border>
+        <s:SettingCard Title="{l:Tr Behavior_DropFromDesktop}" Description="{l:Tr Behavior_DropFromDesktopDesc}"
+                       IsEnabled="{Binding HideOnDesktop, Converter={StaticResource InverseBool}}">
+            <ComboBox MinWidth="240" ItemsSource="{Binding DropOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding DesktopDropAction}" />
+        </s:SettingCard>
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE946;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <TextBlock Text="{l:Tr Behavior_ExternalNote}" TextWrapping="Wrap" FontSize="13" />
+            </DockPanel>
+        </Border>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Boxes_ArrangeSection}" />
+        <s:SettingCard Title="{l:Tr Layout_Sort}" Description="{l:Tr Layout_SortDesc}">
+            <StackPanel Orientation="Horizontal">
+                <ComboBox MinWidth="170" ItemsSource="{Binding SortOptions}" DisplayMemberPath="Label"
+                          SelectedValuePath="Value" SelectedValue="{Binding DefaultSortField}" />
+                <CheckBox Content="{l:Tr Layout_SortDescending}" Margin="16,0,0,0" VerticalAlignment="Center"
+                          IsChecked="{Binding DefaultSortDescending}" />
+            </StackPanel>
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Layout_SnapGrid}" Description="{l:Tr Layout_SnapGridDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding SnapToGrid}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Layout_SnapEdges}" Description="{l:Tr Layout_SnapEdgesDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding SnapToEdges}" />
+        </s:SettingCard>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Boxes_AutomationSection}" />
+        <s:SettingCard Title="{l:Tr Boxes_SmartSuggestions}" Description="{l:Tr Boxes_SmartSuggestionsDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding SmartSuggestions}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Boxes_Cleanup}" Description="{l:Tr Boxes_CleanupDesc}">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Boxes_CleanupButton}" Command="{Binding RunCleanupCommand}" Margin="0,0,8,0" />
+                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Boxes_CleanupUndo}" Command="{Binding UndoCleanupCommand}"
+                        IsEnabled="{Binding CanUndoCleanup}" />
+            </StackPanel>
+        </s:SettingCard>
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE708;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <TextBlock Text="{l:Tr Boxes_FocusInfo}" TextWrapping="Wrap" FontSize="13" />
+            </DockPanel>
+        </Border>
+
+        <Expander Header="{l:Tr Common_Advanced}" Margin="0,18,0,0">
+            <StackPanel Margin="0,10,0,0">
+                <s:SettingCard Title="{l:Tr Behavior_BulkConfirm}" Description="{l:Tr Behavior_BulkConfirmDesc}">
+                    <DockPanel Width="260">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding ConfirmBulkThreshold}" />
+                        <Slider Minimum="1" Maximum="50" Value="{Binding ConfirmBulkThreshold}" IsSnapToTickEnabled="True" TickFrequency="1" />
+                    </DockPanel>
+                </s:SettingCard>
+                <s:SettingCard Title="{l:Tr Layout_GridSize}" IsEnabled="{Binding SnapToGrid}">
+                    <DockPanel Width="260">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding GridSize, StringFormat={}{0:0} px}" />
+                        <Slider Minimum="4" Maximum="64" Value="{Binding GridSize}" IsSnapToTickEnabled="True" TickFrequency="4" />
+                    </DockPanel>
+                </s:SettingCard>
+                <s:SettingCard Title="{l:Tr Layout_SnapDistance}" IsEnabled="{Binding SnapToEdges}">
+                    <DockPanel Width="260">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding SnapDistance, StringFormat={}{0:0} px}" />
+                        <Slider Minimum="0" Maximum="48" Value="{Binding SnapDistance}" IsSnapToTickEnabled="True" TickFrequency="2" />
+                    </DockPanel>
+                </s:SettingCard>
+                <s:SettingCard Title="{l:Tr Layout_BringOnScreen}" Description="{l:Tr Layout_BringOnScreenDesc}">
+                    <Button Style="{StaticResource SF.Button}" Content="{l:Tr Layout_BringOnScreenButton}"
+                            Command="{Binding BringBoxesOnScreenCommand}" />
+                </s:SettingCard>
+            </StackPanel>
+        </Expander>
+
+        <Button Style="{StaticResource SF.Button}" HorizontalAlignment="Left" Margin="0,22,0,0"
+                Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Boxes" />
+    </StackPanel>
+</UserControl>

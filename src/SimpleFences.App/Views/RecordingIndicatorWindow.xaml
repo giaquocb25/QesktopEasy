@@ -1,0 +1,36 @@
+<Window x:Class="SimpleFences.App.Views.RecordingIndicatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Title="{l:Tr Record_IndicatorTitle}" Width="330" Height="46"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" WindowStartupLocation="Manual"
+        FontFamily="{StaticResource SF.TextFont}">
+    <Border CornerRadius="23" Background="#F21F1F1F" BorderBrush="#66FFFFFF" BorderThickness="1" Padding="16,0,6,0">
+        <DockPanel VerticalAlignment="Center">
+            <Button x:Name="StopButton" DockPanel.Dock="Right" Click="Stop_Click" MinHeight="0" Padding="12,5" Cursor="Hand"
+                    Background="#E81123" Foreground="White" BorderThickness="0"
+                    ToolTip="{l:Tr Record_Stop}" AutomationProperties.Name="{l:Tr Record_Stop}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="16" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#F1404F" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE71A;" FontFamily="{StaticResource SF.IconFont}" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock Text="{l:Tr Record_Stop}" FontSize="13" FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Ellipse x:Name="Dot" Width="12" Height="12" Fill="#FF3B30" VerticalAlignment="Center" />
+            <TextBlock x:Name="StatusText" Foreground="White" FontSize="13.5" Margin="10,0,8,0" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+    </Border>
+</Window>

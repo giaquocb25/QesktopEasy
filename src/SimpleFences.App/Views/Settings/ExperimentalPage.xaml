@@ -1,0 +1,39 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.ExperimentalPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Experimental}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Experimental_Subtitle}" />
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Experimental_RecordSection}" />
+        <s:SettingCard Title="{l:Tr Experimental_Fps}" Description="{l:Tr Experimental_FpsDesc}">
+            <ComboBox MinWidth="220" ItemsSource="{Binding FrameRateOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding RecordingFrameRate}" AutomationProperties.Name="{l:Tr Experimental_Fps}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Experimental_Hardware}" Description="{l:Tr Experimental_HardwareDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding HardwareVideoEncoding}" AutomationProperties.Name="{l:Tr Experimental_Hardware}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Experimental_EncoderTest}" Description="{l:Tr Experimental_EncoderTestDesc}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Experimental_EncoderTestButton}" Command="{Binding TestEncoderCommand}" />
+        </s:SettingCard>
+        <TextBlock Text="{Binding EncoderTestStatus}" TextWrapping="Wrap" FontSize="13" Margin="4,0,0,8"
+                   Foreground="{DynamicResource SF.TextSecondary}" />
+
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,8,0,4">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7BA;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <TextBlock Text="{l:Tr Experimental_Limits}" TextWrapping="Wrap" FontSize="13" />
+            </DockPanel>
+        </Border>
+
+        <Button Style="{StaticResource SF.Button}" HorizontalAlignment="Left" Margin="0,22,0,0"
+                Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Experimental" />
+    </StackPanel>
+</UserControl>

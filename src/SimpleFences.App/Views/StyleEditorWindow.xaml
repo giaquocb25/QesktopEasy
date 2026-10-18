@@ -1,0 +1,62 @@
+<Window x:Class="SimpleFences.App.Views.StyleEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        xmlns:views="clr-namespace:SimpleFences.App.Views"
+        Width="560" Height="780" MinWidth="480" MinHeight="520"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="24,20,24,8">
+            <TextBlock x:Name="TitleText" FontSize="20" FontWeight="SemiBold" FontFamily="{StaticResource SF.DisplayFont}"
+                       TextTrimming="CharacterEllipsis" />
+            <Border CornerRadius="8" Height="190" Margin="0,14,0,10" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#2D4A7A" Offset="0" />
+                        <GradientStop Color="#6A4C93" Offset="0.5" />
+                        <GradientStop Color="#E07A5F" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <views:BoxView x:Name="Preview" Width="320" Height="160" IsHitTestVisible="False"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border Style="{StaticResource SF.Card}" Margin="0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Editor_UseDefault}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Editor_UseDefaultDesc}" />
+                    </StackPanel>
+                    <CheckBox x:Name="UseDefault" Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}"
+                              Checked="UseDefault_Changed" Unchecked="UseDefault_Changed" />
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,0,24,16">
+            <views:StyleControls x:Name="Controls" ShowAppearance="True" ShowIconLayout="True" />
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{DynamicResource SF.CardBackground}" BorderBrush="{DynamicResource SF.CardBorder}"
+                BorderThickness="0,1,0,0" Padding="24,16">
+            <DockPanel>
+                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Editor_ApplyAll}" Click="ApplyAll_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource SF.Button}" MinWidth="100" Margin="0,0,8,0" IsCancel="True"
+                            Content="{l:Tr Common_Cancel}" Click="Cancel_Click" />
+                    <Button Style="{StaticResource SF.PrimaryButton}" MinWidth="100" IsDefault="True"
+                            Content="{l:Tr Common_Done}" Click="Done_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

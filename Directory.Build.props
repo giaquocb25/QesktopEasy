@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Company>GQ</Company>
+    <Product>Qesktop Easy</Product>
+    <Copyright>© 2026 GQ · Product by Opus 5.5</Copyright>
+    <Version>0.9.0</Version>
+    <NeutralLanguage>vi</NeutralLanguage>
+    <SatelliteResourceLanguages>vi;en</SatelliteResourceLanguages>
+    <!-- WPF0001: built-in Fluent ThemeMode is still marked experimental in .NET 10 (see docs/adr/0004-ui-stack.md). -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+</Project>

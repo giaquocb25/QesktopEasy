@@ -1,0 +1,39 @@
+<Window x:Class="SimpleFences.App.Views.PlacePickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Title="{l:Tr Place_Title}" Width="440" Height="520" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+    <DockPanel Margin="20,16,20,16">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="OkButton" Style="{StaticResource SF.PrimaryButton}" Content="{l:Tr Common_Ok}" MinWidth="96" IsDefault="True" Click="Ok_Click" />
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Common_Cancel}" MinWidth="96" Margin="8,0,0,0" IsCancel="True" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="{l:Tr Place_Privacy}" TextWrapping="Wrap" FontSize="12" Margin="0,10,0,0"
+                   Foreground="{DynamicResource SF.TextTertiary}" />
+        <Expander DockPanel.Dock="Bottom" Header="{l:Tr Place_Coordinates}" Margin="0,10,0,0">
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="{l:Tr Place_Latitude}" FontSize="12.5" Margin="0,0,0,4" />
+                <TextBlock Grid.Column="2" Text="{l:Tr Place_Longitude}" FontSize="12.5" Margin="0,0,0,4" />
+                <TextBox x:Name="LatitudeBox" Grid.Row="1" AutomationProperties.Name="{l:Tr Place_Latitude}" />
+                <TextBox x:Name="LongitudeBox" Grid.Row="1" Grid.Column="2" AutomationProperties.Name="{l:Tr Place_Longitude}" />
+                <TextBox x:Name="CustomNameBox" Grid.Row="2" Grid.ColumnSpan="3" Margin="0,8,0,0" AutomationProperties.Name="{l:Tr Place_CustomName}"
+                         ToolTip="{l:Tr Place_CustomName}" />
+            </Grid>
+        </Expander>
+        <TextBlock DockPanel.Dock="Top" Text="{l:Tr Place_SearchHint}" FontSize="13" Margin="0,0,0,6" />
+        <TextBox x:Name="SearchBox" DockPanel.Dock="Top" TextChanged="SearchBox_TextChanged" AutomationProperties.Name="{l:Tr Place_SearchHint}" />
+        <ListBox x:Name="Results" Margin="0,8,0,0" DisplayMemberPath="Name" MouseDoubleClick="Results_MouseDoubleClick"
+                 AutomationProperties.Name="{l:Tr Place_Title}" />
+    </DockPanel>
+</Window>

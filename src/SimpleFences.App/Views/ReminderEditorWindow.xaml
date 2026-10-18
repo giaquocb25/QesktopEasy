@@ -1,0 +1,24 @@
+<Window x:Class="SimpleFences.App.Views.ReminderEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Title="{l:Tr Reminder_EditorTitle}" Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+    <StackPanel Margin="20,16,20,16">
+        <TextBlock Text="{l:Tr Reminder_EditorText}" FontSize="13" Margin="0,0,0,4" />
+        <TextBox x:Name="ReminderText" MaxLength="200" AutomationProperties.Name="{l:Tr Reminder_EditorText}" />
+        <TextBlock Text="{l:Tr Reminder_EditorWhen}" FontSize="13" Margin="0,14,0,4" />
+        <DockPanel>
+            <ComboBox x:Name="MinuteBox" DockPanel.Dock="Right" Width="72" Margin="6,0,0,0" AutomationProperties.Name="Minute" />
+            <ComboBox x:Name="HourBox" DockPanel.Dock="Right" Width="72" Margin="10,0,0,0" AutomationProperties.Name="Hour" />
+            <DatePicker x:Name="DateBox" SelectedDateFormat="Short" AutomationProperties.Name="{l:Tr Reminder_EditorWhen}" />
+        </DockPanel>
+        <TextBlock Text="{l:Tr Reminder_EditorRepeat}" FontSize="13" Margin="0,14,0,4" />
+        <ComboBox x:Name="RepeatBox" DisplayMemberPath="Label" SelectedValuePath="Value" AutomationProperties.Name="{l:Tr Reminder_EditorRepeat}" />
+        <TextBlock x:Name="ErrorText" Foreground="#C42B1C" FontSize="12.5" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Style="{StaticResource SF.PrimaryButton}" Content="{l:Tr Reminder_EditorSave}" MinWidth="96" IsDefault="True" Click="Save_Click" />
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Common_Cancel}" MinWidth="96" Margin="8,0,0,0" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

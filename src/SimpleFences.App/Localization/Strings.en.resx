@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- English. Same keys as Strings.resx (Vietnamese, the neutral language); a test checks they match. -->
+
+  <data name="App_Name" xml:space="preserve"><value>Qesktop Easy</value></data>
+
+  <!-- Common -->
+  <data name="Common_Advanced" xml:space="preserve"><value>Advanced settings</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Common_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Toggle_On" xml:space="preserve"><value>On</value></data>
+  <data name="Toggle_Off" xml:space="preserve"><value>Off</value></data>
+
+  <!-- Box -->
+  <data name="Box_DefaultName" xml:space="preserve"><value>Box {0}</value></data>
+  <data name="Box_FirstName" xml:space="preserve"><value>Apps</value></data>
+  <data name="Box_RecoveredName" xml:space="preserve"><value>Recovered ({0})</value></data>
+  <data name="Box_EmptyHint" xml:space="preserve"><value>Drag icons here</value></data>
+  <data name="Box_Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Box_Expand" xml:space="preserve"><value>Expand</value></data>
+  <data name="Box_MenuTooltip" xml:space="preserve"><value>Box options</value></data>
+
+  <data name="BoxMenu_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="BoxMenu_Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="BoxMenu_Expand" xml:space="preserve"><value>Expand</value></data>
+  <data name="BoxMenu_SortBy" xml:space="preserve"><value>Sort by</value></data>
+  <data name="BoxMenu_IconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="BoxMenu_Customize" xml:space="preserve"><value>Customize look…</value></data>
+  <data name="BoxMenu_AddFiles" xml:space="preserve"><value>Add files…</value></data>
+  <data name="BoxMenu_AddFolder" xml:space="preserve"><value>Add folder…</value></data>
+  <data name="BoxMenu_OpenFolder" xml:space="preserve"><value>Open the box's folder</value></data>
+  <data name="BoxMenu_NewBox" xml:space="preserve"><value>New box</value></data>
+  <data name="BoxMenu_DrawBox" xml:space="preserve"><value>Draw a new box on the desktop</value></data>
+  <data name="BoxMenu_HideAll" xml:space="preserve"><value>Hide all boxes</value></data>
+  <data name="BoxMenu_Settings" xml:space="preserve"><value>Qesktop Easy settings…</value></data>
+  <data name="BoxMenu_Delete" xml:space="preserve"><value>Delete box…</value></data>
+
+  <data name="Item_MoveToDesktop" xml:space="preserve"><value>Move to desktop</value></data>
+  <data name="Item_MoveToDesktopMany" xml:space="preserve"><value>Move selected items to desktop</value></data>
+
+  <data name="IconSize_32" xml:space="preserve"><value>Small</value></data>
+  <data name="IconSize_48" xml:space="preserve"><value>Medium</value></data>
+  <data name="IconSize_64" xml:space="preserve"><value>Large</value></data>
+  <data name="IconSize_80" xml:space="preserve"><value>Extra large</value></data>
+
+  <data name="Sort_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Sort_Type" xml:space="preserve"><value>Item type</value></data>
+  <data name="Sort_Date" xml:space="preserve"><value>Date modified</value></data>
+  <data name="Sort_Manual" xml:space="preserve"><value>Custom (drag icons to arrange)</value></data>
+  <data name="Sort_Descending" xml:space="preserve"><value>Descending</value></data>
+  <data name="Sort_UseDefault" xml:space="preserve"><value>Use the default sort</value></data>
+
+  <!-- Adding / moving -->
+  <data name="Add_PreviewTitle" xml:space="preserve"><value>Add items to “{0}”</value></data>
+  <data name="Add_PreviewMessage" xml:space="preserve"><value>Check the list below. Desktop items are moved into the box; items from elsewhere only get a shortcut and the original stays where it is.</value></data>
+  <data name="Add_PreviewConfirm" xml:space="preserve"><value>Add {0} items</value></data>
+  <data name="Add_PublicNote" xml:space="preserve"><value>{0} items are on the desktop shared by all accounts, so only a copy of the shortcut is put in the box; the original stays on the desktop.</value></data>
+  <data name="Add_StorageRootTitle" xml:space="preserve"><value>This folder cannot be added</value></data>
+  <data name="Add_StorageRootMessage" xml:space="preserve"><value>This is the folder Qesktop Easy uses to hold the contents of the boxes, so it cannot go into a box.</value></data>
+  <data name="AddFiles_Title" xml:space="preserve"><value>Add files to “{0}”</value></data>
+  <data name="AddFolder_Title" xml:space="preserve"><value>Add folders to “{0}”</value></data>
+
+  <data name="ToDesktop_Title" xml:space="preserve"><value>Move items to the desktop</value></data>
+  <data name="ToDesktop_Message" xml:space="preserve"><value>The selected items will be moved to the desktop. Items with the same name get a new name; nothing is overwritten.</value></data>
+  <data name="ToDesktop_Confirm" xml:space="preserve"><value>Move {0} items to the desktop</value></data>
+
+  <data name="Transfer_FailedTitle" xml:space="preserve"><value>{0} items were not moved</value></data>
+  <data name="Transfer_FailedHint" xml:space="preserve"><value>These items are still where they were. Close the apps using them and try again.</value></data>
+  <data name="Transfer_More" xml:space="preserve"><value>… and {0} more</value></data>
+  <data name="TransferError_None" xml:space="preserve"><value>no error</value></data>
+  <data name="TransferError_NotFound" xml:space="preserve"><value>no longer exists</value></data>
+  <data name="TransferError_Locked" xml:space="preserve"><value>is open in another app</value></data>
+  <data name="TransferError_AccessDenied" xml:space="preserve"><value>access denied, or a file inside is open</value></data>
+  <data name="TransferError_PathTooLong" xml:space="preserve"><value>path is too long</value></data>
+  <data name="TransferError_Unknown" xml:space="preserve"><value>unknown error (see the log)</value></data>
+  <data name="TransferKind_Move" xml:space="preserve"><value>Move</value></data>
+  <data name="TransferKind_CreateShortcut" xml:space="preserve"><value>Create shortcut</value></data>
+  <data name="TransferKind_CopyFile" xml:space="preserve"><value>Copy shortcut</value></data>
+  <data name="TransferKind_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="TransferKind_HideOnDesktop" xml:space="preserve"><value>Hide on desktop</value></data>
+  <data name="TransferKind_UnhideOriginal" xml:space="preserve"><value>Show on desktop again</value></data>
+  <data name="Preview_Unhide" xml:space="preserve"><value>Show {0} on the desktop again (the file was never moved)</value></data>
+
+  <data name="Preview_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Preview_Count" xml:space="preserve"><value>{0} of {1} selected</value></data>
+  <data name="Preview_FromTo" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="Preview_To" xml:space="preserve"><value>→ {0}</value></data>
+  <data name="Preview_Renamed" xml:space="preserve"><value>(renamed to “{0}” because the name is taken)</value></data>
+  <data name="Preview_RenameNote" xml:space="preserve"><value>{0} items will get a new name because an item with the same name already exists there. No file is overwritten.</value></data>
+  <data name="Preview_BoxName" xml:space="preserve"><value>Work</value></data>
+  <data name="Preview_Folder" xml:space="preserve"><value>Documents</value></data>
+  <data name="Preview_App" xml:space="preserve"><value>Notepad</value></data>
+  <data name="Preview_Explorer" xml:space="preserve"><value>File Explorer</value></data>
+  <data name="Preview_Document" xml:space="preserve"><value>Notes.txt</value></data>
+
+  <data name="Rename_ErrorTitle" xml:space="preserve"><value>Could not rename</value></data>
+  <data name="Rename_Exists" xml:space="preserve"><value>An item named “{0}” already exists.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>That name is not valid. A name cannot contain \ / : * ? &quot; &lt; &gt; | and cannot end with a period or a space.</value></data>
+
+  <!-- Delete / restore all -->
+  <data name="Delete_Title" xml:space="preserve"><value>Delete box “{0}”</value></data>
+  <data name="Delete_Message" xml:space="preserve"><value>Deleting a box never deletes files. The items below are moved back to the desktop first, then the box is deleted. Any item you untick stays, and so does the box.</value></data>
+  <data name="Delete_Confirm" xml:space="preserve"><value>Move {0} items to the desktop and delete the box</value></data>
+  <data name="Delete_EmptyTitle" xml:space="preserve"><value>Delete box “{0}”?</value></data>
+  <data name="Delete_EmptyMessage" xml:space="preserve"><value>This box is empty. Its empty folder is removed too.</value></data>
+  <data name="Delete_EmptyConfirm" xml:space="preserve"><value>Delete box</value></data>
+  <data name="Delete_NotEmptyTitle" xml:space="preserve"><value>The box was not deleted</value></data>
+  <data name="Delete_NotEmptyMessage" xml:space="preserve"><value>Some items are still in the box (unticked, open, or not accessible), so the box was kept to make sure no file is lost.</value></data>
+
+  <data name="RestoreAll_Title" xml:space="preserve"><value>Move all items to the desktop</value></data>
+  <data name="RestoreAll_Message" xml:space="preserve"><value>Every file and folder in the boxes will be moved back to the desktop. Items with the same name get a new name; nothing is overwritten. Untick the items you want to keep in a box.</value></data>
+  <data name="RestoreAll_Confirm" xml:space="preserve"><value>Move {0} items to the desktop</value></data>
+  <data name="RestoreAll_DoneTitle" xml:space="preserve"><value>Moved to the desktop</value></data>
+  <data name="RestoreAll_DoneMessage" xml:space="preserve"><value>{0} items were moved to the desktop. The boxes are still there and are now empty.</value></data>
+  <data name="RestoreAll_NothingTitle" xml:space="preserve"><value>Nothing to move</value></data>
+  <data name="RestoreAll_NothingMessage" xml:space="preserve"><value>All boxes are empty.</value></data>
+
+  <!-- Draw -->
+  <data name="Draw_Hint" xml:space="preserve"><value>Drag to draw a new box  ·  Esc or right-click to cancel</value></data>
+  <data name="Draw_FoundTitle" xml:space="preserve"><value>Found {0} icons in the area you drew</value></data>
+  <data name="Draw_FoundMessage" xml:space="preserve"><value>Choose the items to put in the new box. Unticked items stay on the desktop (and may be covered by the box).</value></data>
+  <data name="Draw_FoundConfirm" xml:space="preserve"><value>Put {0} items in the box</value></data>
+  <data name="Draw_NoIconsTitle" xml:space="preserve"><value>Empty box created</value></data>
+  <data name="Draw_NoIconsMessage" xml:space="preserve"><value>No icons were found in the area you drew. Drag icons into the box, or use “Add files…” in the box menu.</value></data>
+
+  <!-- Style editor -->
+  <data name="Editor_Title" xml:space="preserve"><value>Look: {0}</value></data>
+  <data name="Editor_UseDefault" xml:space="preserve"><value>Use the shared style</value></data>
+  <data name="Editor_UseDefaultDesc" xml:space="preserve"><value>Turn off to give this box its own colours and sizes.</value></data>
+  <data name="Editor_ApplyAll" xml:space="preserve"><value>Apply to all boxes</value></data>
+  <data name="Editor_ApplyAllTitle" xml:space="preserve"><value>Apply this style to all boxes?</value></data>
+  <data name="Editor_ApplyAllMessage" xml:space="preserve"><value>This style becomes the shared style and replaces the own style of every other box.</value></data>
+  <data name="Editor_ApplyAllConfirm" xml:space="preserve"><value>Apply</value></data>
+
+  <!-- Style controls -->
+  <data name="Style_Background" xml:space="preserve"><value>Background colour</value></data>
+  <data name="Style_BackgroundDesc" xml:space="preserve"><value>Pick a colour or type a colour code like #RRGGBB.</value></data>
+  <data name="Style_HexTooltip" xml:space="preserve"><value>Colour code #RRGGBB</value></data>
+  <data name="Style_Transparency" xml:space="preserve"><value>Transparency</value></data>
+  <data name="Style_TransparencyDesc" xml:space="preserve"><value>Higher shows more of the wallpaper behind.</value></data>
+  <data name="Style_CornerRadius" xml:space="preserve"><value>Rounded corners</value></data>
+  <data name="Style_Border" xml:space="preserve"><value>Border</value></data>
+  <data name="Style_BorderThickness" xml:space="preserve"><value>Thickness</value></data>
+  <data name="Style_BorderOpacity" xml:space="preserve"><value>Border strength</value></data>
+  <data name="Style_TitleSection" xml:space="preserve"><value>Title</value></data>
+  <data name="Style_ShowTitle" xml:space="preserve"><value>Show title</value></data>
+  <data name="Style_ShowTitleDesc" xml:space="preserve"><value>When off, hover over the box to see the drag handle.</value></data>
+  <data name="Style_TitleOnHover" xml:space="preserve"><value>Show the title only when hovering over the box</value></data>
+  <data name="Style_TitleOnHoverDesc" xml:space="preserve"><value>Keeps boxes clean when you are not using them.</value></data>
+  <data name="Style_TitleSize" xml:space="preserve"><value>Title font size</value></data>
+  <data name="Style_TitleCentered" xml:space="preserve"><value>Centre the title</value></data>
+  <data name="Style_TextSection" xml:space="preserve"><value>Text</value></data>
+  <data name="Style_TextColor" xml:space="preserve"><value>Text colour</value></data>
+  <data name="Style_TextShadow" xml:space="preserve"><value>Text shadow</value></data>
+  <data name="Style_TextShadowDesc" xml:space="preserve"><value>Makes text easier to read on bright or busy wallpapers.</value></data>
+  <data name="Style_IconSection" xml:space="preserve"><value>Icons</value></data>
+  <data name="Style_IconSize" xml:space="preserve"><value>Icon size</value></data>
+  <data name="Style_IconSizeDesc" xml:space="preserve"><value>Icons are always loaded at the right resolution for the display.</value></data>
+  <data name="Style_IconSpacing" xml:space="preserve"><value>Space between icons</value></data>
+  <data name="Style_LabelLines" xml:space="preserve"><value>Maximum lines per name</value></data>
+
+  <!-- Settings window -->
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_WindowTitle" xml:space="preserve"><value>Qesktop Easy settings</value></data>
+  <data name="Settings_LocalOnly" xml:space="preserve"><value>No telemetry. The network is used only for weather (MET Norway) and update checks (GitHub).</value></data>
+  <data name="Settings_ResetPage" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="Settings_ResetDone" xml:space="preserve"><value>This page is back to its defaults.</value></data>
+  <data name="Nav_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Nav_Boxes" xml:space="preserve"><value>Boxes and icons</value></data>
+  <data name="Nav_Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Nav_Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="Nav_Backup" xml:space="preserve"><value>Backup</value></data>
+  <data name="Nav_AdvancedHeader" xml:space="preserve"><value>ADVANCED</value></data>
+  <data name="Nav_Performance" xml:space="preserve"><value>Performance</value></data>
+  <data name="Nav_Integration" xml:space="preserve"><value>Desktop integration</value></data>
+  <data name="Nav_Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="Nav_Data" xml:space="preserve"><value>Data storage</value></data>
+  <data name="Settings_ShowAdvanced" xml:space="preserve"><value>Show advanced settings</value></data>
+
+  <data name="Appearance_Subtitle" xml:space="preserve"><value>The shared style for every box, applied as you change it. Each box can still have its own: right-click the box → Customize look.</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Language (Ngôn ngữ)</value></data>
+  <data name="Appearance_LanguageDesc" xml:space="preserve"><value>Display language of the app. Applies right away, no restart needed.</value></data>
+
+  <!-- Graphics presets -->
+  <data name="Graphics_Preset" xml:space="preserve"><value>Graphics level</value></data>
+  <data name="Graphics_PresetHint" xml:space="preserve"><value>All three levels have every feature; only the effects differ.</value></data>
+  <data name="Graphics_Low" xml:space="preserve"><value>Light</value></data>
+  <data name="Graphics_Medium" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Graphics_High" xml:space="preserve"><value>Premium</value></data>
+  <data name="Graphics_LowDesc" xml:space="preserve"><value>Solid colours, no animation. The lightest, for office and low-end PCs.</value></data>
+  <data name="Graphics_MediumDesc" xml:space="preserve"><value>Moderate transparency, soft shadow, short animations. Recommended for most PCs.</value></data>
+  <data name="Graphics_HighDesc" xml:space="preserve"><value>Frosted glass from your wallpaper, deeper shadow, smooth motion. No extra cost while idle.</value></data>
+  <data name="Graphics_More" xml:space="preserve"><value>Performance options</value></data>
+  <data name="Graphics_ReduceAnimations" xml:space="preserve"><value>Reduce animations</value></data>
+  <data name="Graphics_ReduceAnimationsDesc" xml:space="preserve"><value>Turns off all motion; boxes and icons change instantly.</value></data>
+  <data name="Graphics_ReduceTransparency" xml:space="preserve"><value>Reduce transparency</value></data>
+  <data name="Graphics_ReduceTransparencyDesc" xml:space="preserve"><value>Uses solid colours for boxes: lighter, and text is easier to read.</value></data>
+  <data name="Graphics_ReduceOnBattery" xml:space="preserve"><value>Reduce effects on battery</value></data>
+  <data name="Graphics_ReduceOnBatteryDesc" xml:space="preserve"><value>While a laptop runs on battery, the Light level is used to save power; back automatically when plugged in.</value></data>
+  <data name="Graphics_Recommended" xml:space="preserve"><value>Use recommended settings</value></data>
+  <data name="Graphics_RecommendedDesc" xml:space="preserve"><value>Picks the level that suits this PC, based on CPU, memory, battery and the Windows effects settings.</value></data>
+  <data name="Graphics_RecommendedButton" xml:space="preserve"><value>Apply</value></data>
+  <data name="Graphics_RecommendedApplied" xml:space="preserve"><value>Recommended settings applied: {0} level.</value></data>
+  <data name="Graphics_Status" xml:space="preserve"><value>In use: {0}, {1}.</value></data>
+  <data name="Graphics_Surface_Solid" xml:space="preserve"><value>solid colours</value></data>
+  <data name="Graphics_Surface_Translucent" xml:space="preserve"><value>transparency</value></data>
+  <data name="Graphics_Surface_Frosted" xml:space="preserve"><value>frosted glass</value></data>
+  <data name="Graphics_AnimationsOn" xml:space="preserve"><value>with animations</value></data>
+  <data name="Graphics_AnimationsOff" xml:space="preserve"><value>no animations</value></data>
+  <data name="Graphics_Reason_battery" xml:space="preserve"><value>(Running on battery or Laptop mode is on.)</value></data>
+  <data name="Graphics_Reason_reduce-transparency" xml:space="preserve"><value>(Reduce transparency is on.)</value></data>
+  <data name="Graphics_Reason_windows-transparency-off" xml:space="preserve"><value>(Windows transparency effects are off.)</value></data>
+  <data name="Graphics_Reason_no-wallpaper-image" xml:space="preserve"><value>(The wallpaper could not be read, so plain transparency is used.)</value></data>
+  <data name="Graphics_Reason_reduce-animations" xml:space="preserve"><value>(Reduce animations is on.)</value></data>
+  <data name="Graphics_Reason_windows-animations-off" xml:space="preserve"><value>(Windows animation effects are off.)</value></data>
+  <data name="Appearance_Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="Appearance_Theme" xml:space="preserve"><value>Box theme</value></data>
+  <data name="Appearance_ThemeDesc" xml:space="preserve"><value>Changing the theme resets the background, border and text colours to that theme.</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Windows</value></data>
+  <data name="Appearance_ColorsSection" xml:space="preserve"><value>Colours and shape</value></data>
+  <data name="Appearance_Arrows" xml:space="preserve"><value>Show arrows on shortcuts</value></data>
+  <data name="Appearance_ArrowsDesc" xml:space="preserve"><value>Like shortcut icons on the Windows desktop.</value></data>
+  <data name="Appearance_Thumbnails" xml:space="preserve"><value>Show thumbnails for pictures</value></data>
+  <data name="Appearance_ThumbnailsDesc" xml:space="preserve"><value>Turn off to show file type icons only. Cloud-only files always show an icon so they are not downloaded.</value></data>
+  <data name="Appearance_ApplyAll" xml:space="preserve"><value>Apply the shared style to every box</value></data>
+  <data name="Appearance_ApplyAllDesc" xml:space="preserve"><value>Boxes with their own style switch to the shared style on this page.</value></data>
+  <data name="Appearance_ApplyAllButton" xml:space="preserve"><value>Apply</value></data>
+  <data name="ApplyAll_Title" xml:space="preserve"><value>Apply the shared style to every box?</value></data>
+  <data name="ApplyAll_Message" xml:space="preserve"><value>{0} boxes have their own style. It will be replaced by the shared style.</value></data>
+  <data name="ApplyAll_Confirm" xml:space="preserve"><value>Apply</value></data>
+  <data name="ApplyAll_Done" xml:space="preserve"><value>The shared style now applies to every box.</value></data>
+
+  <data name="Boxes_Subtitle" xml:space="preserve"><value>How boxes respond to the mouse and drag and drop, and how they line up on the desktop.</value></data>
+  <data name="Boxes_ArrangeSection" xml:space="preserve"><value>Sorting and alignment</value></data>
+  <data name="Behavior_OpenWith" xml:space="preserve"><value>Open files and apps with</value></data>
+  <data name="Behavior_OpenDoubleClick" xml:space="preserve"><value>Double-click</value></data>
+  <data name="Behavior_OpenSingleClick" xml:space="preserve"><value>Single click</value></data>
+  <data name="Behavior_TitleDoubleClick" xml:space="preserve"><value>Double-clicking a box title</value></data>
+  <data name="Behavior_TitleDoubleClickDesc" xml:space="preserve"><value>Drag the title to move a box; right-click it for the box menu.</value></data>
+  <data name="Behavior_TitleDblCollapse" xml:space="preserve"><value>Collapses / expands the box</value></data>
+  <data name="Behavior_TitleDblRename" xml:space="preserve"><value>Renames the box</value></data>
+  <data name="Behavior_TitleDblNone" xml:space="preserve"><value>Does nothing</value></data>
+  <data name="Behavior_HoverExpand" xml:space="preserve"><value>Open collapsed boxes on hover</value></data>
+  <data name="Behavior_HoverExpandDesc" xml:space="preserve"><value>A collapsed box opens while the mouse is over it and closes again when it leaves.</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Shortcuts that work anywhere in Windows. Each action has its own.</value></data>
+  <data name="Shortcuts_Hint" xml:space="preserve"><value>Click a field, then press the new key combination (e.g. Ctrl+Alt+D). Backspace turns a shortcut off, Esc cancels. Two actions cannot share a shortcut, and Qesktop Easy warns when one clashes with Windows or other apps.</value></data>
+  <data name="Shortcut_ToggleBoxes" xml:space="preserve"><value>Hide/show all boxes</value></data>
+  <data name="Shortcut_ToggleBoxesDesc" xml:space="preserve"><value>Quickly hide every box when you need a clear screen; press again to show them.</value></data>
+  <data name="Shortcut_QuickActions" xml:space="preserve"><value>Open Quick Actions</value></data>
+  <data name="Shortcut_QuickActionsDesc" xml:space="preserve"><value>A small panel near the notification area with common tasks: new box, draw a box, save the layout…</value></data>
+  <data name="Behavior_HotkeyTooltip" xml:space="preserve"><value>Press a key combination, e.g. Ctrl+Alt+D</value></data>
+  <data name="Behavior_HotkeyNone" xml:space="preserve"><value>None</value></data>
+  <data name="Behavior_HotkeyChanged" xml:space="preserve"><value>Shortcut changed.</value></data>
+  <data name="Behavior_DragSection" xml:space="preserve"><value>Drag and drop</value></data>
+  <data name="Behavior_DropFromDesktop" xml:space="preserve"><value>When dragging desktop items into a box</value></data>
+  <data name="Behavior_DropFromDesktopDesc" xml:space="preserve"><value>When moving, the file goes into the hidden “Qesktop Easy” folder on the desktop and can always be taken back out.</value></data>
+  <data name="Behavior_DropMove" xml:space="preserve"><value>Move into the box (tidier desktop)</value></data>
+  <data name="Behavior_DropShortcut" xml:space="preserve"><value>Create a shortcut (leave it on the desktop)</value></data>
+  <data name="Behavior_HideOnDesktop" xml:space="preserve"><value>Hide desktop icons instead of moving files</value></data>
+  <data name="Behavior_HideOnDesktopDesc" xml:space="preserve"><value>Files keep their place and path on the desktop and only get the Hidden attribute; the box holds a shortcut to them. Taking an item out of the box, deleting the box or “Move all items to the desktop” shows the icon again.</value></data>
+  <data name="Behavior_SuperHide" xml:space="preserve"><value>Hide completely, even when Explorer shows hidden items</value></data>
+  <data name="Behavior_SuperHideDesc" xml:space="preserve"><value>Also sets the System attribute, so Explorer treats the icon as a protected system file. It only shows again if you turn off “Hide protected operating system files” in Explorer. The attribute is removed when the item goes back to the desktop.</value></data>
+  <data name="Behavior_HidePublic" xml:space="preserve"><value>Also hide icons on the shared desktop (needs administrator rights)</value></data>
+  <data name="Behavior_HidePublicDesc" xml:space="preserve"><value>Some installers (Chrome, Edge, game launchers…) put shortcuts there for every account. Each time icons are hidden or shown, Windows asks for administrator approval once; the icons are hidden for every account on this PC.</value></data>
+  <data name="Behavior_ShowAllHidden" xml:space="preserve"><value>Show every hidden icon again</value></data>
+  <data name="Behavior_ShowAllHiddenDesc" xml:space="preserve"><value>Shows every desktop icon Qesktop Easy has hidden and removes the matching shortcuts from the boxes.</value></data>
+  <data name="Behavior_ShowAllHiddenButton" xml:space="preserve"><value>Show again…</value></data>
+  <data name="ShowAll_Title" xml:space="preserve"><value>Show every hidden icon again?</value></data>
+  <data name="ShowAll_Message" xml:space="preserve"><value>{0} icons will show on the desktop again and their shortcuts will be removed from the boxes. No file is moved or deleted.</value></data>
+  <data name="ShowAll_PublicNote" xml:space="preserve"><value>{0} icons are on the shared desktop: Windows will ask for administrator approval once.</value></data>
+  <data name="ShowAll_Confirm" xml:space="preserve"><value>Show again</value></data>
+  <data name="ShowAll_NoneTitle" xml:space="preserve"><value>No icons are hidden</value></data>
+  <data name="ShowAll_NoneMessage" xml:space="preserve"><value>Qesktop Easy is not hiding any desktop icons.</value></data>
+  <data name="ShowAll_DoneTitle" xml:space="preserve"><value>Shown again</value></data>
+  <data name="ShowAll_DoneMessage" xml:space="preserve"><value>{0} icons are showing on the desktop again.</value></data>
+  <data name="HidePublic_FoundTitle" xml:space="preserve"><value>Hide {0} icons of the shared desktop?</value></data>
+  <data name="HidePublic_FoundMessage" xml:space="preserve"><value>These shortcuts were copied into boxes, but the originals still show on the shared desktop:
+{0}
+
+Windows will ask for administrator approval once. The icons will be hidden for every account on this PC and show again when you take them out of the box.</value></data>
+  <data name="HidePublic_Confirm" xml:space="preserve"><value>Hide now</value></data>
+  <data name="HidePublic_DoneTitle" xml:space="preserve"><value>Shared desktop</value></data>
+  <data name="HidePublic_DoneMessage" xml:space="preserve"><value>{0} icons hidden.</value></data>
+  <data name="HidePublic_Declined" xml:space="preserve"><value>No icons were hidden because administrator approval was not given.</value></data>
+  <data name="Hide_PublicNotApproved" xml:space="preserve"><value>{0} icons of the shared desktop were not hidden because administrator approval was not given; the box still has copies of them.</value></data>
+  <data name="Hide_PublicOrphan" xml:space="preserve"><value>“{0}” on the shared desktop is still hidden. To show it: Settings → Desktop integration (advanced) → Show every hidden icon again.</value></data>
+  <data name="Behavior_HiddenItemsVisibleWarning" xml:space="preserve"><value>Explorer is set to show hidden items, so hidden icons still appear faded on the desktop. Turn it off in Explorer: View → Show → Hidden items.</value></data>
+  <data name="Behavior_ExternalNote" xml:space="preserve"><value>Items dragged from another folder, another drive or the shared desktop are always added as shortcuts; the original is never moved or deleted.</value></data>
+  <data name="Behavior_BulkConfirm" xml:space="preserve"><value>Ask before acting on many items</value></data>
+  <data name="Behavior_BulkConfirmDesc" xml:space="preserve"><value>Shows a list to confirm when dragging or moving at least this many items.</value></data>
+  <data name="Behavior_DesktopMenu" xml:space="preserve"><value>Add “Create a Qesktop Easy box here” to the desktop right-click menu</value></data>
+  <data name="Behavior_DesktopMenuDesc" xml:space="preserve"><value>On Windows 11 it is under “Show more options”.</value></data>
+  <data name="Hotkey_Active" xml:space="preserve"><value>Using {0}.</value></data>
+  <data name="Hotkey_Disabled" xml:space="preserve"><value>The shortcut is off.</value></data>
+  <data name="Hotkey_InUse" xml:space="preserve"><value>{0} is used by another app. Choose another combination.</value></data>
+  <data name="Hotkey_Duplicate" xml:space="preserve"><value>{0} is used for another action, so it does not work here yet.</value></data>
+  <data name="Hotkey_DuplicateRejected" xml:space="preserve"><value>{0} is already used for “{1}”. Choose another combination.</value></data>
+  <data name="Hotkey_Warn_Windows" xml:space="preserve"><value>Note: Windows uses this combination; better choose another one.</value></data>
+  <data name="Hotkey_Warn_WindowsKey" xml:space="preserve"><value>Note: many combinations with the Windows key are reserved by Windows.</value></data>
+  <data name="Hotkey_Warn_CommonApplication" xml:space="preserve"><value>Note: many apps use this combination (copy, save…); Ctrl+Alt + a key is a better choice.</value></data>
+  <data name="Layout_IconsSection" xml:space="preserve"><value>Icons</value></data>
+  <data name="Layout_Lines1" xml:space="preserve"><value>1 line</value></data>
+  <data name="Layout_Lines2" xml:space="preserve"><value>2 lines</value></data>
+  <data name="Layout_Lines3" xml:space="preserve"><value>3 lines</value></data>
+  <data name="Layout_Sort" xml:space="preserve"><value>Default sort</value></data>
+  <data name="Layout_SortDesc" xml:space="preserve"><value>Folders always come first. Each box can choose its own sort in the box menu, or you can drag icons inside a box to arrange them yourself.</value></data>
+  <data name="Layout_SortDescending" xml:space="preserve"><value>Descending</value></data>
+  <data name="Layout_SnapGrid" xml:space="preserve"><value>Snap to grid</value></data>
+  <data name="Layout_SnapGridDesc" xml:space="preserve"><value>Keeps boxes lined up when moving and resizing.</value></data>
+  <data name="Layout_SnapEdges" xml:space="preserve"><value>Snap to screen edges and other boxes</value></data>
+  <data name="Layout_SnapEdgesDesc" xml:space="preserve"><value>Hold Alt while dragging to place a box freely.</value></data>
+  <data name="Layout_GridSize" xml:space="preserve"><value>Grid size</value></data>
+  <data name="Layout_SnapDistance" xml:space="preserve"><value>Snap distance</value></data>
+  <data name="Layout_BringOnScreen" xml:space="preserve"><value>Bring boxes back into view</value></data>
+  <data name="Layout_BringOnScreenDesc" xml:space="preserve"><value>Use this when a box ended up off-screen after unplugging a monitor or changing the resolution.</value></data>
+  <data name="Layout_BringOnScreenButton" xml:space="preserve"><value>Bring back</value></data>
+  <data name="Layout_BroughtOnScreen" xml:space="preserve"><value>Moved {0} boxes.</value></data>
+
+  <data name="Backup_Subtitle" xml:space="preserve"><value>Save layouts, back up your settings and get files back. All data stays on this PC.</value></data>
+  <data name="Startup_Subtitle" xml:space="preserve"><value>When Qesktop Easy runs and how it runs in the background.</value></data>
+  <data name="Startup_BackgroundTitle" xml:space="preserve"><value>Qesktop Easy runs in the background</value></data>
+  <data name="Startup_BackgroundText" xml:space="preserve"><value>The Qesktop Easy icon sits in the notification area (right end of the taskbar). Closing Settings does not quit the app: the boxes stay on the desktop. While you are not using it, the app uses almost no CPU. To quit completely: right-click the icon in the notification area → Exit Qesktop Easy.</value></data>
+  <data name="Startup_Onboarding" xml:space="preserve"><value>First-run guide</value></data>
+  <data name="Startup_OnboardingDesc" xml:space="preserve"><value>See the introduction again, choose the graphics level and box colours again, and add starter boxes.</value></data>
+  <data name="Startup_OnboardingButton" xml:space="preserve"><value>Show again</value></data>
+  <data name="Backup_StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Backup_StartWithWindowsDesc" xml:space="preserve"><value>Opens Qesktop Easy as soon as you sign in to Windows, without waiting for other startup apps (uses Task Scheduler, no administrator rights needed).</value></data>
+  <data name="Startup_TaskDescription" xml:space="preserve"><value>Qesktop Easy: shows the boxes as soon as you sign in to Windows. Turn on/off in Qesktop Easy settings → Startup.</value></data>
+  <data name="Backup_SnapshotSection" xml:space="preserve"><value>Layout snapshots</value></data>
+  <data name="Backup_SaveSnapshot" xml:space="preserve"><value>Save a layout snapshot</value></data>
+  <data name="Backup_SaveSnapshotDesc" xml:space="preserve"><value>A snapshot saves the position, size and style of the boxes to restore later. Snapshots contain no files and never move files.</value></data>
+  <data name="Backup_SaveSnapshotButton" xml:space="preserve"><value>Save snapshot</value></data>
+  <data name="Backup_SnapshotNameTooltip" xml:space="preserve"><value>Snapshot name (optional)</value></data>
+  <data name="Backup_DefaultSnapshotName" xml:space="preserve"><value>Snapshot {0:yyyy-MM-dd HH:mm}</value></data>
+  <data name="Backup_SnapshotSaved" xml:space="preserve"><value>Snapshot “{0}” saved.</value></data>
+  <data name="Backup_SnapshotDetails" xml:space="preserve"><value>{0} · {1} boxes · {2}</value></data>
+  <data name="Backup_UnnamedSnapshot" xml:space="preserve"><value>Unnamed snapshot</value></data>
+  <data name="Backup_NoSnapshots" xml:space="preserve"><value>No snapshots yet.</value></data>
+  <data name="Backup_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Backup_Delete" xml:space="preserve"><value>Delete snapshot</value></data>
+  <data name="Backup_ConfigSection" xml:space="preserve"><value>Configuration backup</value></data>
+  <data name="Backup_ExportImport" xml:space="preserve"><value>Export or import the configuration</value></data>
+  <data name="Backup_ExportImportDesc" xml:space="preserve"><value>Saves all settings, styles and the layout in a backup file (.qebackup) to keep or to move to another PC, and loads it back when needed. Files in the boxes are not part of the backup.</value></data>
+  <data name="Backup_Export" xml:space="preserve"><value>Export…</value></data>
+  <data name="Backup_Import" xml:space="preserve"><value>Import…</value></data>
+  <data name="Backup_StorageFolder" xml:space="preserve"><value>Folder holding the box contents</value></data>
+  <data name="Backup_RestoreAll" xml:space="preserve"><value>Move all items to the desktop</value></data>
+  <data name="Backup_RestoreAllDesc" xml:space="preserve"><value>Moves every file and folder in the boxes back to the desktop. You see the list before confirming; names that are taken get a new name, nothing is overwritten.</value></data>
+  <data name="Backup_RestoreAllButton" xml:space="preserve"><value>Move to desktop…</value></data>
+  <data name="Backup_AutoSnapshot" xml:space="preserve"><value>Save a snapshot every day</value></data>
+  <data name="Backup_AutoSnapshotDesc" xml:space="preserve"><value>Saves the layout once a day when Qesktop Easy starts.</value></data>
+  <data name="Backup_KeepSnapshots" xml:space="preserve"><value>Automatic snapshots to keep</value></data>
+  <data name="Backup_DataFolder" xml:space="preserve"><value>Data and log folder</value></data>
+  <data name="Backup_ResetEverything" xml:space="preserve"><value>Reset all settings</value></data>
+  <data name="Backup_ResetEverythingDesc" xml:space="preserve"><value>Returns every setting and style to its default. Boxes, their positions and the files in them are kept.</value></data>
+  <data name="Backup_ResetEverythingButton" xml:space="preserve"><value>Reset…</value></data>
+
+  <!-- Snapshots, import/export, reset -->
+  <data name="SnapshotKind_Manual" xml:space="preserve"><value>manual</value></data>
+  <data name="SnapshotKind_Automatic" xml:space="preserve"><value>automatic</value></data>
+  <data name="SnapshotKind_BeforeRestore" xml:space="preserve"><value>before restore</value></data>
+  <data name="SnapshotKind_BeforeImport" xml:space="preserve"><value>before import</value></data>
+  <data name="Snapshot_AutoName" xml:space="preserve"><value>Daily automatic</value></data>
+  <data name="Snapshot_BeforeRestoreName" xml:space="preserve"><value>Before restore</value></data>
+  <data name="Snapshot_BeforeImportName" xml:space="preserve"><value>Before configuration import</value></data>
+  <data name="Snapshot_BeforeResetName" xml:space="preserve"><value>Before reset</value></data>
+  <data name="Snapshot_DeleteTitle" xml:space="preserve"><value>Delete snapshot?</value></data>
+  <data name="Snapshot_DeleteMessage" xml:space="preserve"><value>Snapshot “{0}” will be deleted permanently. Boxes and files are not affected.</value></data>
+  <data name="Snapshot_DeleteConfirm" xml:space="preserve"><value>Delete</value></data>
+  <data name="Snapshot_ReadErrorTitle" xml:space="preserve"><value>Could not read the snapshot</value></data>
+  <data name="Snapshot_ReadErrorMessage" xml:space="preserve"><value>This snapshot is damaged or was deleted. The current layout has not changed.</value></data>
+  <data name="Restore_Title" xml:space="preserve"><value>Restore snapshot?</value></data>
+  <data name="Restore_Message" xml:space="preserve"><value>Layout “{0}” has {1} boxes. Box positions and styles will change; no file is moved. The current layout is saved as a snapshot before restoring.</value></data>
+  <data name="Restore_Confirm" xml:space="preserve"><value>Restore</value></data>
+  <data name="Restore_Done" xml:space="preserve"><value>Layout “{0}” restored.</value></data>
+  <data name="Restore_DoneTitle" xml:space="preserve"><value>Done</value></data>
+  <data name="Restore_Kept" xml:space="preserve"><value>{0} current boxes are not part of this layout but still contain items, so they were kept.</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>Back up Qesktop Easy</value></data>
+  <data name="Export_Filter" xml:space="preserve"><value>Qesktop Easy backup (*.qebackup)|*.qebackup|JSON configuration file (*.json)|*.json</value></data>
+  <data name="Import_Filter" xml:space="preserve"><value>Qesktop Easy backup (*.qebackup, *.json)|*.qebackup;*.json</value></data>
+  <data name="Export_DoneTitle" xml:space="preserve"><value>Backup saved</value></data>
+  <data name="Export_DoneMessage" xml:space="preserve"><value>Backup “{0}” was saved. Use Settings → Backup → Import… on any PC to use it again.</value></data>
+  <data name="Export_ErrorTitle" xml:space="preserve"><value>Could not save the backup</value></data>
+  <data name="Export_ErrorMessage" xml:space="preserve"><value>The file could not be written to the chosen folder. Try another folder, for example Documents.</value></data>
+  <data name="Import_Title" xml:space="preserve"><value>Import a Qesktop Easy backup</value></data>
+  <data name="Import_ConfirmTitle" xml:space="preserve"><value>Import configuration?</value></data>
+  <data name="Import_ConfirmMessage" xml:space="preserve"><value>The file contains {0} boxes. The current settings, styles and layout will be replaced; a snapshot is saved first so you can go back. Files in the boxes are not moved.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Import</value></data>
+  <data name="Import_Done" xml:space="preserve"><value>Configuration imported.</value></data>
+  <data name="Import_ErrorTitle" xml:space="preserve"><value>Could not import the configuration</value></data>
+  <data name="Import_ErrorMessage" xml:space="preserve"><value>This file is not a Qesktop Easy backup, is damaged, or was made by a newer version. Your current settings have not changed.</value></data>
+  <data name="Import_ReadErrorMessage" xml:space="preserve"><value>The file could not be opened. Check that it still exists and is not open in another app, then try again.</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Reset all settings?</value></data>
+  <data name="Reset_Message" xml:space="preserve"><value>Every setting and style returns to its default. Boxes, their positions and the files in them are kept. A snapshot is saved first so you can go back.</value></data>
+  <data name="Reset_Confirm" xml:space="preserve"><value>Reset</value></data>
+  <data name="Reset_DoneTitle" xml:space="preserve"><value>Reset done</value></data>
+  <data name="Reset_DoneMessage" xml:space="preserve"><value>Settings and styles are back to their defaults. A snapshot was saved before the reset.</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>Your settings could not be saved yet; Qesktop Easy will try again. Changes are kept while the app is running.</value></data>
+  <data name="Startup_Failed" xml:space="preserve"><value>Qesktop Easy could not start. Please open it again; if that does not help, restart the PC and try again. No file was changed.</value></data>
+
+  <!-- Tray -->
+  <data name="Tray_Tooltip" xml:space="preserve"><value>Qesktop Easy</value></data>
+  <data name="Tray_TooltipHidden" xml:space="preserve"><value>Qesktop Easy (boxes hidden)</value></data>
+  <data name="Tray_HideAll" xml:space="preserve"><value>Hide all boxes</value></data>
+  <data name="Tray_ShowAll" xml:space="preserve"><value>Show all boxes</value></data>
+  <data name="Tray_NewBox" xml:space="preserve"><value>New box</value></data>
+  <data name="Tray_Draw" xml:space="preserve"><value>Draw a box on the desktop</value></data>
+  <data name="Tray_SaveSnapshot" xml:space="preserve"><value>Save layout snapshot</value></data>
+  <data name="Tray_RestoreSnapshot" xml:space="preserve"><value>Restore snapshot</value></data>
+  <data name="Tray_NoSnapshots" xml:space="preserve"><value>No snapshots yet</value></data>
+  <data name="Tray_ManageSnapshots" xml:space="preserve"><value>Manage snapshots…</value></data>
+  <data name="Tray_RestoreAll" xml:space="preserve"><value>Move all items to the desktop…</value></data>
+  <data name="Tray_OpenStorage" xml:space="preserve"><value>Open the box folder</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Settings…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit Qesktop Easy</value></data>
+  <data name="Tray_QuickActions" xml:space="preserve"><value>Quick Actions</value></data>
+  <data name="DesktopMenu_Text" xml:space="preserve"><value>Create a Qesktop Easy box here</value></data>
+
+  <!-- Startup notifications -->
+  <data name="Startup_ConfigRecovered" xml:space="preserve"><value>The configuration file was damaged; it was restored from the latest backup.</value></data>
+  <data name="Startup_ConfigReset" xml:space="preserve"><value>The configuration could not be read, so default settings are in use. The damaged file was kept in the data folder.</value></data>
+  <data name="Startup_ConfigNewer" xml:space="preserve"><value>The configuration was created by a newer version of Qesktop Easy, so it will not be overwritten; changes in this session are not saved.</value></data>
+  <data name="Startup_Recovered" xml:space="preserve"><value>Found {0} box folders without a box; “Recovered” boxes were created so you can see those files.</value></data>
+  <data name="Startup_Elevated" xml:space="preserve"><value>Qesktop Easy is running as administrator, so Windows blocks dragging from the desktop. Run it normally instead.</value></data>
+
+  <!-- Onboarding (first run; can be shown again from Settings → Startup) -->
+  <data name="Onboarding_Title" xml:space="preserve"><value>Welcome to Qesktop Easy</value></data>
+  <data name="Onboarding_StepOf" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Onboarding_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Onboarding_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Onboarding_Finish" xml:space="preserve"><value>Start using it</value></data>
+  <data name="Onboarding_IntroTitle" xml:space="preserve"><value>A tidy desktop in a few minutes</value></data>
+  <data name="Onboarding_IntroText" xml:space="preserve"><value>Qesktop Easy gathers your desktop icons into boxes. Boxes sit on the wallpaper, always stay below app windows and never delete your files.</value></data>
+  <data name="Onboarding_IntroPoint1" xml:space="preserve"><value>Drag icons into a box for a tidier desktop; take them out again at any time.</value></data>
+  <data name="Onboarding_IntroPoint2" xml:space="preserve"><value>Light: while you are not using it, the app uses almost no CPU.</value></data>
+  <data name="Onboarding_IntroPoint3" xml:space="preserve"><value>Your data stays on this PC. No account, no telemetry.</value></data>
+  <data name="Onboarding_GraphicsTitle" xml:space="preserve"><value>Choose a graphics level</value></data>
+  <data name="Onboarding_GraphicsText" xml:space="preserve"><value>All three levels have every feature; only the effects differ. You can change it any time in Settings → Appearance.</value></data>
+  <data name="Onboarding_Recommended" xml:space="preserve"><value>Recommended for this PC</value></data>
+  <data name="Onboarding_UseRecommended" xml:space="preserve"><value>Use the recommended level</value></data>
+  <data name="Onboarding_ThemeTitle" xml:space="preserve"><value>Choose the box colours</value></data>
+  <data name="Onboarding_ThemeText" xml:space="preserve"><value>Dark boxes suit light wallpapers, light boxes suit dark ones. “Windows” follows the Windows light/dark mode.</value></data>
+  <data name="Onboarding_BoxesTitle" xml:space="preserve"><value>Create a few boxes to start with</value></data>
+  <data name="Onboarding_BoxesText" xml:space="preserve"><value>New boxes are empty and placed in the top-right corner. Then drag icons into them. You can rename or delete boxes at any time.</value></data>
+  <data name="Onboarding_BoxApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="Onboarding_BoxDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="Onboarding_BoxWork" xml:space="preserve"><value>Work</value></data>
+  <data name="Onboarding_BoxFolders" xml:space="preserve"><value>Folders</value></data>
+  <data name="Onboarding_BoxGames" xml:space="preserve"><value>Games</value></data>
+  <data name="Onboarding_DrawAfter" xml:space="preserve"><value>Afterwards, draw a box around the icons already on the desktop</value></data>
+  <data name="Onboarding_HowTitle" xml:space="preserve"><value>How to use it</value></data>
+  <data name="Onboarding_HowDrag" xml:space="preserve"><value>Drag icons from the desktop into a box. To take one out, drag it back to the desktop.</value></data>
+  <data name="Onboarding_HowOpen" xml:space="preserve"><value>Double-click to open. Right-click an icon for the familiar Windows menu, or a box title for the box menu.</value></data>
+  <data name="Onboarding_HowMove" xml:space="preserve"><value>Drag the title to move a box, drag its edges to resize it, drag icons inside a box to arrange them.</value></data>
+  <data name="Onboarding_HowKeys" xml:space="preserve"><value>Press {0} to hide/show all boxes and {1} for Quick Actions. Clicking the Qesktop Easy icon in the notification area also opens Quick Actions.</value></data>
+  <data name="Onboarding_StartWithWindows" xml:space="preserve"><value>Start with Windows (boxes appear right after sign-in)</value></data>
+  <data name="Onboarding_DesktopMenu" xml:space="preserve"><value>Add “Create a Qesktop Easy box here” to the desktop right-click menu</value></data>
+
+  <!-- Quick Actions panel -->
+  <data name="QuickActions_Title" xml:space="preserve"><value>Quick Actions</value></data>
+  <data name="QuickActions_Hint" xml:space="preserve"><value>Esc to close</value></data>
+  <data name="QA_NewBox" xml:space="preserve"><value>New box</value></data>
+  <data name="QA_DrawBox" xml:space="preserve"><value>Draw a box</value></data>
+  <data name="QA_HideBoxes" xml:space="preserve"><value>Hide boxes</value></data>
+  <data name="QA_ShowBoxes" xml:space="preserve"><value>Show boxes</value></data>
+  <data name="QA_SaveLayout" xml:space="preserve"><value>Save layout</value></data>
+  <data name="QA_SaveLayoutTip" xml:space="preserve"><value>Saves the position and style of the boxes as a snapshot to restore later</value></data>
+  <data name="QA_OpenFolder" xml:space="preserve"><value>Box folder</value></data>
+  <data name="QA_Settings" xml:space="preserve"><value>Settings</value></data>
+
+  <!-- Advanced pages -->
+  <data name="Performance_Subtitle" xml:space="preserve"><value>The effects in use and how much Qesktop Easy needs on this PC.</value></data>
+  <data name="Performance_Effects" xml:space="preserve"><value>Effects in use</value></data>
+  <data name="Performance_ThisPc" xml:space="preserve"><value>This PC</value></data>
+  <data name="Performance_Hardware" xml:space="preserve"><value>{0} CPU threads · {1:0.#} GB RAM · {2}</value></data>
+  <data name="Performance_Laptop" xml:space="preserve"><value>has a battery (laptop)</value></data>
+  <data name="Performance_Desktop" xml:space="preserve"><value>desktop PC</value></data>
+  <data name="Performance_Recommended" xml:space="preserve"><value>Recommended: {0}</value></data>
+  <data name="Performance_UsageTitle" xml:space="preserve"><value>Qesktop Easy is using</value></data>
+  <data name="Performance_Usage" xml:space="preserve"><value>Memory {0:0} MB · total CPU {1:0.0} s · running for {2}</value></data>
+  <data name="Performance_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Performance_Note" xml:space="preserve"><value>Qesktop Easy does not keep checking in a loop: it only works when you use it or when Windows reports a change (plugging in, a new wallpaper, a new monitor…).</value></data>
+  <data name="Duration_HoursMinutes" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Duration_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Integration_Subtitle" xml:space="preserve"><value>How Qesktop Easy works with the Windows desktop and Explorer.</value></data>
+  <data name="Integration_HiddenSection" xml:space="preserve"><value>Icons hidden on the desktop</value></data>
+  <data name="Integration_NeedsHideOnDesktop" xml:space="preserve"><value>The two options above apply when “Hide desktop icons instead of moving files” is on (Boxes and icons page).</value></data>
+  <data name="Integration_MenuSection" xml:space="preserve"><value>Right-click menu</value></data>
+  <data name="Diagnostics_Subtitle" xml:space="preserve"><value>Information that helps find the cause of a problem. Nothing is sent automatically.</value></data>
+  <data name="Diagnostics_Version" xml:space="preserve"><value>Qesktop Easy version {0}</value></data>
+  <data name="Diagnostics_Windows" xml:space="preserve"><value>Windows {0} (build {1})</value></data>
+  <data name="Diagnostics_Copy" xml:space="preserve"><value>Copy diagnostic information</value></data>
+  <data name="Diagnostics_CopyDesc" xml:space="preserve"><value>Version, PC configuration and settings (no file names, folders or user names) to paste into a support message.</value></data>
+  <data name="Diagnostics_CopyButton" xml:space="preserve"><value>Copy</value></data>
+  <data name="Diagnostics_Copied" xml:space="preserve"><value>Diagnostic information copied.</value></data>
+  <data name="Diagnostics_CopyFailed" xml:space="preserve"><value>The clipboard is busy, please try again.</value></data>
+  <data name="Diagnostics_Logs" xml:space="preserve"><value>Log</value></data>
+  <data name="Diagnostics_LogsDesc" xml:space="preserve"><value>The log files record recent activity and stay on this PC.</value></data>
+  <data name="Data_Subtitle" xml:space="preserve"><value>Where Qesktop Easy keeps the box contents, the settings and the log.</value></data>
+  <data name="Data_ResetSection" xml:space="preserve"><value>Reset</value></data>
+
+  <!-- Widgets -->
+  <data name="Nav_Widgets" xml:space="preserve"><value>Widgets</value></data>
+  <data name="Widgets_Subtitle" xml:space="preserve"><value>A clock, the weather, notes and reminders on the desktop next to the boxes, with the same colours and effects.</value></data>
+  <data name="Widgets_Add" xml:space="preserve"><value>Add a widget</value></data>
+  <data name="Widgets_AddDesc" xml:space="preserve"><value>Drag a widget to move it, drag its bottom-right corner to resize it, right-click it for options or to remove it.</value></data>
+  <data name="Widgets_Count" xml:space="preserve"><value>{0} widgets on the desktop.</value></data>
+  <data name="Widgets_WeatherPlace" xml:space="preserve"><value>Weather location</value></data>
+  <data name="Widgets_WeatherPlaceNone" xml:space="preserve"><value>Not chosen — no forecast is requested.</value></data>
+  <data name="Widgets_ChoosePlace" xml:space="preserve"><value>Choose…</value></data>
+  <data name="Widgets_Unit" xml:space="preserve"><value>Temperature unit</value></data>
+  <data name="Widgets_RemindersInfo" xml:space="preserve"><value>When a reminder is due, a Windows notification appears, even while the boxes are hidden. If the PC was off or asleep at that time, Qesktop Easy reports the missed reminders once when it starts and marks them in the widget.</value></data>
+  <data name="Widget_Clock" xml:space="preserve"><value>Clock</value></data>
+  <data name="Widget_Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="Widget_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Widget_Reminders" xml:space="preserve"><value>Reminders</value></data>
+  <data name="Widget_ShowSeconds" xml:space="preserve"><value>Show seconds</value></data>
+  <data name="Widget_ShowDate" xml:space="preserve"><value>Show date</value></data>
+  <data name="Widget_ChangePlace" xml:space="preserve"><value>Change location…</value></data>
+  <data name="Widget_RefreshWeather" xml:space="preserve"><value>Update now</value></data>
+  <data name="Widget_NoteColor" xml:space="preserve"><value>Paper colour</value></data>
+  <data name="Widget_NewReminder" xml:space="preserve"><value>New reminder…</value></data>
+  <data name="Widget_Remove" xml:space="preserve"><value>Remove widget</value></data>
+  <data name="Clock_DateFormat" xml:space="preserve"><value>dddd, MMMM d</value></data>
+  <data name="Weather_NoPlace" xml:space="preserve"><value>No location yet: right-click → Change location…</value></data>
+  <data name="Weather_NoPlaceShort" xml:space="preserve"><value>Weather</value></data>
+  <data name="Weather_Loading" xml:space="preserve"><value>Getting the forecast…</value></data>
+  <data name="Weather_Offline" xml:space="preserve"><value>Offline · data from {0}</value></data>
+  <data name="Weather_Unavailable" xml:space="preserve"><value>No forecast yet; will try again</value></data>
+  <data name="Weather_Updated" xml:space="preserve"><value>Updated {0}</value></data>
+  <data name="Weather_Attribution" xml:space="preserve"><value>Data: {0}</value></data>
+  <data name="Weather_Range" xml:space="preserve"><value>High {0} · Low {1}</value></data>
+  <data name="Weather_Unknown" xml:space="preserve"><value>—</value></data>
+  <data name="Weather_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Weather_PartlyCloudy" xml:space="preserve"><value>Partly cloudy</value></data>
+  <data name="Weather_Cloudy" xml:space="preserve"><value>Cloudy</value></data>
+  <data name="Weather_Fog" xml:space="preserve"><value>Fog</value></data>
+  <data name="Weather_Rain" xml:space="preserve"><value>Rain</value></data>
+  <data name="Weather_Sleet" xml:space="preserve"><value>Sleet</value></data>
+  <data name="Weather_Snow" xml:space="preserve"><value>Snow</value></data>
+  <data name="Weather_Thunder" xml:space="preserve"><value>Thunderstorm</value></data>
+  <data name="Place_Title" xml:space="preserve"><value>Choose a weather location</value></data>
+  <data name="Place_SearchHint" xml:space="preserve"><value>Search for a city (accents optional)</value></data>
+  <data name="Place_Coordinates" xml:space="preserve"><value>Somewhere else: enter coordinates</value></data>
+  <data name="Place_Latitude" xml:space="preserve"><value>Latitude</value></data>
+  <data name="Place_Longitude" xml:space="preserve"><value>Longitude</value></data>
+  <data name="Place_CustomName" xml:space="preserve"><value>Display name (optional)</value></data>
+  <data name="Place_Privacy" xml:space="preserve"><value>To get the forecast, Qesktop Easy sends only the rounded coordinates (about 1 km) of the chosen place to MET Norway (Norwegian Meteorological Institute), nothing else. Nothing is sent until a place is chosen.</value></data>
+  <data name="Place_Invalid" xml:space="preserve"><value>Invalid coordinates: latitude from -90 to 90, longitude from -180 to 180.</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Note…</value></data>
+  <data name="Note_DeleteTitle" xml:space="preserve"><value>Remove this note?</value></data>
+  <data name="Note_DeleteMessage" xml:space="preserve"><value>The text of the note will be deleted. Copy it first if you want to keep it.</value></data>
+  <data name="Note_DeleteConfirm" xml:space="preserve"><value>Remove and delete note</value></data>
+  <data name="NoteColor_yellow" xml:space="preserve"><value>Yellow</value></data>
+  <data name="NoteColor_green" xml:space="preserve"><value>Green</value></data>
+  <data name="NoteColor_blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="NoteColor_pink" xml:space="preserve"><value>Pink</value></data>
+  <data name="NoteColor_purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="NoteColor_dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Reminder_WidgetTitle" xml:space="preserve"><value>Reminders</value></data>
+  <data name="Reminder_Placeholder" xml:space="preserve"><value>Add a reminder…</value></data>
+  <data name="Reminder_Empty" xml:space="preserve"><value>No reminders. Type below, then pick a time.</value></data>
+  <data name="Reminder_Quick15" xml:space="preserve"><value>15 min</value></data>
+  <data name="Reminder_Quick1h" xml:space="preserve"><value>1 hour</value></data>
+  <data name="Reminder_QuickEvening" xml:space="preserve"><value>Tonight</value></data>
+  <data name="Reminder_QuickTomorrow" xml:space="preserve"><value>Tomorrow morning</value></data>
+  <data name="Reminder_QuickCustom" xml:space="preserve"><value>Other time…</value></data>
+  <data name="Reminder_Today" xml:space="preserve"><value>today</value></data>
+  <data name="Reminder_Tomorrow" xml:space="preserve"><value>tomorrow</value></data>
+  <data name="Reminder_MissedAt" xml:space="preserve"><value>Missed at {0} {1}</value></data>
+  <data name="Reminder_Title" xml:space="preserve"><value>Reminder</value></data>
+  <data name="Reminder_TitleMany" xml:space="preserve"><value>{0} reminders</value></data>
+  <data name="Reminder_MissedTitle" xml:space="preserve"><value>You missed {0} reminders</value></data>
+  <data name="Reminder_EditorTitle" xml:space="preserve"><value>Reminder</value></data>
+  <data name="Reminder_EditorText" xml:space="preserve"><value>Text</value></data>
+  <data name="Reminder_EditorWhen" xml:space="preserve"><value>Time</value></data>
+  <data name="Reminder_EditorRepeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Reminder_EditorSave" xml:space="preserve"><value>Save</value></data>
+  <data name="Reminder_EditorMissing" xml:space="preserve"><value>Please enter a text and choose a date.</value></data>
+  <data name="Reminder_EditorPast" xml:space="preserve"><value>That time has already passed. Please choose a later time.</value></data>
+  <data name="Repeat_None" xml:space="preserve"><value>once</value></data>
+  <data name="Repeat_Daily" xml:space="preserve"><value>daily</value></data>
+  <data name="Repeat_Weekdays" xml:space="preserve"><value>weekdays</value></data>
+  <data name="Repeat_Weekly" xml:space="preserve"><value>weekly</value></data>
+  <data name="Repeat_Monthly" xml:space="preserve"><value>monthly</value></data>
+  <data name="RepeatChoice_None" xml:space="preserve"><value>Does not repeat</value></data>
+  <data name="RepeatChoice_Daily" xml:space="preserve"><value>Every day</value></data>
+  <data name="RepeatChoice_Weekdays" xml:space="preserve"><value>Monday to Friday</value></data>
+  <data name="RepeatChoice_Weekly" xml:space="preserve"><value>Every week</value></data>
+  <data name="RepeatChoice_Monthly" xml:space="preserve"><value>Every month</value></data>
+  <data name="QA_NewNote" xml:space="preserve"><value>Note</value></data>
+  <data name="QA_NewReminder" xml:space="preserve"><value>Reminder</value></data>
+  <data name="Tray_AddWidget" xml:space="preserve"><value>Add a widget</value></data>
+  <data name="Startup_WidgetDataRecovered" xml:space="preserve"><value>The notes or reminders file was damaged; the latest backup is in use (the damaged file was kept).</value></data>
+
+  <!-- Automation: categories, suggestions, clean-up, launcher, focus, laptop, profiles -->
+  <data name="Category_Work" xml:space="preserve"><value>Work</value></data>
+  <data name="Category_Office" xml:space="preserve"><value>Office</value></data>
+  <data name="Category_Development" xml:space="preserve"><value>Development</value></data>
+  <data name="Category_Gaming" xml:space="preserve"><value>Gaming</value></data>
+  <data name="Category_Communication" xml:space="preserve"><value>Communication</value></data>
+  <data name="Category_Utilities" xml:space="preserve"><value>Utilities</value></data>
+  <data name="Category_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Category_None" xml:space="preserve"><value>unknown</value></data>
+  <data name="Category_Auto" xml:space="preserve"><value>Guess from the box name ({0})</value></data>
+  <data name="CategoryBox_Work" xml:space="preserve"><value>Work</value></data>
+  <data name="CategoryBox_Office" xml:space="preserve"><value>Documents</value></data>
+  <data name="CategoryBox_Development" xml:space="preserve"><value>Development</value></data>
+  <data name="CategoryBox_Gaming" xml:space="preserve"><value>Games</value></data>
+  <data name="CategoryBox_Communication" xml:space="preserve"><value>Communication</value></data>
+  <data name="CategoryBox_Utilities" xml:space="preserve"><value>Apps</value></data>
+  <data name="CategoryBox_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="BoxMenu_Category" xml:space="preserve"><value>Use this box for</value></data>
+  <data name="BoxMenu_HideBox" xml:space="preserve"><value>Hide this box</value></data>
+  <data name="Box_HiddenNotice" xml:space="preserve"><value>Box “{0}” is hidden (its files are still there). To show it: Quick Actions → Profiles → Show hidden boxes.</value></data>
+  <data name="Suggestion_Title" xml:space="preserve"><value>Tidy-up suggestion</value></data>
+  <data name="Suggestion_Text" xml:space="preserve"><value>Put “{0}” into the “{1}” box?</value></data>
+  <data name="Suggestion_Accept" xml:space="preserve"><value>Put it there</value></data>
+  <data name="Suggestion_Decline" xml:space="preserve"><value>No</value></data>
+  <data name="Cleanup_Title" xml:space="preserve"><value>Clean up the desktop</value></data>
+  <data name="Cleanup_Explain" xml:space="preserve"><value>The items below will be gathered into boxes by kind. Files stay where they are on the disk (nothing is moved or deleted): they are only hidden on the desktop and the box gets a shortcut to them. Untick what should stay on the desktop. This can be undone.</value></data>
+  <data name="Cleanup_IntoBox" xml:space="preserve"><value>→ box “{0}”</value></data>
+  <data name="Cleanup_IntoNewBox" xml:space="preserve"><value>→ new box “{0}”</value></data>
+  <data name="Cleanup_Confirm" xml:space="preserve"><value>Clean up {0} items</value></data>
+  <data name="Cleanup_NothingToDo" xml:space="preserve"><value>The desktop is already tidy: nothing is left outside the boxes.</value></data>
+  <data name="Cleanup_ScanFailed" xml:space="preserve"><value>The desktop could not be read. Please try again later.</value></data>
+  <data name="Cleanup_DoneTitle" xml:space="preserve"><value>Desktop cleaned up</value></data>
+  <data name="Cleanup_DoneMessage" xml:space="preserve"><value>{0} items were gathered into {1} boxes. The files are where they were. To put everything back, click Undo (also possible later: notification area icon → Undo desktop clean-up).</value></data>
+  <data name="Cleanup_Keep" xml:space="preserve"><value>Keep</value></data>
+  <data name="Cleanup_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Cleanup_UndoneTitle" xml:space="preserve"><value>Undone</value></data>
+  <data name="Cleanup_UndoneMessage" xml:space="preserve"><value>{0} items are back on the desktop as before the clean-up.</value></data>
+  <data name="Launcher_Title" xml:space="preserve"><value>Quick search</value></data>
+  <data name="Launcher_Placeholder" xml:space="preserve"><value>Type the name of an app, file or folder…</value></data>
+  <data name="Launcher_NoResults" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="Launcher_Hint" xml:space="preserve"><value>↑↓ to choose · Enter to open · Esc to close</value></data>
+  <data name="Launcher_FromBox" xml:space="preserve"><value>Box {0}</value></data>
+  <data name="Launcher_FromDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Launcher_FromStart" xml:space="preserve"><value>Start menu</value></data>
+  <data name="Focus_Ended" xml:space="preserve"><value>Focus mode is off.</value></data>
+  <data name="Focus_TurnOff" xml:space="preserve"><value>Turn Focus mode off</value></data>
+  <data name="Focus_UntilOff" xml:space="preserve"><value>Until I turn it off</value></data>
+  <data name="Focus_ForMinutes" xml:space="preserve"><value>For {0} minutes</value></data>
+  <data name="Focus_ActiveUntil" xml:space="preserve"><value>Focusing until {0}</value></data>
+  <data name="Focus_Active" xml:space="preserve"><value>Focusing</value></data>
+  <data name="Laptop_Title" xml:space="preserve"><value>Laptop mode</value></data>
+  <data name="Laptop_Desc" xml:space="preserve"><value>Light effects, less frequent weather updates and no seconds on the clock, to save battery.</value></data>
+  <data name="Laptop_Auto" xml:space="preserve"><value>On when running on battery</value></data>
+  <data name="Laptop_On" xml:space="preserve"><value>Always on</value></data>
+  <data name="Laptop_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Work</value></data>
+  <data name="Profile_Study" xml:space="preserve"><value>Study</value></data>
+  <data name="Profile_Personal" xml:space="preserve"><value>Personal</value></data>
+  <data name="Profile_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Profile_Section" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Profile_SectionDesc" xml:space="preserve"><value>Each profile remembers the position, collapsed state and visibility of every box and widget — for example, the Work profile hides the Games box. Switching profiles never moves or deletes a file.</value></data>
+  <data name="Profile_Use" xml:space="preserve"><value>Use</value></data>
+  <data name="Profile_SaveCurrent" xml:space="preserve"><value>Save the current layout to “{0}”</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Rename profile…</value></data>
+  <data name="Profile_Delete" xml:space="preserve"><value>Delete profile</value></data>
+  <data name="Profile_New" xml:space="preserve"><value>New profile…</value></data>
+  <data name="Profile_ShowHiddenBoxes" xml:space="preserve"><value>Show hidden boxes ({0})</value></data>
+  <data name="Profile_Saved" xml:space="preserve"><value>Layout saved to the “{0}” profile.</value></data>
+  <data name="Profile_Switched" xml:space="preserve"><value>Switched to the “{0}” profile.</value></data>
+  <data name="Profile_NewTitle" xml:space="preserve"><value>New profile</value></data>
+  <data name="Profile_NewPrompt" xml:space="preserve"><value>Profile name (the current layout is saved in it)</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>My profile</value></data>
+  <data name="Profile_RenameTitle" xml:space="preserve"><value>Rename profile</value></data>
+  <data name="Profile_DeleteTitle" xml:space="preserve"><value>Delete profile?</value></data>
+  <data name="Profile_DeleteMessage" xml:space="preserve"><value>The “{0}” profile will be deleted. Boxes, widgets and files do not change.</value></data>
+  <data name="Profile_DeleteConfirm" xml:space="preserve"><value>Delete</value></data>
+  <data name="QA_Launcher" xml:space="preserve"><value>Quick search</value></data>
+  <data name="QA_Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="QA_FocusOff" xml:space="preserve"><value>Stop focusing</value></data>
+  <data name="QA_Cleanup" xml:space="preserve"><value>Clean up</value></data>
+  <data name="QA_CleanupTip" xml:space="preserve"><value>Gather desktop items into boxes by kind (preview, can be undone)</value></data>
+  <data name="QA_Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="Tray_Launcher" xml:space="preserve"><value>Quick search</value></data>
+  <data name="Tray_Focus" xml:space="preserve"><value>Focus mode…</value></data>
+  <data name="Tray_FocusOff" xml:space="preserve"><value>Stop focusing</value></data>
+  <data name="Tray_Profiles" xml:space="preserve"><value>Profiles…</value></data>
+  <data name="Tray_Cleanup" xml:space="preserve"><value>Clean up the desktop…</value></data>
+  <data name="Tray_CleanupUndo" xml:space="preserve"><value>Undo desktop clean-up</value></data>
+  <data name="Boxes_AutomationSection" xml:space="preserve"><value>Automatic tidying</value></data>
+  <data name="Boxes_SmartSuggestions" xml:space="preserve"><value>Suggest boxes for new files</value></data>
+  <data name="Boxes_SmartSuggestionsDesc" xml:space="preserve"><value>When a new file appears on the desktop (download, save, installer shortcut) and a matching box exists, Qesktop Easy asks once per file. Never during full-screen games, presentations or Focus mode. Everything is decided on this PC.</value></data>
+  <data name="Boxes_Cleanup" xml:space="preserve"><value>Clean up the desktop</value></data>
+  <data name="Boxes_CleanupDesc" xml:space="preserve"><value>Gathers what is still outside the boxes into boxes by kind. You see a preview first; files are not moved or deleted; it can be undone.</value></data>
+  <data name="Boxes_CleanupButton" xml:space="preserve"><value>Clean up…</value></data>
+  <data name="Boxes_CleanupUndo" xml:space="preserve"><value>Undo the last clean-up</value></data>
+  <data name="Boxes_FocusInfo" xml:space="preserve"><value>Focus mode (Quick Actions → Focus) hides the boxes and widgets except notes, reminders and clocks, and pauses suggestions. Reminders still go off on time.</value></data>
+  <data name="Shortcut_Launcher" xml:space="preserve"><value>Open Quick search</value></data>
+  <data name="Shortcut_LauncherDesc" xml:space="preserve"><value>Type a few letters to open an app or a file from a box, the desktop or the Start menu.</value></data>
+  <data name="Shortcut_FocusMode" xml:space="preserve"><value>Turn Focus mode on/off</value></data>
+  <data name="Shortcut_FocusModeDesc" xml:space="preserve"><value>No default shortcut; click the field to choose one.</value></data>
+
+  <!-- Readme written into the storage folder -->
+  <data name="Storage_Readme" xml:space="preserve"><value>Qesktop Easy created this folder to hold the contents of the boxes on your desktop.
+
+- Each Box_xxxxxxxx folder is the content of one box.
+- When you drag an item from the desktop into a box, it is moved here (same drive, no copy, nothing deleted).
+- To get everything back: the Qesktop Easy tray icon > "Move all items to the desktop…",
+  or Settings > Backup > Move all items to the desktop,
+  or move the files out of these folders yourself.
+- Do not delete this folder while the boxes still contain files.
+</value></data>
+  <data name="Nav_Capture" xml:space="preserve"><value>Screenshot &amp; recording</value></data>
+  <data name="Nav_Experimental" xml:space="preserve"><value>Experimental</value></data>
+  <data name="Capture_Subtitle" xml:space="preserve"><value>Take screenshots or record the screen from the notification area, Quick actions or a shortcut. Pictures and videos stay on this PC.</value></data>
+  <data name="Capture_ScreenshotSection" xml:space="preserve"><value>Screenshots</value></data>
+  <data name="Capture_ScreenshotFolder" xml:space="preserve"><value>Screenshot folder</value></data>
+  <data name="Capture_ChooseFolder" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="Capture_Format" xml:space="preserve"><value>Image format</value></data>
+  <data name="Capture_FormatDesc" xml:space="preserve"><value>PNG keeps full quality; JPEG gives smaller files (good for screenshots full of photos).</value></data>
+  <data name="Capture_FormatPng" xml:space="preserve"><value>PNG (full quality)</value></data>
+  <data name="Capture_FormatJpeg" xml:space="preserve"><value>JPEG (smaller files)</value></data>
+  <data name="Capture_Clipboard" xml:space="preserve"><value>Copy to the clipboard</value></data>
+  <data name="Capture_ClipboardDesc" xml:space="preserve"><value>Paste right away (Ctrl+V) into a chat, Word, Paint… after taking it.</value></data>
+  <data name="Capture_TimeNames" xml:space="preserve"><value>Name files by date and time</value></data>
+  <data name="Capture_TimeNamesDesc" xml:space="preserve"><value>For example "Screenshot 2026-10-18 14.05.33". Turn off for numbers: "Screenshot 0001", "Screenshot 0002"… Existing files are never overwritten.</value></data>
+  <data name="Capture_RecordSection" xml:space="preserve"><value>Screen recording (experimental)</value></data>
+  <data name="Capture_VideoFolder" xml:space="preserve"><value>Video folder</value></data>
+  <data name="Capture_DefaultLength" xml:space="preserve"><value>Default length</value></data>
+  <data name="Capture_DefaultLengthDesc" xml:space="preserve"><value>The video stops by itself at this length (3 minutes at most). You can change it for each recording.</value></data>
+  <data name="Capture_Privacy" xml:space="preserve"><value>No microphone, no system sound, never starts by itself and never uploads anything. While recording, a red bar with a Stop button is always shown at the top of the screen.</value></data>
+  <data name="Capture_SupportedText" xml:space="preserve"><value>This PC supports Windows Graphics Capture. Videos are saved as MP4 (H.264) with the encoder built into Windows; a whole monitor is recorded (recording part of the screen is not supported yet).</value></data>
+  <data name="Capture_NotSupported" xml:space="preserve"><value>Windows on this PC does not support capturing the screen with Windows Graphics Capture (Windows 10 version 1903 or later and a supporting graphics driver are needed).</value></data>
+  <data name="Capture_DefaultFolders" xml:space="preserve"><value>Use the default folders</value></data>
+  <data name="Capture_ChooseScreenshotFolder" xml:space="preserve"><value>Choose the folder for screenshots</value></data>
+  <data name="Capture_ChooseVideoFolder" xml:space="preserve"><value>Choose the folder for screen recordings</value></data>
+  <data name="Capture_RegionHint" xml:space="preserve"><value>Drag to choose the area · Enter: whole screen · Esc: cancel</value></data>
+  <data name="Capture_NoWindow" xml:space="preserve"><value>There is no window to capture. Click the window you want, then try again.</value></data>
+  <data name="Capture_ScreenshotPrefix" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="Capture_VideoPrefix" xml:space="preserve"><value>Screen recording</value></data>
+  <data name="Capture_ScreenshotSaved" xml:space="preserve"><value>Screenshot taken</value></data>
+  <data name="Capture_SavedCopied" xml:space="preserve"><value>{0} – saved and copied to the clipboard. Click to open the folder.</value></data>
+  <data name="Capture_SavedIn" xml:space="preserve"><value>{0} – saved in {1}. Click to open the folder.</value></data>
+  <data name="Capture_ScreenshotFailed" xml:space="preserve"><value>The screenshot failed: {0}</value></data>
+  <data name="Record_Title" xml:space="preserve"><value>Record the screen</value></data>
+  <data name="Record_Monitor" xml:space="preserve"><value>Monitor to record</value></data>
+  <data name="Record_Limit" xml:space="preserve"><value>Maximum length</value></data>
+  <data name="Record_Cursor" xml:space="preserve"><value>Show the mouse pointer in the video</value></data>
+  <data name="Record_NoAudio" xml:space="preserve"><value>No sound is recorded: microphone and system sound are both off.</value></data>
+  <data name="Record_SavedIn" xml:space="preserve"><value>The MP4 video is saved in {0}.</value></data>
+  <data name="Record_HowToStop" xml:space="preserve"><value>Recording starts after a 3-second countdown. Click "Stop" on the red bar (or in the notification-area menu) to stop early; it stops by itself at the limit.</value></data>
+  <data name="Record_Start" xml:space="preserve"><value>Start recording</value></data>
+  <data name="Record_MonitorPrimary" xml:space="preserve"><value>Monitor {0} (main) – {1}×{2}</value></data>
+  <data name="Record_MonitorOther" xml:space="preserve"><value>Monitor {0} – {1}×{2}</value></data>
+  <data name="Record_LimitSeconds" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="Record_LimitMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Record_IndicatorTitle" xml:space="preserve"><value>Recording the screen</value></data>
+  <data name="Record_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Record_Countdown" xml:space="preserve"><value>Recording starts in {0}…</value></data>
+  <data name="Record_Progress" xml:space="preserve"><value>Recording  {0}</value></data>
+  <data name="Record_Finishing" xml:space="preserve"><value>Saving the video…</value></data>
+  <data name="Record_SavedTitle" xml:space="preserve"><value>Screen recording saved</value></data>
+  <data name="Record_Saved" xml:space="preserve"><value>{1} ({0}). Click to open the folder.</value></data>
+  <data name="Record_SavedLimit" xml:space="preserve"><value>Time limit reached – {1} ({0}). Click to open the folder.</value></data>
+  <data name="Record_NoEncoder" xml:space="preserve"><value>Windows on this PC has no usable H.264 video encoder, so MP4 cannot be saved. On a Windows "N" edition, install the "Media Feature Pack" in Settings → Apps → Optional features and try again. You can also try turning off "Use the graphics card's encoder" in Settings → Experimental.</value></data>
+  <data name="Record_Failed" xml:space="preserve"><value>The recording failed: {0}</value></data>
+  <data name="Experimental_Subtitle" xml:space="preserve"><value>Options being tried out. They may change in a later version; the defaults suit most PCs.</value></data>
+  <data name="Experimental_RecordSection" xml:space="preserve"><value>Screen recording</value></data>
+  <data name="Experimental_Fps" xml:space="preserve"><value>Frames per second</value></data>
+  <data name="Experimental_FpsDesc" xml:space="preserve"><value>15 frames per second is lighter on older PCs; 30 gives smoother motion.</value></data>
+  <data name="Experimental_Fps30" xml:space="preserve"><value>30 frames per second</value></data>
+  <data name="Experimental_Fps15" xml:space="preserve"><value>15 frames per second (lighter)</value></data>
+  <data name="Experimental_Hardware" xml:space="preserve"><value>Use the graphics card's encoder</value></data>
+  <data name="Experimental_HardwareDesc" xml:space="preserve"><value>Uses less CPU. Turn off if videos come out broken on this PC (Windows then encodes on the CPU).</value></data>
+  <data name="Experimental_EncoderTest" xml:space="preserve"><value>Test the video encoder</value></data>
+  <data name="Experimental_EncoderTestDesc" xml:space="preserve"><value>Encodes 2 seconds of a test pattern into MP4, then deletes the test file. Nothing on the screen is captured.</value></data>
+  <data name="Experimental_EncoderTestButton" xml:space="preserve"><value>Test</value></data>
+  <data name="Experimental_EncoderTesting" xml:space="preserve"><value>Testing…</value></data>
+  <data name="Experimental_EncoderOk" xml:space="preserve"><value>The encoder works: {0} frames encoded in {1:0.0} seconds.</value></data>
+  <data name="Experimental_EncoderFailed" xml:space="preserve"><value>The encoder cannot be used: {0}</value></data>
+  <data name="Experimental_Limits" xml:space="preserve"><value>Current limits: a whole monitor is recorded (not part of the screen or one window), no sound, 3 minutes at most. Apps in exclusive full-screen mode (some older games) may come out black.</value></data>
+  <data name="Tray_Capture" xml:space="preserve"><value>Screenshot &amp; recording</value></data>
+  <data name="Tray_CaptureRegion" xml:space="preserve"><value>Capture an area…</value></data>
+  <data name="Tray_CaptureScreen" xml:space="preserve"><value>Capture the whole screen</value></data>
+  <data name="Tray_CaptureMonitor" xml:space="preserve"><value>Capture {0}</value></data>
+  <data name="Tray_CaptureWindow" xml:space="preserve"><value>Capture the window in use</value></data>
+  <data name="Tray_Record" xml:space="preserve"><value>Record the screen…</value></data>
+  <data name="Tray_RecordStop" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="Tray_ScreenshotFolder" xml:space="preserve"><value>Open the screenshot folder</value></data>
+  <data name="Tray_VideoFolder" xml:space="preserve"><value>Open the video folder</value></data>
+  <data name="Tray_TooltipRecording" xml:space="preserve"><value>Qesktop Easy – recording the screen</value></data>
+  <data name="QA_Screenshot" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="QA_ScreenshotTip" xml:space="preserve"><value>Drag an area or Enter</value></data>
+  <data name="QA_Record" xml:space="preserve"><value>Record screen</value></data>
+  <data name="QA_RecordStop" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="QA_RecordTip" xml:space="preserve"><value>Up to 3 minutes</value></data>
+  <data name="Shortcut_Screenshot" xml:space="preserve"><value>Capture an area of the screen</value></data>
+  <data name="Shortcut_ScreenshotDesc" xml:space="preserve"><value>No default shortcut; click the field to choose one (for example Ctrl+Alt+S).</value></data>
+  <data name="Shortcut_ScreenRecord" xml:space="preserve"><value>Start/stop recording the screen</value></data>
+  <data name="Shortcut_ScreenRecordDesc" xml:space="preserve"><value>No default shortcut; click the field to choose one (for example Ctrl+Alt+R).</value></data>
+  <data name="Setup_NotPackaged" xml:space="preserve"><value>This is not a complete release build (the file list app-files.txt is missing), so it cannot be installed. Please use the Qesktop Easy release zip.</value></data>
+  <data name="Setup_InstallTitle" xml:space="preserve"><value>Install Qesktop Easy</value></data>
+  <data name="Setup_InstallMessage" xml:space="preserve"><value>Qesktop Easy will be installed in:
+{0}
+
+For this Windows account only, no administrator rights needed. A shortcut is added to the Start menu; uninstall any time in Windows Settings → Apps → Qesktop Easy.</value></data>
+  <data name="Setup_InstallButton" xml:space="preserve"><value>Install</value></data>
+  <data name="Setup_ShortcutDescription" xml:space="preserve"><value>Keep the Desktop tidy with boxes</value></data>
+  <data name="Setup_InstallFailed" xml:space="preserve"><value>The installation failed: {0}</value></data>
+  <data name="Setup_Installed" xml:space="preserve"><value>Qesktop Easy is installed in {0}. Open it from the Start menu.</value></data>
+  <data name="Setup_StillRunning" xml:space="preserve"><value>Qesktop Easy is still running. Exit Qesktop Easy (notification-area menu → Exit) and try again.</value></data>
+  <data name="Setup_UninstallTitle" xml:space="preserve"><value>Uninstall Qesktop Easy</value></data>
+  <data name="Setup_UninstallHeading" xml:space="preserve"><value>Remove Qesktop Easy from this PC?</value></data>
+  <data name="Setup_UninstallIntro" xml:space="preserve"><value>Before it is removed, Qesktop Easy puts your Desktop back the way it was.</value></data>
+  <data name="Setup_MoveBack" xml:space="preserve"><value>Move the items in boxes back onto the Desktop (recommended)</value></data>
+  <data name="Setup_MoveBackDesc" xml:space="preserve"><value>If unticked, the items stay in the "Qesktop Easy" folder on the Desktop. Hidden icons are always shown again.</value></data>
+  <data name="Setup_DeleteData" xml:space="preserve"><value>Also delete Qesktop Easy's data (settings, notes, reminders, saved layouts)</value></data>
+  <data name="Setup_DeleteDataDesc" xml:space="preserve"><value>Kept by default, for a later reinstall: {0}</value></data>
+  <data name="Setup_UninstallSafe" xml:space="preserve"><value>None of your files are deleted: a file with the same name on the Desktop gets a new name instead of being overwritten. Screenshots and screen recordings stay where they are.</value></data>
+  <data name="Setup_UninstallButton" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Setup_UninstalledTitle" xml:space="preserve"><value>Qesktop Easy was removed</value></data>
+  <data name="Setup_UninstalledText" xml:space="preserve"><value>{0} items were moved back to the Desktop or shown again. Start with Windows, the Desktop menu entry, the Start menu shortcut and the entry in Windows Settings → Apps were removed.</value></data>
+  <data name="Setup_RestoreFailed" xml:space="preserve"><value>{0} items could not be moved back (they may be open). They are still in the "Qesktop Easy" folder on the Desktop ({1}); Qesktop Easy's data was kept.</value></data>
+  <data name="Setup_DataDeleted" xml:space="preserve"><value>Qesktop Easy's data was deleted.</value></data>
+  <data name="Setup_DataKept" xml:space="preserve"><value>Qesktop Easy's data is kept in {0}.</value></data>
+  <data name="Setup_FolderKept" xml:space="preserve"><value>The program folder contains other files, so it was kept: {0}</value></data>
+  <data name="Startup_Install" xml:space="preserve"><value>Install on this PC</value></data>
+  <data name="Startup_InstallDesc" xml:space="preserve"><value>Running the portable copy. Install into {0} to get a Start menu shortcut and an entry in Windows Settings → Apps for uninstalling. No administrator rights needed.</value></data>
+  <data name="Startup_Installed" xml:space="preserve"><value>Installed in {0}. To uninstall: Windows Settings → Apps → Qesktop Easy.</value></data>
+  <data name="Startup_InstallButton" xml:space="preserve"><value>Install…</value></data>
+  <data name="About_Credit" xml:space="preserve"><value>Qesktop Easy {0} · GQ · Product by Opus 5.5</value></data>
+  <data name="Tray_Update" xml:space="preserve"><value>Update to version {0}…</value></data>
+  <data name="Update_Title" xml:space="preserve"><value>Qesktop Easy update</value></data>
+  <data name="Update_Heading" xml:space="preserve"><value>Qesktop Easy {0} is available</value></data>
+  <data name="Update_SubInstall" xml:space="preserve"><value>You are using {0}. Updating downloads the new version, checks its integrity, closes Qesktop Easy and opens the new version. Boxes, notes, reminders and settings are kept.</value></data>
+  <data name="Update_SubPortable" xml:space="preserve"><value>You are using {0} (portable copy, not installed). Open the download page to get the new version, or install on this PC (Settings → Startup) to update with one click next time.</value></data>
+  <data name="Update_Notes" xml:space="preserve"><value>What's new</value></data>
+  <data name="Update_NoNotes" xml:space="preserve"><value>(No release notes.)</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Update now</value></data>
+  <data name="Update_OpenPage" xml:space="preserve"><value>Open download page</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Update_Safety" xml:space="preserve"><value>Updates are downloaded only from Qesktop Easy's official release page on GitHub and installed only when their SHA-256 matches the checksum list published with them.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="Update_DownloadingPercent" xml:space="preserve"><value>Downloading… {0}%</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Verified. Qesktop Easy will close and open the new version in a moment.</value></data>
+  <data name="Update_NoPackage" xml:space="preserve"><value>This release has no matching package or no SHA-256 checksum list. Please use "Open download page".</value></data>
+  <data name="Update_BadChecksum" xml:space="preserve"><value>The download does not match its SHA-256 checksum, so it was discarded and nothing was installed. Please try again later.</value></data>
+  <data name="Update_Cancelled" xml:space="preserve"><value>The download was cancelled.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>The update could not be downloaded: {0}</value></data>
+  <data name="Update_NotificationTitle" xml:space="preserve"><value>Qesktop Easy update available</value></data>
+  <data name="Update_NotificationText" xml:space="preserve"><value>Version {0} is available. Click to see what's new.</value></data>
+  <data name="Update_SettingTitle" xml:space="preserve"><value>Check for updates automatically</value></data>
+  <data name="Update_SettingDesc" xml:space="preserve"><value>Every 2 weeks, asks Qesktop Easy's release page on GitHub whether there is a new version. Only the current version number is sent; nothing is downloaded or installed without your consent.</value></data>
+  <data name="Update_CheckNowTitle" xml:space="preserve"><value>Version</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>You are using the latest version ({0}).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Could not check (no network or GitHub did not answer). It will try again later.</value></data>
+  <data name="Update_NotConfigured" xml:space="preserve"><value>This build has no update source.</value></data>
+  <data name="Update_StatusAvailable" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="Update_StatusLast" xml:space="preserve"><value>Using {0}. Last checked: {1:yyyy-MM-dd HH:mm}.</value></data>
+  <data name="Update_StatusNever" xml:space="preserve"><value>Using {0}. Not checked for updates yet.</value></data>
+</root>

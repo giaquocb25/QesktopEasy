@@ -1,0 +1,36 @@
+<Window x:Class="SimpleFences.Poc.PocBoxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SimpleFences PoC Box"
+        Width="360" Height="260"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="True" ShowActivated="False" ResizeMode="NoResize"
+        AllowDrop="True" UseLayoutRounding="True">
+    <Border x:Name="Root" CornerRadius="12" Background="#B81C1C20" BorderBrush="#3DFFFFFF" BorderThickness="1">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="PoC Box" Foreground="#F2FFFFFF" FontSize="13" FontWeight="SemiBold"
+                       FontFamily="Segoe UI Variable Text, Segoe UI" Margin="14,10,14,8" />
+            <Border DockPanel.Dock="Top" Height="1" Background="#1FFFFFFF" Margin="10,0" />
+            <TextBlock x:Name="DropStatus" DockPanel.Dock="Bottom" Foreground="#B3FFFFFF" FontSize="11" Margin="14,0,14,8" />
+            <ItemsControl x:Name="Items" Margin="6,6,6,4">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="78" Padding="4,6" CornerRadius="6" Background="Transparent">
+                            <StackPanel>
+                                <Image Source="{Binding Image}" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock Text="{Binding Name}" Foreground="White" FontSize="12" TextAlignment="Center"
+                                           TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="32" Margin="0,4,0,0"
+                                           FontFamily="Segoe UI Variable Text, Segoe UI" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+    </Border>
+</Window>

@@ -1,0 +1,63 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.CapturePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Capture}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Capture_Subtitle}" />
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Capture_ScreenshotSection}" />
+        <s:SettingCard Title="{l:Tr Capture_ScreenshotFolder}" Description="{Binding ScreenshotFolderPath}">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Capture_ChooseFolder}" Command="{Binding ChooseScreenshotFolderCommand}" />
+                <Button Style="{StaticResource SF.Button}" Margin="8,0,0,0" Content="{l:Tr Common_OpenFolder}" Command="{Binding OpenScreenshotFolderCommand}" />
+            </StackPanel>
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Capture_Format}" Description="{l:Tr Capture_FormatDesc}">
+            <ComboBox MinWidth="220" ItemsSource="{Binding ScreenshotFormatOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding ScreenshotFormat}" AutomationProperties.Name="{l:Tr Capture_Format}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Capture_Clipboard}" Description="{l:Tr Capture_ClipboardDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ScreenshotToClipboard}" AutomationProperties.Name="{l:Tr Capture_Clipboard}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Capture_TimeNames}" Description="{l:Tr Capture_TimeNamesDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding TimestampFileNames}" AutomationProperties.Name="{l:Tr Capture_TimeNames}" />
+        </s:SettingCard>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Capture_RecordSection}" />
+        <s:SettingCard Title="{l:Tr Capture_VideoFolder}" Description="{Binding VideoFolderPath}">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Capture_ChooseFolder}" Command="{Binding ChooseVideoFolderCommand}" />
+                <Button Style="{StaticResource SF.Button}" Margin="8,0,0,0" Content="{l:Tr Common_OpenFolder}" Command="{Binding OpenVideoFolderCommand}" />
+            </StackPanel>
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Capture_DefaultLength}" Description="{l:Tr Capture_DefaultLengthDesc}">
+            <ComboBox MinWidth="160" ItemsSource="{Binding RecordingLimitOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding RecordingLimitSeconds}" AutomationProperties.Name="{l:Tr Capture_DefaultLength}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Record_Cursor}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding RecordCursor}" AutomationProperties.Name="{l:Tr Record_Cursor}" />
+        </s:SettingCard>
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE72E;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <StackPanel>
+                    <TextBlock Text="{l:Tr Capture_Privacy}" TextWrapping="Wrap" FontSize="13" />
+                    <TextBlock Text="{Binding CaptureSupportText}" TextWrapping="Wrap" FontSize="12.5" Margin="0,6,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Capture" />
+            <Button Style="{StaticResource SF.Button}" Margin="8,0,0,0" Content="{l:Tr Capture_DefaultFolders}" Command="{Binding UseDefaultCaptureFoldersCommand}"
+                    Visibility="{Binding HasCustomCaptureFolders, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

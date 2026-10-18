@@ -1,0 +1,28 @@
+<Window x:Class="SimpleFences.App.Views.UpdateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Title="{l:Tr Update_Title}" Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="22,18,22,18">
+        <TextBlock x:Name="Heading" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock x:Name="SubText" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+
+        <TextBlock Text="{l:Tr Update_Notes}" FontSize="13" FontWeight="SemiBold" Margin="0,16,0,6" />
+        <TextBox x:Name="NotesBox" IsReadOnly="True" TextWrapping="Wrap" Height="190" VerticalScrollBarVisibility="Auto"
+                 FontSize="12.5" Padding="8" AutomationProperties.Name="{l:Tr Update_Notes}" />
+
+        <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="0,14,0,0">
+            <ProgressBar x:Name="Progress" Height="6" Minimum="0" Maximum="1" />
+            <TextBlock x:Name="ProgressText" FontSize="12.5" Margin="0,6,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+        </StackPanel>
+        <TextBlock x:Name="ErrorText" Foreground="#C42B1C" FontSize="12.5" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        <TextBlock Text="{l:Tr Update_Safety}" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" Foreground="{DynamicResource SF.TextTertiary}" />
+
+        <DockPanel Margin="0,18,0,0" LastChildFill="False">
+            <Button x:Name="SkipButton" DockPanel.Dock="Left" Style="{StaticResource SF.SubtleButton}" Content="{l:Tr Update_Skip}" Click="Skip_Click" />
+            <Button x:Name="LaterButton" DockPanel.Dock="Right" Style="{StaticResource SF.Button}" Content="{l:Tr Update_Later}" MinWidth="96" Margin="8,0,0,0" Click="Later_Click" />
+            <Button x:Name="MainButton" DockPanel.Dock="Right" Style="{StaticResource SF.PrimaryButton}" MinWidth="130" IsDefault="True" Click="Main_Click" />
+        </DockPanel>
+    </StackPanel>
+</Window>

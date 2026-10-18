@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Neutral language: Vietnamese. Other languages: Strings.<code>.resx with the same keys (see Loc.Languages). -->
+
+  <data name="App_Name" xml:space="preserve"><value>Qesktop Easy</value></data>
+
+  <!-- Common -->
+  <data name="Common_Advanced" xml:space="preserve"><value>Cài đặt nâng cao</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Xong</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_OpenFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="Common_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="Toggle_On" xml:space="preserve"><value>Bật</value></data>
+  <data name="Toggle_Off" xml:space="preserve"><value>Tắt</value></data>
+
+  <!-- Box -->
+  <data name="Box_DefaultName" xml:space="preserve"><value>Box {0}</value></data>
+  <data name="Box_FirstName" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="Box_RecoveredName" xml:space="preserve"><value>Khôi phục ({0})</value></data>
+  <data name="Box_EmptyHint" xml:space="preserve"><value>Kéo biểu tượng vào đây</value></data>
+  <data name="Box_Collapse" xml:space="preserve"><value>Thu gọn</value></data>
+  <data name="Box_Expand" xml:space="preserve"><value>Mở rộng</value></data>
+  <data name="Box_MenuTooltip" xml:space="preserve"><value>Tùy chọn box</value></data>
+
+  <data name="BoxMenu_Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="BoxMenu_Collapse" xml:space="preserve"><value>Thu gọn</value></data>
+  <data name="BoxMenu_Expand" xml:space="preserve"><value>Mở rộng</value></data>
+  <data name="BoxMenu_SortBy" xml:space="preserve"><value>Sắp xếp theo</value></data>
+  <data name="BoxMenu_IconSize" xml:space="preserve"><value>Kích thước biểu tượng</value></data>
+  <data name="BoxMenu_Customize" xml:space="preserve"><value>Tùy chỉnh giao diện…</value></data>
+  <data name="BoxMenu_AddFiles" xml:space="preserve"><value>Thêm tệp…</value></data>
+  <data name="BoxMenu_AddFolder" xml:space="preserve"><value>Thêm thư mục…</value></data>
+  <data name="BoxMenu_OpenFolder" xml:space="preserve"><value>Mở thư mục của box</value></data>
+  <data name="BoxMenu_NewBox" xml:space="preserve"><value>Box mới</value></data>
+  <data name="BoxMenu_DrawBox" xml:space="preserve"><value>Vẽ box mới trên Desktop</value></data>
+  <data name="BoxMenu_HideAll" xml:space="preserve"><value>Ẩn tất cả box</value></data>
+  <data name="BoxMenu_Settings" xml:space="preserve"><value>Cài đặt Qesktop Easy…</value></data>
+  <data name="BoxMenu_Delete" xml:space="preserve"><value>Xóa box…</value></data>
+
+  <data name="Item_MoveToDesktop" xml:space="preserve"><value>Đưa về Desktop</value></data>
+  <data name="Item_MoveToDesktopMany" xml:space="preserve"><value>Đưa các mục đã chọn về Desktop</value></data>
+
+  <data name="IconSize_32" xml:space="preserve"><value>Nhỏ</value></data>
+  <data name="IconSize_48" xml:space="preserve"><value>Vừa</value></data>
+  <data name="IconSize_64" xml:space="preserve"><value>Lớn</value></data>
+  <data name="IconSize_80" xml:space="preserve"><value>Rất lớn</value></data>
+
+  <data name="Sort_Name" xml:space="preserve"><value>Tên</value></data>
+  <data name="Sort_Type" xml:space="preserve"><value>Loại tệp</value></data>
+  <data name="Sort_Date" xml:space="preserve"><value>Ngày sửa đổi</value></data>
+  <data name="Sort_Manual" xml:space="preserve"><value>Tùy ý (kéo icon để sắp xếp)</value></data>
+  <data name="Sort_Descending" xml:space="preserve"><value>Giảm dần</value></data>
+  <data name="Sort_UseDefault" xml:space="preserve"><value>Dùng cách sắp xếp mặc định</value></data>
+
+  <!-- Adding / moving -->
+  <data name="Add_PreviewTitle" xml:space="preserve"><value>Thêm mục vào “{0}”</value></data>
+  <data name="Add_PreviewMessage" xml:space="preserve"><value>Kiểm tra danh sách bên dưới. Mục trên Desktop sẽ được chuyển vào box; mục từ nơi khác chỉ được thêm lối tắt, tệp gốc giữ nguyên.</value></data>
+  <data name="Add_PreviewConfirm" xml:space="preserve"><value>Thêm {0} mục</value></data>
+  <data name="Add_PublicNote" xml:space="preserve"><value>{0} mục thuộc Desktop dùng chung của mọi tài khoản nên chỉ được sao chép lối tắt vào box; mục gốc vẫn ở trên Desktop.</value></data>
+  <data name="Add_StorageRootTitle" xml:space="preserve"><value>Không thể thêm thư mục này</value></data>
+  <data name="Add_StorageRootMessage" xml:space="preserve"><value>Đây là thư mục Qesktop Easy dùng để chứa nội dung các box nên không thể đưa vào box.</value></data>
+  <data name="AddFiles_Title" xml:space="preserve"><value>Thêm tệp vào “{0}”</value></data>
+  <data name="AddFolder_Title" xml:space="preserve"><value>Thêm thư mục vào “{0}”</value></data>
+
+  <data name="ToDesktop_Title" xml:space="preserve"><value>Đưa mục về Desktop</value></data>
+  <data name="ToDesktop_Message" xml:space="preserve"><value>Các mục đã chọn sẽ được chuyển ra Desktop. Mục trùng tên sẽ được đặt tên mới, không ghi đè.</value></data>
+  <data name="ToDesktop_Confirm" xml:space="preserve"><value>Đưa {0} mục về Desktop</value></data>
+
+  <data name="Transfer_FailedTitle" xml:space="preserve"><value>{0} mục chưa được di chuyển</value></data>
+  <data name="Transfer_FailedHint" xml:space="preserve"><value>Các mục này vẫn nằm nguyên chỗ cũ. Hãy đóng ứng dụng đang dùng chúng rồi thử lại.</value></data>
+  <data name="Transfer_More" xml:space="preserve"><value>… và {0} mục khác</value></data>
+  <data name="TransferError_None" xml:space="preserve"><value>không có lỗi</value></data>
+  <data name="TransferError_NotFound" xml:space="preserve"><value>không còn tồn tại</value></data>
+  <data name="TransferError_Locked" xml:space="preserve"><value>đang được mở bởi ứng dụng khác</value></data>
+  <data name="TransferError_AccessDenied" xml:space="preserve"><value>không đủ quyền truy cập, hoặc có tệp bên trong đang được mở</value></data>
+  <data name="TransferError_PathTooLong" xml:space="preserve"><value>đường dẫn quá dài</value></data>
+  <data name="TransferError_Unknown" xml:space="preserve"><value>lỗi không xác định (xem nhật ký)</value></data>
+  <data name="TransferKind_Move" xml:space="preserve"><value>Di chuyển</value></data>
+  <data name="TransferKind_CreateShortcut" xml:space="preserve"><value>Tạo lối tắt</value></data>
+  <data name="TransferKind_CopyFile" xml:space="preserve"><value>Sao chép lối tắt</value></data>
+  <data name="TransferKind_Skip" xml:space="preserve"><value>Bỏ qua</value></data>
+  <data name="TransferKind_HideOnDesktop" xml:space="preserve"><value>Ẩn trên Desktop</value></data>
+  <data name="TransferKind_UnhideOriginal" xml:space="preserve"><value>Hiện lại trên Desktop</value></data>
+  <data name="Preview_Unhide" xml:space="preserve"><value>Hiện lại {0} trên Desktop (tệp chưa từng bị di chuyển)</value></data>
+
+  <data name="Preview_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="Preview_Count" xml:space="preserve"><value>Đã chọn {0}/{1}</value></data>
+  <data name="Preview_FromTo" xml:space="preserve"><value>{0}  →  {1}</value></data>
+  <data name="Preview_To" xml:space="preserve"><value>→ {0}</value></data>
+  <data name="Preview_Renamed" xml:space="preserve"><value>(đặt tên mới “{0}” vì trùng tên)</value></data>
+  <data name="Preview_RenameNote" xml:space="preserve"><value>{0} mục sẽ được đặt tên mới vì ở đích đã có mục cùng tên. Không tệp nào bị ghi đè.</value></data>
+  <data name="Preview_BoxName" xml:space="preserve"><value>Công việc</value></data>
+  <data name="Preview_Folder" xml:space="preserve"><value>Tài liệu</value></data>
+  <data name="Preview_App" xml:space="preserve"><value>Notepad</value></data>
+  <data name="Preview_Explorer" xml:space="preserve"><value>File Explorer</value></data>
+  <data name="Preview_Document" xml:space="preserve"><value>Ghi chú.txt</value></data>
+
+  <data name="Rename_ErrorTitle" xml:space="preserve"><value>Không đổi tên được</value></data>
+  <data name="Rename_Exists" xml:space="preserve"><value>Đã có một mục tên “{0}”.</value></data>
+  <data name="Rename_Invalid" xml:space="preserve"><value>Tên không hợp lệ. Tên không được chứa các ký tự \ / : * ? &quot; &lt; &gt; | và không được kết thúc bằng dấu chấm hoặc khoảng trắng.</value></data>
+
+  <!-- Delete / restore all -->
+  <data name="Delete_Title" xml:space="preserve"><value>Xóa box “{0}”</value></data>
+  <data name="Delete_Message" xml:space="preserve"><value>Xóa box không bao giờ xóa tệp. Các mục dưới đây sẽ được đưa về Desktop trước, sau đó box mới bị xóa. Nếu bạn bỏ chọn mục nào, mục đó ở lại và box được giữ.</value></data>
+  <data name="Delete_Confirm" xml:space="preserve"><value>Đưa {0} mục về Desktop và xóa box</value></data>
+  <data name="Delete_EmptyTitle" xml:space="preserve"><value>Xóa box “{0}”?</value></data>
+  <data name="Delete_EmptyMessage" xml:space="preserve"><value>Box này đang trống. Thư mục trống của box cũng sẽ được dọn đi.</value></data>
+  <data name="Delete_EmptyConfirm" xml:space="preserve"><value>Xóa box</value></data>
+  <data name="Delete_NotEmptyTitle" xml:space="preserve"><value>Box chưa được xóa</value></data>
+  <data name="Delete_NotEmptyMessage" xml:space="preserve"><value>Một số mục vẫn còn trong box (bị bỏ chọn, đang mở hoặc thiếu quyền), nên box được giữ lại để không mất tệp.</value></data>
+
+  <data name="RestoreAll_Title" xml:space="preserve"><value>Đưa tất cả mục về Desktop</value></data>
+  <data name="RestoreAll_Message" xml:space="preserve"><value>Mọi tệp và thư mục trong các box sẽ được chuyển trở lại Desktop. Mục trùng tên sẽ được đặt tên mới, không ghi đè. Bỏ chọn những mục bạn muốn giữ trong box.</value></data>
+  <data name="RestoreAll_Confirm" xml:space="preserve"><value>Đưa {0} mục về Desktop</value></data>
+  <data name="RestoreAll_DoneTitle" xml:space="preserve"><value>Đã đưa về Desktop</value></data>
+  <data name="RestoreAll_DoneMessage" xml:space="preserve"><value>Đã đưa {0} mục về Desktop. Các box vẫn còn và hiện đang trống.</value></data>
+  <data name="RestoreAll_NothingTitle" xml:space="preserve"><value>Không có gì để đưa về</value></data>
+  <data name="RestoreAll_NothingMessage" xml:space="preserve"><value>Các box đều đang trống.</value></data>
+
+  <!-- Draw -->
+  <data name="Draw_Hint" xml:space="preserve"><value>Kéo chuột để vẽ box mới  ·  Esc hoặc chuột phải để hủy</value></data>
+  <data name="Draw_FoundTitle" xml:space="preserve"><value>Tìm thấy {0} biểu tượng trong vùng vừa vẽ</value></data>
+  <data name="Draw_FoundMessage" xml:space="preserve"><value>Chọn những mục muốn đưa vào box mới. Mục không được chọn vẫn ở trên Desktop (và có thể bị box che khuất).</value></data>
+  <data name="Draw_FoundConfirm" xml:space="preserve"><value>Đưa {0} mục vào box</value></data>
+  <data name="Draw_NoIconsTitle" xml:space="preserve"><value>Đã tạo box trống</value></data>
+  <data name="Draw_NoIconsMessage" xml:space="preserve"><value>Không nhận diện được biểu tượng nào trong vùng vừa vẽ. Bạn có thể kéo biểu tượng vào box hoặc dùng “Thêm tệp…” trong menu box.</value></data>
+
+  <!-- Style editor -->
+  <data name="Editor_Title" xml:space="preserve"><value>Giao diện: {0}</value></data>
+  <data name="Editor_UseDefault" xml:space="preserve"><value>Dùng kiểu chung</value></data>
+  <data name="Editor_UseDefaultDesc" xml:space="preserve"><value>Tắt để box này có màu sắc và kích thước riêng.</value></data>
+  <data name="Editor_ApplyAll" xml:space="preserve"><value>Áp dụng cho mọi box</value></data>
+  <data name="Editor_ApplyAllTitle" xml:space="preserve"><value>Áp dụng kiểu này cho mọi box?</value></data>
+  <data name="Editor_ApplyAllMessage" xml:space="preserve"><value>Kiểu này sẽ trở thành kiểu chung và thay thế kiểu riêng của mọi box khác.</value></data>
+  <data name="Editor_ApplyAllConfirm" xml:space="preserve"><value>Áp dụng</value></data>
+
+  <!-- Style controls -->
+  <data name="Style_Background" xml:space="preserve"><value>Màu nền</value></data>
+  <data name="Style_BackgroundDesc" xml:space="preserve"><value>Chọn màu có sẵn hoặc nhập mã màu dạng #RRGGBB.</value></data>
+  <data name="Style_HexTooltip" xml:space="preserve"><value>Mã màu #RRGGBB</value></data>
+  <data name="Style_Transparency" xml:space="preserve"><value>Độ trong suốt</value></data>
+  <data name="Style_TransparencyDesc" xml:space="preserve"><value>Càng cao càng thấy rõ hình nền phía sau.</value></data>
+  <data name="Style_CornerRadius" xml:space="preserve"><value>Bo góc</value></data>
+  <data name="Style_Border" xml:space="preserve"><value>Đường viền</value></data>
+  <data name="Style_BorderThickness" xml:space="preserve"><value>Độ dày</value></data>
+  <data name="Style_BorderOpacity" xml:space="preserve"><value>Độ đậm của viền</value></data>
+  <data name="Style_TitleSection" xml:space="preserve"><value>Tiêu đề</value></data>
+  <data name="Style_ShowTitle" xml:space="preserve"><value>Hiện tiêu đề</value></data>
+  <data name="Style_ShowTitleDesc" xml:space="preserve"><value>Khi tắt, đưa chuột vào box để thấy thanh kéo.</value></data>
+  <data name="Style_TitleOnHover" xml:space="preserve"><value>Chỉ hiện tiêu đề khi di chuột vào box</value></data>
+  <data name="Style_TitleOnHoverDesc" xml:space="preserve"><value>Giữ box gọn gàng khi không dùng.</value></data>
+  <data name="Style_TitleSize" xml:space="preserve"><value>Cỡ chữ tiêu đề</value></data>
+  <data name="Style_TitleCentered" xml:space="preserve"><value>Căn giữa tiêu đề</value></data>
+  <data name="Style_TextSection" xml:space="preserve"><value>Chữ</value></data>
+  <data name="Style_TextColor" xml:space="preserve"><value>Màu chữ</value></data>
+  <data name="Style_TextShadow" xml:space="preserve"><value>Đổ bóng chữ</value></data>
+  <data name="Style_TextShadowDesc" xml:space="preserve"><value>Giúp chữ dễ đọc trên hình nền sáng hoặc nhiều chi tiết.</value></data>
+  <data name="Style_IconSection" xml:space="preserve"><value>Biểu tượng</value></data>
+  <data name="Style_IconSize" xml:space="preserve"><value>Kích thước biểu tượng</value></data>
+  <data name="Style_IconSizeDesc" xml:space="preserve"><value>Biểu tượng luôn được lấy ở độ phân giải phù hợp với màn hình.</value></data>
+  <data name="Style_IconSpacing" xml:space="preserve"><value>Khoảng cách giữa các biểu tượng</value></data>
+  <data name="Style_LabelLines" xml:space="preserve"><value>Số dòng tối đa của tên</value></data>
+
+  <!-- Settings window -->
+  <data name="Settings_Title" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Settings_WindowTitle" xml:space="preserve"><value>Cài đặt Qesktop Easy</value></data>
+  <data name="Settings_LocalOnly" xml:space="preserve"><value>Không telemetry. Mạng chỉ dùng cho thời tiết (MET Norway) và kiểm tra cập nhật (GitHub).</value></data>
+  <data name="Settings_ResetPage" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Settings_ResetDone" xml:space="preserve"><value>Đã khôi phục mặc định cho trang này.</value></data>
+  <data name="Nav_Appearance" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Nav_Boxes" xml:space="preserve"><value>Hộp và biểu tượng</value></data>
+  <data name="Nav_Shortcuts" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Nav_Startup" xml:space="preserve"><value>Khởi động</value></data>
+  <data name="Nav_Backup" xml:space="preserve"><value>Sao lưu</value></data>
+  <data name="Nav_AdvancedHeader" xml:space="preserve"><value>NÂNG CAO</value></data>
+  <data name="Nav_Performance" xml:space="preserve"><value>Hiệu năng</value></data>
+  <data name="Nav_Integration" xml:space="preserve"><value>Tích hợp Desktop</value></data>
+  <data name="Nav_Diagnostics" xml:space="preserve"><value>Chẩn đoán</value></data>
+  <data name="Nav_Data" xml:space="preserve"><value>Lưu trữ dữ liệu</value></data>
+  <data name="Settings_ShowAdvanced" xml:space="preserve"><value>Hiện cài đặt nâng cao</value></data>
+
+  <data name="Appearance_Subtitle" xml:space="preserve"><value>Kiểu chung cho mọi box, áp dụng ngay khi bạn chỉnh. Mỗi box vẫn có thể có kiểu riêng: nhấp chuột phải vào box → Tùy chỉnh giao diện.</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Ngôn ngữ (Language)</value></data>
+  <data name="Appearance_LanguageDesc" xml:space="preserve"><value>Ngôn ngữ hiển thị của ứng dụng. Áp dụng ngay, không cần khởi động lại.</value></data>
+
+  <!-- Graphics presets -->
+  <data name="Graphics_Preset" xml:space="preserve"><value>Mức đồ họa</value></data>
+  <data name="Graphics_PresetHint" xml:space="preserve"><value>Cả ba mức có đủ mọi chức năng, chỉ khác hiệu ứng.</value></data>
+  <data name="Graphics_Low" xml:space="preserve"><value>Nhẹ</value></data>
+  <data name="Graphics_Medium" xml:space="preserve"><value>Cân bằng</value></data>
+  <data name="Graphics_High" xml:space="preserve"><value>Cao cấp</value></data>
+  <data name="Graphics_LowDesc" xml:space="preserve"><value>Nền màu đặc, không hoạt ảnh. Nhẹ nhất, hợp với máy văn phòng và máy cấu hình thấp.</value></data>
+  <data name="Graphics_MediumDesc" xml:space="preserve"><value>Nền trong suốt vừa phải, đổ bóng nhẹ, hoạt ảnh ngắn. Khuyên dùng cho đa số máy.</value></data>
+  <data name="Graphics_HighDesc" xml:space="preserve"><value>Nền kính mờ lấy từ hình nền, đổ bóng sâu hơn, chuyển động mượt. Khi đứng yên không tốn thêm tài nguyên.</value></data>
+  <data name="Graphics_More" xml:space="preserve"><value>Tùy chỉnh hiệu năng</value></data>
+  <data name="Graphics_ReduceAnimations" xml:space="preserve"><value>Giảm hoạt ảnh</value></data>
+  <data name="Graphics_ReduceAnimationsDesc" xml:space="preserve"><value>Tắt mọi chuyển động; box và biểu tượng thay đổi ngay lập tức.</value></data>
+  <data name="Graphics_ReduceTransparency" xml:space="preserve"><value>Giảm trong suốt</value></data>
+  <data name="Graphics_ReduceTransparencyDesc" xml:space="preserve"><value>Dùng nền màu đặc cho box: nhẹ hơn và chữ dễ đọc hơn.</value></data>
+  <data name="Graphics_ReduceOnBattery" xml:space="preserve"><value>Giảm hiệu ứng khi dùng pin</value></data>
+  <data name="Graphics_ReduceOnBatteryDesc" xml:space="preserve"><value>Khi laptop chạy bằng pin, tạm dùng mức Nhẹ để tiết kiệm pin; tự trở lại khi cắm sạc.</value></data>
+  <data name="Graphics_Recommended" xml:space="preserve"><value>Dùng cài đặt đề xuất</value></data>
+  <data name="Graphics_RecommendedDesc" xml:space="preserve"><value>Chọn mức phù hợp với máy này, dựa trên CPU, bộ nhớ, pin và cài đặt hiệu ứng của Windows.</value></data>
+  <data name="Graphics_RecommendedButton" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Graphics_RecommendedApplied" xml:space="preserve"><value>Đã áp dụng cài đặt đề xuất: mức {0}.</value></data>
+  <data name="Graphics_Status" xml:space="preserve"><value>Đang dùng: {0}, {1}.</value></data>
+  <data name="Graphics_Surface_Solid" xml:space="preserve"><value>nền màu đặc</value></data>
+  <data name="Graphics_Surface_Translucent" xml:space="preserve"><value>nền trong suốt</value></data>
+  <data name="Graphics_Surface_Frosted" xml:space="preserve"><value>nền kính mờ</value></data>
+  <data name="Graphics_AnimationsOn" xml:space="preserve"><value>có hoạt ảnh</value></data>
+  <data name="Graphics_AnimationsOff" xml:space="preserve"><value>không hoạt ảnh</value></data>
+  <data name="Graphics_Reason_battery" xml:space="preserve"><value>(Máy đang dùng pin hoặc bật Chế độ laptop.)</value></data>
+  <data name="Graphics_Reason_reduce-transparency" xml:space="preserve"><value>(Đang bật Giảm trong suốt.)</value></data>
+  <data name="Graphics_Reason_windows-transparency-off" xml:space="preserve"><value>(Windows đang tắt hiệu ứng trong suốt.)</value></data>
+  <data name="Graphics_Reason_no-wallpaper-image" xml:space="preserve"><value>(Không đọc được ảnh nền nên dùng nền trong suốt thường.)</value></data>
+  <data name="Graphics_Reason_reduce-animations" xml:space="preserve"><value>(Đang bật Giảm hoạt ảnh.)</value></data>
+  <data name="Graphics_Reason_windows-animations-off" xml:space="preserve"><value>(Windows đang tắt hoạt ảnh.)</value></data>
+  <data name="Appearance_Preview" xml:space="preserve"><value>Xem trước</value></data>
+  <data name="Appearance_Theme" xml:space="preserve"><value>Chủ đề box</value></data>
+  <data name="Appearance_ThemeDesc" xml:space="preserve"><value>Đổi chủ đề sẽ đặt lại màu nền, viền và chữ theo chủ đề đó.</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Theo Windows</value></data>
+  <data name="Appearance_ColorsSection" xml:space="preserve"><value>Màu sắc và hình dạng</value></data>
+  <data name="Appearance_Arrows" xml:space="preserve"><value>Hiện mũi tên trên lối tắt</value></data>
+  <data name="Appearance_ArrowsDesc" xml:space="preserve"><value>Giống biểu tượng lối tắt trên Desktop của Windows.</value></data>
+  <data name="Appearance_Thumbnails" xml:space="preserve"><value>Hiện ảnh thu nhỏ cho hình ảnh</value></data>
+  <data name="Appearance_ThumbnailsDesc" xml:space="preserve"><value>Tắt để chỉ hiện biểu tượng loại tệp. Tệp chỉ có trên đám mây luôn hiện biểu tượng để không bị tải xuống.</value></data>
+  <data name="Appearance_ApplyAll" xml:space="preserve"><value>Áp dụng kiểu chung cho mọi box</value></data>
+  <data name="Appearance_ApplyAllDesc" xml:space="preserve"><value>Các box đang dùng kiểu riêng sẽ chuyển sang kiểu chung ở trang này.</value></data>
+  <data name="Appearance_ApplyAllButton" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="ApplyAll_Title" xml:space="preserve"><value>Áp dụng kiểu chung cho mọi box?</value></data>
+  <data name="ApplyAll_Message" xml:space="preserve"><value>{0} box đang có kiểu riêng. Kiểu riêng của các box này sẽ được thay bằng kiểu chung.</value></data>
+  <data name="ApplyAll_Confirm" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="ApplyAll_Done" xml:space="preserve"><value>Đã áp dụng kiểu chung cho mọi box.</value></data>
+
+  <data name="Boxes_Subtitle" xml:space="preserve"><value>Cách box phản hồi chuột, kéo thả và cách box xếp trên Desktop.</value></data>
+  <data name="Boxes_ArrangeSection" xml:space="preserve"><value>Sắp xếp và căn lề</value></data>
+  <data name="Behavior_OpenWith" xml:space="preserve"><value>Mở tệp và ứng dụng bằng</value></data>
+  <data name="Behavior_OpenDoubleClick" xml:space="preserve"><value>Nhấp đúp</value></data>
+  <data name="Behavior_OpenSingleClick" xml:space="preserve"><value>Nhấp một lần</value></data>
+  <data name="Behavior_TitleDoubleClick" xml:space="preserve"><value>Nhấp đúp vào tiêu đề box</value></data>
+  <data name="Behavior_TitleDoubleClickDesc" xml:space="preserve"><value>Kéo tiêu đề để di chuyển box; nhấp chuột phải để mở menu box.</value></data>
+  <data name="Behavior_TitleDblCollapse" xml:space="preserve"><value>Thu gọn / mở rộng box</value></data>
+  <data name="Behavior_TitleDblRename" xml:space="preserve"><value>Đổi tên box</value></data>
+  <data name="Behavior_TitleDblNone" xml:space="preserve"><value>Không làm gì</value></data>
+  <data name="Behavior_HoverExpand" xml:space="preserve"><value>Mở box đã thu gọn khi di chuột vào</value></data>
+  <data name="Behavior_HoverExpandDesc" xml:space="preserve"><value>Box thu gọn tạm mở ra khi bạn đưa chuột vào và thu lại khi chuột rời đi.</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Phím tắt dùng được ở mọi nơi trong Windows. Mỗi thao tác có một phím tắt riêng.</value></data>
+  <data name="Shortcuts_Hint" xml:space="preserve"><value>Bấm vào ô rồi nhấn tổ hợp phím mới (ví dụ Ctrl+Alt+D). Backspace để tắt phím tắt, Esc để thôi. Qesktop Easy không cho hai thao tác dùng chung một phím tắt và sẽ báo nếu phím tắt trùng với Windows hoặc ứng dụng khác.</value></data>
+  <data name="Shortcut_ToggleBoxes" xml:space="preserve"><value>Ẩn/hiện tất cả box</value></data>
+  <data name="Shortcut_ToggleBoxesDesc" xml:space="preserve"><value>Ẩn nhanh mọi box khi cần màn hình trống, nhấn lại để hiện.</value></data>
+  <data name="Shortcut_QuickActions" xml:space="preserve"><value>Mở Thao tác nhanh</value></data>
+  <data name="Shortcut_QuickActionsDesc" xml:space="preserve"><value>Bảng nhỏ gần khay hệ thống với các việc hay dùng: box mới, vẽ box, lưu bố cục…</value></data>
+  <data name="Behavior_HotkeyTooltip" xml:space="preserve"><value>Nhấn tổ hợp phím, ví dụ Ctrl+Alt+D</value></data>
+  <data name="Behavior_HotkeyNone" xml:space="preserve"><value>Không dùng</value></data>
+  <data name="Behavior_HotkeyChanged" xml:space="preserve"><value>Đã đổi phím tắt.</value></data>
+  <data name="Behavior_DragSection" xml:space="preserve"><value>Kéo thả</value></data>
+  <data name="Behavior_DropFromDesktop" xml:space="preserve"><value>Khi kéo mục từ Desktop vào box</value></data>
+  <data name="Behavior_DropFromDesktopDesc" xml:space="preserve"><value>Khi chọn di chuyển, tệp được chuyển vào thư mục ẩn “Qesktop Easy” trên Desktop và luôn lấy lại được.</value></data>
+  <data name="Behavior_DropMove" xml:space="preserve"><value>Di chuyển vào box (Desktop gọn hơn)</value></data>
+  <data name="Behavior_DropShortcut" xml:space="preserve"><value>Tạo lối tắt (giữ nguyên trên Desktop)</value></data>
+  <data name="Behavior_HideOnDesktop" xml:space="preserve"><value>Ẩn biểu tượng trên Desktop thay vì di chuyển tệp</value></data>
+  <data name="Behavior_HideOnDesktopDesc" xml:space="preserve"><value>Tệp giữ nguyên vị trí và đường dẫn trên Desktop, chỉ được đặt thuộc tính Ẩn; box chứa một lối tắt tới nó. Đưa mục ra khỏi box, xóa box hoặc “Đưa tất cả về Desktop” sẽ hiện lại biểu tượng.</value></data>
+  <data name="Behavior_SuperHide" xml:space="preserve"><value>Ẩn hoàn toàn, kể cả khi Explorer bật “Hiện mục ẩn”</value></data>
+  <data name="Behavior_SuperHideDesc" xml:space="preserve"><value>Thêm thuộc tính Hệ thống (System) để Explorer coi biểu tượng là tệp hệ thống được bảo vệ. Chúng chỉ hiện lại nếu bạn tắt “Ẩn tệp hệ thống được bảo vệ” trong Explorer. Thuộc tính này được gỡ khi mục được đưa về Desktop.</value></data>
+  <data name="Behavior_HidePublic" xml:space="preserve"><value>Ẩn cả biểu tượng trên Desktop dùng chung (cần quyền Administrator)</value></data>
+  <data name="Behavior_HidePublicDesc" xml:space="preserve"><value>Một số trình cài đặt (Chrome, Edge, game launcher…) đặt lối tắt cho mọi tài khoản. Mỗi lần ẩn hoặc hiện lại, Windows sẽ hỏi xác nhận quyền Administrator một lần; biểu tượng bị ẩn với mọi tài khoản trên máy này.</value></data>
+  <data name="Behavior_ShowAllHidden" xml:space="preserve"><value>Hiện lại mọi biểu tượng đã ẩn</value></data>
+  <data name="Behavior_ShowAllHiddenDesc" xml:space="preserve"><value>Hiện lại tất cả biểu tượng Qesktop Easy đã ẩn trên Desktop và gỡ lối tắt tương ứng khỏi các box.</value></data>
+  <data name="Behavior_ShowAllHiddenButton" xml:space="preserve"><value>Hiện lại…</value></data>
+  <data name="ShowAll_Title" xml:space="preserve"><value>Hiện lại mọi biểu tượng đã ẩn?</value></data>
+  <data name="ShowAll_Message" xml:space="preserve"><value>{0} biểu tượng sẽ hiện lại trên Desktop và lối tắt của chúng sẽ được gỡ khỏi các box. Không tệp nào bị di chuyển hay xóa.</value></data>
+  <data name="ShowAll_PublicNote" xml:space="preserve"><value>{0} biểu tượng thuộc Desktop dùng chung: Windows sẽ hỏi quyền Administrator một lần.</value></data>
+  <data name="ShowAll_Confirm" xml:space="preserve"><value>Hiện lại</value></data>
+  <data name="ShowAll_NoneTitle" xml:space="preserve"><value>Không có biểu tượng nào đang ẩn</value></data>
+  <data name="ShowAll_NoneMessage" xml:space="preserve"><value>Qesktop Easy hiện không ẩn biểu tượng nào trên Desktop.</value></data>
+  <data name="ShowAll_DoneTitle" xml:space="preserve"><value>Đã hiện lại</value></data>
+  <data name="ShowAll_DoneMessage" xml:space="preserve"><value>Đã hiện lại {0} biểu tượng trên Desktop.</value></data>
+  <data name="HidePublic_FoundTitle" xml:space="preserve"><value>Ẩn {0} biểu tượng của Desktop dùng chung?</value></data>
+  <data name="HidePublic_FoundMessage" xml:space="preserve"><value>Các lối tắt sau đã được sao chép vào box nhưng bản gốc vẫn hiện trên Desktop dùng chung:
+{0}
+
+Windows sẽ hỏi quyền Administrator một lần. Biểu tượng sẽ bị ẩn với mọi tài khoản trên máy này và hiện lại khi bạn đưa chúng ra khỏi box.</value></data>
+  <data name="HidePublic_Confirm" xml:space="preserve"><value>Ẩn ngay</value></data>
+  <data name="HidePublic_DoneTitle" xml:space="preserve"><value>Desktop dùng chung</value></data>
+  <data name="HidePublic_DoneMessage" xml:space="preserve"><value>Đã ẩn {0} biểu tượng.</value></data>
+  <data name="HidePublic_Declined" xml:space="preserve"><value>Chưa ẩn được biểu tượng nào vì quyền Administrator chưa được cấp.</value></data>
+  <data name="Hide_PublicNotApproved" xml:space="preserve"><value>{0} biểu tượng của Desktop dùng chung chưa được ẩn vì quyền Administrator chưa được cấp; box vẫn có bản sao của chúng.</value></data>
+  <data name="Hide_PublicOrphan" xml:space="preserve"><value>“{0}” trên Desktop dùng chung vẫn đang ẩn. Để hiện lại: Cài đặt → Tích hợp Desktop (nâng cao) → Hiện lại mọi biểu tượng đã ẩn.</value></data>
+  <data name="Behavior_HiddenItemsVisibleWarning" xml:space="preserve"><value>Explorer đang bật “Hiện mục ẩn” nên biểu tượng đã ẩn vẫn hiện mờ trên Desktop. Tắt trong Explorer: Xem → Hiện → Mục ẩn.</value></data>
+  <data name="Behavior_ExternalNote" xml:space="preserve"><value>Mục kéo từ thư mục khác, ổ đĩa khác hoặc Desktop dùng chung luôn được thêm dưới dạng lối tắt; tệp gốc không bị di chuyển hay xóa.</value></data>
+  <data name="Behavior_BulkConfirm" xml:space="preserve"><value>Hỏi lại khi thao tác với nhiều mục</value></data>
+  <data name="Behavior_BulkConfirmDesc" xml:space="preserve"><value>Hiện danh sách để xác nhận khi kéo thả hoặc di chuyển từ số mục này trở lên.</value></data>
+  <data name="Behavior_DesktopMenu" xml:space="preserve"><value>Thêm “Tạo box Qesktop Easy tại đây” vào menu chuột phải của Desktop</value></data>
+  <data name="Behavior_DesktopMenuDesc" xml:space="preserve"><value>Trên Windows 11, mục này nằm trong “Hiện thêm tùy chọn”.</value></data>
+  <data name="Hotkey_Active" xml:space="preserve"><value>Đang dùng {0}.</value></data>
+  <data name="Hotkey_Disabled" xml:space="preserve"><value>Phím tắt đang tắt.</value></data>
+  <data name="Hotkey_InUse" xml:space="preserve"><value>{0} đang được ứng dụng khác sử dụng. Hãy chọn tổ hợp khác.</value></data>
+  <data name="Hotkey_Duplicate" xml:space="preserve"><value>{0} đang dùng cho một thao tác khác nên chưa hoạt động.</value></data>
+  <data name="Hotkey_DuplicateRejected" xml:space="preserve"><value>{0} đã dùng cho “{1}”. Hãy chọn tổ hợp khác.</value></data>
+  <data name="Hotkey_Warn_Windows" xml:space="preserve"><value>Lưu ý: Windows dùng tổ hợp này, nên chọn tổ hợp khác.</value></data>
+  <data name="Hotkey_Warn_WindowsKey" xml:space="preserve"><value>Lưu ý: nhiều tổ hợp có phím Windows đã được Windows dành riêng.</value></data>
+  <data name="Hotkey_Warn_CommonApplication" xml:space="preserve"><value>Lưu ý: nhiều ứng dụng dùng tổ hợp này (ví dụ sao chép, lưu); nên dùng Ctrl+Alt + một phím.</value></data>
+  <data name="Layout_IconsSection" xml:space="preserve"><value>Biểu tượng</value></data>
+  <data name="Layout_Lines1" xml:space="preserve"><value>1 dòng</value></data>
+  <data name="Layout_Lines2" xml:space="preserve"><value>2 dòng</value></data>
+  <data name="Layout_Lines3" xml:space="preserve"><value>3 dòng</value></data>
+  <data name="Layout_Sort" xml:space="preserve"><value>Sắp xếp mặc định</value></data>
+  <data name="Layout_SortDesc" xml:space="preserve"><value>Thư mục luôn đứng trước. Mỗi box có thể chọn cách sắp xếp riêng trong menu box, hoặc bạn kéo icon trong box để tự sắp xếp.</value></data>
+  <data name="Layout_SortDescending" xml:space="preserve"><value>Giảm dần</value></data>
+  <data name="Layout_SnapGrid" xml:space="preserve"><value>Bắt dính vào lưới</value></data>
+  <data name="Layout_SnapGridDesc" xml:space="preserve"><value>Giúp các box thẳng hàng khi di chuyển và đổi kích thước.</value></data>
+  <data name="Layout_SnapEdges" xml:space="preserve"><value>Bắt dính vào cạnh màn hình và box khác</value></data>
+  <data name="Layout_SnapEdgesDesc" xml:space="preserve"><value>Giữ phím Alt khi kéo để đặt box tự do.</value></data>
+  <data name="Layout_GridSize" xml:space="preserve"><value>Kích thước ô lưới</value></data>
+  <data name="Layout_SnapDistance" xml:space="preserve"><value>Khoảng cách bắt dính</value></data>
+  <data name="Layout_BringOnScreen" xml:space="preserve"><value>Đưa box về vùng nhìn thấy</value></data>
+  <data name="Layout_BringOnScreenDesc" xml:space="preserve"><value>Dùng khi box nằm ngoài màn hình sau khi tháo màn hình phụ hoặc đổi độ phân giải.</value></data>
+  <data name="Layout_BringOnScreenButton" xml:space="preserve"><value>Đưa về</value></data>
+  <data name="Layout_BroughtOnScreen" xml:space="preserve"><value>Đã chỉnh vị trí {0} box.</value></data>
+
+  <data name="Backup_Subtitle" xml:space="preserve"><value>Lưu bố cục, sao lưu cài đặt và lấy lại tệp. Mọi dữ liệu chỉ được lưu trên máy này.</value></data>
+  <data name="Startup_Subtitle" xml:space="preserve"><value>Khi nào Qesktop Easy chạy và cách nó chạy nền.</value></data>
+  <data name="Startup_BackgroundTitle" xml:space="preserve"><value>Qesktop Easy chạy nền</value></data>
+  <data name="Startup_BackgroundText" xml:space="preserve"><value>Biểu tượng Qesktop Easy nằm ở khay hệ thống (góc phải thanh tác vụ). Đóng cửa sổ Cài đặt không tắt ứng dụng: các box vẫn ở trên Desktop. Khi bạn không thao tác, ứng dụng gần như không dùng CPU. Muốn tắt hẳn: nhấp chuột phải vào biểu tượng ở khay hệ thống → Thoát Qesktop Easy.</value></data>
+  <data name="Startup_Onboarding" xml:space="preserve"><value>Hướng dẫn ban đầu</value></data>
+  <data name="Startup_OnboardingDesc" xml:space="preserve"><value>Xem lại phần giới thiệu, chọn lại mức đồ họa, màu box và tạo thêm box mẫu.</value></data>
+  <data name="Startup_OnboardingButton" xml:space="preserve"><value>Xem lại</value></data>
+  <data name="Backup_StartWithWindows" xml:space="preserve"><value>Khởi động cùng Windows</value></data>
+  <data name="Backup_StartWithWindowsDesc" xml:space="preserve"><value>Mở Qesktop Easy ngay khi bạn đăng nhập Windows, không phải chờ các ứng dụng khởi động khác (dùng Task Scheduler, không cần quyền Administrator).</value></data>
+  <data name="Startup_TaskDescription" xml:space="preserve"><value>Qesktop Easy: hiện các box ngay khi đăng nhập Windows. Bật/tắt trong Cài đặt Qesktop Easy → Khởi động.</value></data>
+  <data name="Backup_SnapshotSection" xml:space="preserve"><value>Snapshot bố cục</value></data>
+  <data name="Backup_SaveSnapshot" xml:space="preserve"><value>Lưu snapshot bố cục</value></data>
+  <data name="Backup_SaveSnapshotDesc" xml:space="preserve"><value>Snapshot lưu vị trí, kích thước và kiểu của các box để khôi phục sau. Snapshot không chứa và không di chuyển tệp.</value></data>
+  <data name="Backup_SaveSnapshotButton" xml:space="preserve"><value>Lưu snapshot</value></data>
+  <data name="Backup_SnapshotNameTooltip" xml:space="preserve"><value>Tên snapshot (không bắt buộc)</value></data>
+  <data name="Backup_DefaultSnapshotName" xml:space="preserve"><value>Snapshot {0:dd/MM/yyyy HH:mm}</value></data>
+  <data name="Backup_SnapshotSaved" xml:space="preserve"><value>Đã lưu snapshot “{0}”.</value></data>
+  <data name="Backup_SnapshotDetails" xml:space="preserve"><value>{0} · {1} box · {2}</value></data>
+  <data name="Backup_UnnamedSnapshot" xml:space="preserve"><value>Snapshot không tên</value></data>
+  <data name="Backup_NoSnapshots" xml:space="preserve"><value>Chưa có snapshot nào.</value></data>
+  <data name="Backup_Restore" xml:space="preserve"><value>Khôi phục</value></data>
+  <data name="Backup_Delete" xml:space="preserve"><value>Xóa snapshot</value></data>
+  <data name="Backup_ConfigSection" xml:space="preserve"><value>Sao lưu cấu hình</value></data>
+  <data name="Backup_ExportImport" xml:space="preserve"><value>Xuất hoặc nhập cấu hình</value></data>
+  <data name="Backup_ExportImportDesc" xml:space="preserve"><value>Lưu toàn bộ cài đặt, kiểu và bố cục vào một tệp sao lưu (.qebackup) để chuyển sang máy khác hoặc cất giữ, rồi nạp lại khi cần. Tệp trong box không nằm trong bản sao lưu.</value></data>
+  <data name="Backup_Export" xml:space="preserve"><value>Xuất…</value></data>
+  <data name="Backup_Import" xml:space="preserve"><value>Nhập…</value></data>
+  <data name="Backup_StorageFolder" xml:space="preserve"><value>Thư mục chứa nội dung box</value></data>
+  <data name="Backup_RestoreAll" xml:space="preserve"><value>Đưa tất cả mục về Desktop</value></data>
+  <data name="Backup_RestoreAllDesc" xml:space="preserve"><value>Chuyển mọi tệp và thư mục trong các box trở lại Desktop. Bạn sẽ xem danh sách trước khi xác nhận; trùng tên thì đặt tên mới, không ghi đè.</value></data>
+  <data name="Backup_RestoreAllButton" xml:space="preserve"><value>Đưa về Desktop…</value></data>
+  <data name="Backup_AutoSnapshot" xml:space="preserve"><value>Tự lưu snapshot mỗi ngày</value></data>
+  <data name="Backup_AutoSnapshotDesc" xml:space="preserve"><value>Lưu bố cục một lần mỗi ngày khi Qesktop Easy khởi động.</value></data>
+  <data name="Backup_KeepSnapshots" xml:space="preserve"><value>Số snapshot tự động được giữ lại</value></data>
+  <data name="Backup_DataFolder" xml:space="preserve"><value>Thư mục dữ liệu và nhật ký</value></data>
+  <data name="Backup_ResetEverything" xml:space="preserve"><value>Đặt lại toàn bộ cài đặt</value></data>
+  <data name="Backup_ResetEverythingDesc" xml:space="preserve"><value>Đưa mọi cài đặt và kiểu về mặc định. Box, vị trí box và tệp trong box được giữ nguyên.</value></data>
+  <data name="Backup_ResetEverythingButton" xml:space="preserve"><value>Đặt lại…</value></data>
+
+  <!-- Snapshots, import/export, reset -->
+  <data name="SnapshotKind_Manual" xml:space="preserve"><value>thủ công</value></data>
+  <data name="SnapshotKind_Automatic" xml:space="preserve"><value>tự động</value></data>
+  <data name="SnapshotKind_BeforeRestore" xml:space="preserve"><value>trước khi khôi phục</value></data>
+  <data name="SnapshotKind_BeforeImport" xml:space="preserve"><value>trước khi nhập</value></data>
+  <data name="Snapshot_AutoName" xml:space="preserve"><value>Tự động hằng ngày</value></data>
+  <data name="Snapshot_BeforeRestoreName" xml:space="preserve"><value>Trước khi khôi phục</value></data>
+  <data name="Snapshot_BeforeImportName" xml:space="preserve"><value>Trước khi nhập cấu hình</value></data>
+  <data name="Snapshot_BeforeResetName" xml:space="preserve"><value>Trước khi đặt lại</value></data>
+  <data name="Snapshot_DeleteTitle" xml:space="preserve"><value>Xóa snapshot?</value></data>
+  <data name="Snapshot_DeleteMessage" xml:space="preserve"><value>Snapshot “{0}” sẽ bị xóa vĩnh viễn. Box và tệp không bị ảnh hưởng.</value></data>
+  <data name="Snapshot_DeleteConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Snapshot_ReadErrorTitle" xml:space="preserve"><value>Không đọc được snapshot</value></data>
+  <data name="Snapshot_ReadErrorMessage" xml:space="preserve"><value>Snapshot này bị hỏng hoặc đã bị xóa. Bố cục hiện tại không thay đổi.</value></data>
+  <data name="Restore_Title" xml:space="preserve"><value>Khôi phục snapshot?</value></data>
+  <data name="Restore_Message" xml:space="preserve"><value>Bố cục “{0}” có {1} box. Vị trí và kiểu của box sẽ thay đổi; tệp không bị di chuyển. Bố cục hiện tại sẽ được lưu thành snapshot trước khi khôi phục.</value></data>
+  <data name="Restore_Confirm" xml:space="preserve"><value>Khôi phục</value></data>
+  <data name="Restore_Done" xml:space="preserve"><value>Đã khôi phục bố cục “{0}”.</value></data>
+  <data name="Restore_DoneTitle" xml:space="preserve"><value>Hoàn tất</value></data>
+  <data name="Restore_Kept" xml:space="preserve"><value>{0} box hiện có không thuộc bố cục này nhưng vẫn chứa mục nên đã được giữ lại.</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>Sao lưu Qesktop Easy</value></data>
+  <data name="Export_Filter" xml:space="preserve"><value>Bản sao lưu Qesktop Easy (*.qebackup)|*.qebackup|Tệp cấu hình JSON (*.json)|*.json</value></data>
+  <data name="Import_Filter" xml:space="preserve"><value>Bản sao lưu Qesktop Easy (*.qebackup, *.json)|*.qebackup;*.json</value></data>
+  <data name="Export_DoneTitle" xml:space="preserve"><value>Đã sao lưu</value></data>
+  <data name="Export_DoneMessage" xml:space="preserve"><value>Đã lưu bản sao lưu “{0}”. Mở Cài đặt → Sao lưu → Nhập… trên máy bất kỳ để dùng lại.</value></data>
+  <data name="Export_ErrorTitle" xml:space="preserve"><value>Không sao lưu được</value></data>
+  <data name="Export_ErrorMessage" xml:space="preserve"><value>Không ghi được tệp vào thư mục đã chọn. Hãy thử thư mục khác, ví dụ Tài liệu (Documents).</value></data>
+  <data name="Import_Title" xml:space="preserve"><value>Nhập bản sao lưu Qesktop Easy</value></data>
+  <data name="Import_ConfirmTitle" xml:space="preserve"><value>Nhập cấu hình?</value></data>
+  <data name="Import_ConfirmMessage" xml:space="preserve"><value>Tệp chứa {0} box. Cài đặt, kiểu và bố cục hiện tại sẽ được thay thế; một snapshot sẽ được lưu trước để bạn có thể khôi phục lại. Tệp trong box không bị di chuyển.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Nhập</value></data>
+  <data name="Import_Done" xml:space="preserve"><value>Đã nhập cấu hình.</value></data>
+  <data name="Import_ErrorTitle" xml:space="preserve"><value>Không nhập được cấu hình</value></data>
+  <data name="Import_ErrorMessage" xml:space="preserve"><value>Tệp này không phải bản sao lưu Qesktop Easy, đã bị hỏng, hoặc được tạo bởi phiên bản mới hơn. Cài đặt hiện tại không thay đổi.</value></data>
+  <data name="Import_ReadErrorMessage" xml:space="preserve"><value>Không mở được tệp. Hãy kiểm tra tệp còn tồn tại và không bị ứng dụng khác mở, rồi thử lại.</value></data>
+  <data name="Reset_Title" xml:space="preserve"><value>Đặt lại toàn bộ cài đặt?</value></data>
+  <data name="Reset_Message" xml:space="preserve"><value>Mọi cài đặt và kiểu sẽ về mặc định. Box, vị trí và tệp trong box được giữ nguyên. Một snapshot sẽ được lưu trước để bạn có thể khôi phục.</value></data>
+  <data name="Reset_Confirm" xml:space="preserve"><value>Đặt lại</value></data>
+  <data name="Reset_DoneTitle" xml:space="preserve"><value>Đã đặt lại</value></data>
+  <data name="Reset_DoneMessage" xml:space="preserve"><value>Cài đặt và kiểu đã về mặc định. Một snapshot đã được lưu trước khi đặt lại.</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>Chưa lưu được cài đặt; Qesktop Easy sẽ thử lại. Thay đổi vẫn được giữ trong lúc ứng dụng đang chạy.</value></data>
+  <data name="Startup_Failed" xml:space="preserve"><value>Qesktop Easy không khởi động được. Hãy thử mở lại; nếu vẫn lỗi, khởi động lại máy rồi mở lại. Không có tệp nào bị thay đổi.</value></data>
+
+  <!-- Tray -->
+  <data name="Tray_Tooltip" xml:space="preserve"><value>Qesktop Easy</value></data>
+  <data name="Tray_TooltipHidden" xml:space="preserve"><value>Qesktop Easy (box đang ẩn)</value></data>
+  <data name="Tray_HideAll" xml:space="preserve"><value>Ẩn tất cả box</value></data>
+  <data name="Tray_ShowAll" xml:space="preserve"><value>Hiện tất cả box</value></data>
+  <data name="Tray_NewBox" xml:space="preserve"><value>Box mới</value></data>
+  <data name="Tray_Draw" xml:space="preserve"><value>Vẽ box trên Desktop</value></data>
+  <data name="Tray_SaveSnapshot" xml:space="preserve"><value>Lưu snapshot bố cục</value></data>
+  <data name="Tray_RestoreSnapshot" xml:space="preserve"><value>Khôi phục snapshot</value></data>
+  <data name="Tray_NoSnapshots" xml:space="preserve"><value>Chưa có snapshot</value></data>
+  <data name="Tray_ManageSnapshots" xml:space="preserve"><value>Quản lý snapshot…</value></data>
+  <data name="Tray_RestoreAll" xml:space="preserve"><value>Đưa tất cả mục về Desktop…</value></data>
+  <data name="Tray_OpenStorage" xml:space="preserve"><value>Mở thư mục chứa box</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Cài đặt…</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Thoát Qesktop Easy</value></data>
+  <data name="Tray_QuickActions" xml:space="preserve"><value>Thao tác nhanh</value></data>
+  <data name="DesktopMenu_Text" xml:space="preserve"><value>Tạo box Qesktop Easy tại đây</value></data>
+
+  <!-- Startup notifications -->
+  <data name="Startup_ConfigRecovered" xml:space="preserve"><value>Tệp cấu hình bị hỏng; đã khôi phục từ bản sao lưu gần nhất.</value></data>
+  <data name="Startup_ConfigReset" xml:space="preserve"><value>Không đọc được cấu hình nên đang dùng cài đặt mặc định. Tệp hỏng được giữ lại trong thư mục dữ liệu.</value></data>
+  <data name="Startup_ConfigNewer" xml:space="preserve"><value>Cấu hình được tạo bởi phiên bản Qesktop Easy mới hơn nên sẽ không bị ghi đè; thay đổi trong phiên này không được lưu.</value></data>
+  <data name="Startup_Recovered" xml:space="preserve"><value>Tìm thấy {0} thư mục box không có box tương ứng; đã tạo box “Khôi phục” để bạn thấy các tệp này.</value></data>
+  <data name="Startup_Elevated" xml:space="preserve"><value>Qesktop Easy đang chạy với quyền Administrator nên Windows sẽ chặn kéo thả từ Desktop. Hãy chạy với quyền thường.</value></data>
+
+  <!-- Onboarding (first run; can be shown again from Settings → Startup) -->
+  <data name="Onboarding_Title" xml:space="preserve"><value>Chào mừng đến với Qesktop Easy</value></data>
+  <data name="Onboarding_StepOf" xml:space="preserve"><value>Bước {0}/{1}</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Bỏ qua</value></data>
+  <data name="Onboarding_Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Onboarding_Next" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="Onboarding_Finish" xml:space="preserve"><value>Bắt đầu dùng</value></data>
+  <data name="Onboarding_IntroTitle" xml:space="preserve"><value>Desktop gọn gàng trong vài phút</value></data>
+  <data name="Onboarding_IntroText" xml:space="preserve"><value>Qesktop Easy gom biểu tượng trên Desktop vào các box. Box nằm trên hình nền, luôn ở dưới cửa sổ ứng dụng và không bao giờ xóa tệp của bạn.</value></data>
+  <data name="Onboarding_IntroPoint1" xml:space="preserve"><value>Kéo biểu tượng vào box để Desktop gọn hơn; lấy lại bất cứ lúc nào.</value></data>
+  <data name="Onboarding_IntroPoint2" xml:space="preserve"><value>Nhẹ: khi bạn không thao tác, ứng dụng gần như không dùng CPU.</value></data>
+  <data name="Onboarding_IntroPoint3" xml:space="preserve"><value>Dữ liệu của bạn nằm trên máy này. Không cần tài khoản, không có telemetry.</value></data>
+  <data name="Onboarding_GraphicsTitle" xml:space="preserve"><value>Chọn mức đồ họa</value></data>
+  <data name="Onboarding_GraphicsText" xml:space="preserve"><value>Cả ba mức có đủ mọi chức năng, chỉ khác hiệu ứng. Có thể đổi lại bất cứ lúc nào trong Cài đặt → Giao diện.</value></data>
+  <data name="Onboarding_Recommended" xml:space="preserve"><value>Đề xuất cho máy này</value></data>
+  <data name="Onboarding_UseRecommended" xml:space="preserve"><value>Dùng mức đề xuất</value></data>
+  <data name="Onboarding_ThemeTitle" xml:space="preserve"><value>Chọn màu box</value></data>
+  <data name="Onboarding_ThemeText" xml:space="preserve"><value>Box tối hợp với hình nền sáng, box sáng hợp với hình nền tối. “Theo Windows” tự đổi khi Windows chuyển chế độ sáng/tối.</value></data>
+  <data name="Onboarding_BoxesTitle" xml:space="preserve"><value>Tạo vài box để bắt đầu</value></data>
+  <data name="Onboarding_BoxesText" xml:space="preserve"><value>Các box mới đều trống và được đặt ở góc trên bên phải. Sau đó bạn kéo biểu tượng vào. Có thể đổi tên hoặc xóa box bất cứ lúc nào.</value></data>
+  <data name="Onboarding_BoxApps" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="Onboarding_BoxDocuments" xml:space="preserve"><value>Tài liệu</value></data>
+  <data name="Onboarding_BoxWork" xml:space="preserve"><value>Công việc</value></data>
+  <data name="Onboarding_BoxFolders" xml:space="preserve"><value>Thư mục</value></data>
+  <data name="Onboarding_BoxGames" xml:space="preserve"><value>Trò chơi</value></data>
+  <data name="Onboarding_DrawAfter" xml:space="preserve"><value>Sau đó, vẽ một box quanh các biểu tượng đang có trên Desktop</value></data>
+  <data name="Onboarding_HowTitle" xml:space="preserve"><value>Cách dùng</value></data>
+  <data name="Onboarding_HowDrag" xml:space="preserve"><value>Kéo biểu tượng từ Desktop thả vào box. Muốn lấy ra: kéo ngược ra Desktop.</value></data>
+  <data name="Onboarding_HowOpen" xml:space="preserve"><value>Nhấp đúp để mở. Nhấp chuột phải vào biểu tượng để có menu quen thuộc của Windows, vào tiêu đề box để có menu của box.</value></data>
+  <data name="Onboarding_HowMove" xml:space="preserve"><value>Kéo tiêu đề để di chuyển box, kéo cạnh để đổi kích thước, kéo biểu tượng trong box để sắp xếp.</value></data>
+  <data name="Onboarding_HowKeys" xml:space="preserve"><value>Nhấn {0} để ẩn/hiện mọi box, {1} để mở Thao tác nhanh. Bấm biểu tượng Qesktop Easy ở khay hệ thống cũng mở Thao tác nhanh.</value></data>
+  <data name="Onboarding_StartWithWindows" xml:space="preserve"><value>Khởi động cùng Windows (box hiện ngay khi đăng nhập)</value></data>
+  <data name="Onboarding_DesktopMenu" xml:space="preserve"><value>Thêm “Tạo box Qesktop Easy tại đây” vào menu chuột phải của Desktop</value></data>
+
+  <!-- Quick Actions panel -->
+  <data name="QuickActions_Title" xml:space="preserve"><value>Thao tác nhanh</value></data>
+  <data name="QuickActions_Hint" xml:space="preserve"><value>Esc để đóng</value></data>
+  <data name="QA_NewBox" xml:space="preserve"><value>Box mới</value></data>
+  <data name="QA_DrawBox" xml:space="preserve"><value>Vẽ box</value></data>
+  <data name="QA_HideBoxes" xml:space="preserve"><value>Ẩn các box</value></data>
+  <data name="QA_ShowBoxes" xml:space="preserve"><value>Hiện các box</value></data>
+  <data name="QA_SaveLayout" xml:space="preserve"><value>Lưu bố cục</value></data>
+  <data name="QA_SaveLayoutTip" xml:space="preserve"><value>Lưu vị trí và kiểu của các box thành một snapshot để khôi phục sau</value></data>
+  <data name="QA_OpenFolder" xml:space="preserve"><value>Thư mục box</value></data>
+  <data name="QA_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+
+  <!-- Advanced pages -->
+  <data name="Performance_Subtitle" xml:space="preserve"><value>Hiệu ứng đang dùng và lượng tài nguyên Qesktop Easy cần trên máy này.</value></data>
+  <data name="Performance_Effects" xml:space="preserve"><value>Hiệu ứng đang dùng</value></data>
+  <data name="Performance_ThisPc" xml:space="preserve"><value>Máy này</value></data>
+  <data name="Performance_Hardware" xml:space="preserve"><value>{0} luồng CPU · {1:0.#} GB RAM · {2}</value></data>
+  <data name="Performance_Laptop" xml:space="preserve"><value>có pin (laptop)</value></data>
+  <data name="Performance_Desktop" xml:space="preserve"><value>máy bàn</value></data>
+  <data name="Performance_Recommended" xml:space="preserve"><value>Đề xuất: {0}</value></data>
+  <data name="Performance_UsageTitle" xml:space="preserve"><value>Qesktop Easy đang dùng</value></data>
+  <data name="Performance_Usage" xml:space="preserve"><value>Bộ nhớ {0:0} MB · CPU tổng cộng {1:0.0} giây · đã chạy {2}</value></data>
+  <data name="Performance_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Performance_Note" xml:space="preserve"><value>Qesktop Easy không chạy vòng kiểm tra liên tục: nó chỉ làm việc khi bạn thao tác hoặc khi Windows báo có thay đổi (cắm sạc, đổi hình nền, đổi màn hình…).</value></data>
+  <data name="Duration_HoursMinutes" xml:space="preserve"><value>{0} giờ {1} phút</value></data>
+  <data name="Duration_Minutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Integration_Subtitle" xml:space="preserve"><value>Cách Qesktop Easy làm việc cùng Desktop và Explorer của Windows.</value></data>
+  <data name="Integration_HiddenSection" xml:space="preserve"><value>Biểu tượng được ẩn trên Desktop</value></data>
+  <data name="Integration_NeedsHideOnDesktop" xml:space="preserve"><value>Hai tùy chọn trên dùng khi bật “Ẩn biểu tượng trên Desktop thay vì di chuyển tệp” ở trang Hộp và biểu tượng.</value></data>
+  <data name="Integration_MenuSection" xml:space="preserve"><value>Menu chuột phải</value></data>
+  <data name="Diagnostics_Subtitle" xml:space="preserve"><value>Thông tin giúp tìm nguyên nhân khi có sự cố. Không có gì được gửi đi tự động.</value></data>
+  <data name="Diagnostics_Version" xml:space="preserve"><value>Qesktop Easy phiên bản {0}</value></data>
+  <data name="Diagnostics_Windows" xml:space="preserve"><value>Windows {0} (bản dựng {1})</value></data>
+  <data name="Diagnostics_Copy" xml:space="preserve"><value>Sao chép thông tin chẩn đoán</value></data>
+  <data name="Diagnostics_CopyDesc" xml:space="preserve"><value>Phiên bản, cấu hình máy và cài đặt (không gồm tên tệp, thư mục hay tên người dùng) để dán vào tin nhắn hỗ trợ.</value></data>
+  <data name="Diagnostics_CopyButton" xml:space="preserve"><value>Sao chép</value></data>
+  <data name="Diagnostics_Copied" xml:space="preserve"><value>Đã sao chép thông tin chẩn đoán.</value></data>
+  <data name="Diagnostics_CopyFailed" xml:space="preserve"><value>Bộ nhớ tạm đang bận, hãy thử lại.</value></data>
+  <data name="Diagnostics_Logs" xml:space="preserve"><value>Nhật ký</value></data>
+  <data name="Diagnostics_LogsDesc" xml:space="preserve"><value>Tệp nhật ký ghi lại hoạt động gần đây, chỉ lưu trên máy này.</value></data>
+  <data name="Data_Subtitle" xml:space="preserve"><value>Nơi Qesktop Easy lưu nội dung box, cài đặt và nhật ký.</value></data>
+  <data name="Data_ResetSection" xml:space="preserve"><value>Đặt lại</value></data>
+
+  <!-- Widgets -->
+  <data name="Nav_Widgets" xml:space="preserve"><value>Widget</value></data>
+  <data name="Widgets_Subtitle" xml:space="preserve"><value>Đồng hồ, thời tiết, ghi chú và nhắc hẹn nằm trên Desktop cùng các box, dùng chung màu và hiệu ứng.</value></data>
+  <data name="Widgets_Add" xml:space="preserve"><value>Thêm widget</value></data>
+  <data name="Widgets_AddDesc" xml:space="preserve"><value>Kéo widget để di chuyển, kéo góc dưới bên phải để đổi kích thước, nhấp chuột phải để có tùy chọn hoặc gỡ widget.</value></data>
+  <data name="Widgets_Count" xml:space="preserve"><value>Đang có {0} widget trên Desktop.</value></data>
+  <data name="Widgets_WeatherPlace" xml:space="preserve"><value>Nơi xem thời tiết</value></data>
+  <data name="Widgets_WeatherPlaceNone" xml:space="preserve"><value>Chưa chọn — chưa lấy dự báo nào.</value></data>
+  <data name="Widgets_ChoosePlace" xml:space="preserve"><value>Chọn nơi…</value></data>
+  <data name="Widgets_Unit" xml:space="preserve"><value>Đơn vị nhiệt độ</value></data>
+  <data name="Widgets_RemindersInfo" xml:space="preserve"><value>Đến giờ, nhắc hẹn hiện thông báo của Windows, kể cả khi các box đang ẩn. Nếu lúc đó máy tắt hoặc đang ngủ, lần mở sau Qesktop Easy báo các nhắc hẹn đã lỡ một lần và đánh dấu chúng trong widget.</value></data>
+  <data name="Widget_Clock" xml:space="preserve"><value>Đồng hồ</value></data>
+  <data name="Widget_Weather" xml:space="preserve"><value>Thời tiết</value></data>
+  <data name="Widget_Note" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="Widget_Reminders" xml:space="preserve"><value>Nhắc hẹn</value></data>
+  <data name="Widget_ShowSeconds" xml:space="preserve"><value>Hiện giây</value></data>
+  <data name="Widget_ShowDate" xml:space="preserve"><value>Hiện ngày</value></data>
+  <data name="Widget_ChangePlace" xml:space="preserve"><value>Đổi nơi…</value></data>
+  <data name="Widget_RefreshWeather" xml:space="preserve"><value>Cập nhật ngay</value></data>
+  <data name="Widget_NoteColor" xml:space="preserve"><value>Màu giấy</value></data>
+  <data name="Widget_NewReminder" xml:space="preserve"><value>Nhắc hẹn mới…</value></data>
+  <data name="Widget_Remove" xml:space="preserve"><value>Gỡ widget</value></data>
+  <data name="Clock_DateFormat" xml:space="preserve"><value>dddd, d MMMM</value></data>
+  <data name="Weather_NoPlace" xml:space="preserve"><value>Chưa chọn nơi: nhấp chuột phải → Đổi nơi…</value></data>
+  <data name="Weather_NoPlaceShort" xml:space="preserve"><value>Thời tiết</value></data>
+  <data name="Weather_Loading" xml:space="preserve"><value>Đang lấy dự báo…</value></data>
+  <data name="Weather_Offline" xml:space="preserve"><value>Mất mạng · dữ liệu lúc {0}</value></data>
+  <data name="Weather_Unavailable" xml:space="preserve"><value>Chưa lấy được dự báo, sẽ tự thử lại</value></data>
+  <data name="Weather_Updated" xml:space="preserve"><value>Cập nhật {0}</value></data>
+  <data name="Weather_Attribution" xml:space="preserve"><value>Dữ liệu: {0}</value></data>
+  <data name="Weather_Range" xml:space="preserve"><value>Cao {0} · Thấp {1}</value></data>
+  <data name="Weather_Unknown" xml:space="preserve"><value>—</value></data>
+  <data name="Weather_Clear" xml:space="preserve"><value>Trời quang</value></data>
+  <data name="Weather_PartlyCloudy" xml:space="preserve"><value>Ít mây</value></data>
+  <data name="Weather_Cloudy" xml:space="preserve"><value>Nhiều mây</value></data>
+  <data name="Weather_Fog" xml:space="preserve"><value>Sương mù</value></data>
+  <data name="Weather_Rain" xml:space="preserve"><value>Mưa</value></data>
+  <data name="Weather_Sleet" xml:space="preserve"><value>Mưa tuyết</value></data>
+  <data name="Weather_Snow" xml:space="preserve"><value>Tuyết</value></data>
+  <data name="Weather_Thunder" xml:space="preserve"><value>Dông</value></data>
+  <data name="Place_Title" xml:space="preserve"><value>Chọn nơi xem thời tiết</value></data>
+  <data name="Place_SearchHint" xml:space="preserve"><value>Tìm thành phố (gõ không dấu cũng được)</value></data>
+  <data name="Place_Coordinates" xml:space="preserve"><value>Nơi khác: nhập tọa độ</value></data>
+  <data name="Place_Latitude" xml:space="preserve"><value>Vĩ độ</value></data>
+  <data name="Place_Longitude" xml:space="preserve"><value>Kinh độ</value></data>
+  <data name="Place_CustomName" xml:space="preserve"><value>Tên hiển thị (không bắt buộc)</value></data>
+  <data name="Place_Privacy" xml:space="preserve"><value>Để lấy dự báo, Qesktop Easy chỉ gửi tọa độ đã làm tròn (khoảng 1 km) của nơi bạn chọn tới MET Norway (Viện Khí tượng Na Uy), không gửi gì khác. Chưa chọn nơi thì không gửi gì cả.</value></data>
+  <data name="Place_Invalid" xml:space="preserve"><value>Tọa độ không hợp lệ: vĩ độ từ -90 đến 90, kinh độ từ -180 đến 180.</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Ghi chú…</value></data>
+  <data name="Note_DeleteTitle" xml:space="preserve"><value>Gỡ ghi chú này?</value></data>
+  <data name="Note_DeleteMessage" xml:space="preserve"><value>Nội dung ghi chú sẽ bị xóa. Nếu cần giữ lại, hãy chép nội dung ra trước.</value></data>
+  <data name="Note_DeleteConfirm" xml:space="preserve"><value>Gỡ và xóa ghi chú</value></data>
+  <data name="NoteColor_yellow" xml:space="preserve"><value>Vàng</value></data>
+  <data name="NoteColor_green" xml:space="preserve"><value>Xanh lá</value></data>
+  <data name="NoteColor_blue" xml:space="preserve"><value>Xanh dương</value></data>
+  <data name="NoteColor_pink" xml:space="preserve"><value>Hồng</value></data>
+  <data name="NoteColor_purple" xml:space="preserve"><value>Tím</value></data>
+  <data name="NoteColor_dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Reminder_WidgetTitle" xml:space="preserve"><value>Nhắc hẹn</value></data>
+  <data name="Reminder_Placeholder" xml:space="preserve"><value>Thêm nhắc hẹn…</value></data>
+  <data name="Reminder_Empty" xml:space="preserve"><value>Chưa có nhắc hẹn. Gõ nội dung bên dưới rồi chọn thời gian.</value></data>
+  <data name="Reminder_Quick15" xml:space="preserve"><value>15 phút</value></data>
+  <data name="Reminder_Quick1h" xml:space="preserve"><value>1 giờ</value></data>
+  <data name="Reminder_QuickEvening" xml:space="preserve"><value>Tối nay</value></data>
+  <data name="Reminder_QuickTomorrow" xml:space="preserve"><value>Sáng mai</value></data>
+  <data name="Reminder_QuickCustom" xml:space="preserve"><value>Giờ khác…</value></data>
+  <data name="Reminder_Today" xml:space="preserve"><value>hôm nay</value></data>
+  <data name="Reminder_Tomorrow" xml:space="preserve"><value>ngày mai</value></data>
+  <data name="Reminder_MissedAt" xml:space="preserve"><value>Đã lỡ lúc {0} {1}</value></data>
+  <data name="Reminder_Title" xml:space="preserve"><value>Nhắc hẹn</value></data>
+  <data name="Reminder_TitleMany" xml:space="preserve"><value>{0} nhắc hẹn</value></data>
+  <data name="Reminder_MissedTitle" xml:space="preserve"><value>Bạn đã lỡ {0} nhắc hẹn</value></data>
+  <data name="Reminder_EditorTitle" xml:space="preserve"><value>Nhắc hẹn</value></data>
+  <data name="Reminder_EditorText" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="Reminder_EditorWhen" xml:space="preserve"><value>Thời gian</value></data>
+  <data name="Reminder_EditorRepeat" xml:space="preserve"><value>Lặp lại</value></data>
+  <data name="Reminder_EditorSave" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Reminder_EditorMissing" xml:space="preserve"><value>Hãy nhập nội dung và chọn ngày.</value></data>
+  <data name="Reminder_EditorPast" xml:space="preserve"><value>Thời gian này đã qua. Hãy chọn một thời điểm sau bây giờ.</value></data>
+  <data name="Repeat_None" xml:space="preserve"><value>không lặp</value></data>
+  <data name="Repeat_Daily" xml:space="preserve"><value>hằng ngày</value></data>
+  <data name="Repeat_Weekdays" xml:space="preserve"><value>ngày làm việc</value></data>
+  <data name="Repeat_Weekly" xml:space="preserve"><value>hằng tuần</value></data>
+  <data name="Repeat_Monthly" xml:space="preserve"><value>hằng tháng</value></data>
+  <data name="RepeatChoice_None" xml:space="preserve"><value>Không lặp lại</value></data>
+  <data name="RepeatChoice_Daily" xml:space="preserve"><value>Hằng ngày</value></data>
+  <data name="RepeatChoice_Weekdays" xml:space="preserve"><value>Thứ Hai đến Thứ Sáu</value></data>
+  <data name="RepeatChoice_Weekly" xml:space="preserve"><value>Hằng tuần</value></data>
+  <data name="RepeatChoice_Monthly" xml:space="preserve"><value>Hằng tháng</value></data>
+  <data name="QA_NewNote" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="QA_NewReminder" xml:space="preserve"><value>Nhắc hẹn</value></data>
+  <data name="Tray_AddWidget" xml:space="preserve"><value>Thêm widget</value></data>
+  <data name="Startup_WidgetDataRecovered" xml:space="preserve"><value>Tệp ghi chú hoặc nhắc hẹn bị hỏng; đã dùng bản sao lưu gần nhất (tệp hỏng được giữ lại).</value></data>
+
+  <!-- Automation: categories, suggestions, clean-up, launcher, focus, laptop, profiles -->
+  <data name="Category_Work" xml:space="preserve"><value>Công việc</value></data>
+  <data name="Category_Office" xml:space="preserve"><value>Văn phòng</value></data>
+  <data name="Category_Development" xml:space="preserve"><value>Lập trình</value></data>
+  <data name="Category_Gaming" xml:space="preserve"><value>Trò chơi</value></data>
+  <data name="Category_Communication" xml:space="preserve"><value>Liên lạc</value></data>
+  <data name="Category_Utilities" xml:space="preserve"><value>Tiện ích</value></data>
+  <data name="Category_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Category_None" xml:space="preserve"><value>chưa rõ</value></data>
+  <data name="Category_Auto" xml:space="preserve"><value>Tự nhận theo tên box ({0})</value></data>
+  <data name="CategoryBox_Work" xml:space="preserve"><value>Công việc</value></data>
+  <data name="CategoryBox_Office" xml:space="preserve"><value>Tài liệu</value></data>
+  <data name="CategoryBox_Development" xml:space="preserve"><value>Lập trình</value></data>
+  <data name="CategoryBox_Gaming" xml:space="preserve"><value>Trò chơi</value></data>
+  <data name="CategoryBox_Communication" xml:space="preserve"><value>Liên lạc</value></data>
+  <data name="CategoryBox_Utilities" xml:space="preserve"><value>Ứng dụng</value></data>
+  <data name="CategoryBox_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="BoxMenu_Category" xml:space="preserve"><value>Dùng box này cho</value></data>
+  <data name="BoxMenu_HideBox" xml:space="preserve"><value>Ẩn box này</value></data>
+  <data name="Box_HiddenNotice" xml:space="preserve"><value>Đã ẩn box “{0}” (tệp vẫn còn). Hiện lại: Thao tác nhanh → Hồ sơ → Hiện các box đã ẩn.</value></data>
+  <data name="Suggestion_Title" xml:space="preserve"><value>Gợi ý sắp xếp</value></data>
+  <data name="Suggestion_Text" xml:space="preserve"><value>Đưa “{0}” vào box “{1}”?</value></data>
+  <data name="Suggestion_Accept" xml:space="preserve"><value>Đưa vào</value></data>
+  <data name="Suggestion_Decline" xml:space="preserve"><value>Không</value></data>
+  <data name="Cleanup_Title" xml:space="preserve"><value>Dọn Desktop</value></data>
+  <data name="Cleanup_Explain" xml:space="preserve"><value>Các mục dưới đây sẽ được gom vào box theo loại. Tệp vẫn nằm nguyên chỗ cũ trên ổ đĩa (không di chuyển, không xóa): chúng chỉ được ẩn khỏi Desktop và box có lối tắt tới chúng. Bỏ chọn những mục muốn giữ trên Desktop. Có thể hoàn tác.</value></data>
+  <data name="Cleanup_IntoBox" xml:space="preserve"><value>→ box “{0}”</value></data>
+  <data name="Cleanup_IntoNewBox" xml:space="preserve"><value>→ box mới “{0}”</value></data>
+  <data name="Cleanup_Confirm" xml:space="preserve"><value>Dọn {0} mục</value></data>
+  <data name="Cleanup_NothingToDo" xml:space="preserve"><value>Desktop đã gọn: không còn mục nào nằm ngoài các box.</value></data>
+  <data name="Cleanup_ScanFailed" xml:space="preserve"><value>Không đọc được Desktop. Hãy thử lại sau.</value></data>
+  <data name="Cleanup_DoneTitle" xml:space="preserve"><value>Đã dọn Desktop</value></data>
+  <data name="Cleanup_DoneMessage" xml:space="preserve"><value>Đã gom {0} mục vào {1} box. Tệp vẫn ở chỗ cũ. Muốn trả lại như trước, bấm Hoàn tác (sau này vẫn làm được: biểu tượng ở khay hệ thống → Hoàn tác dọn Desktop).</value></data>
+  <data name="Cleanup_Keep" xml:space="preserve"><value>Giữ nguyên</value></data>
+  <data name="Cleanup_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="Cleanup_UndoneTitle" xml:space="preserve"><value>Đã hoàn tác</value></data>
+  <data name="Cleanup_UndoneMessage" xml:space="preserve"><value>{0} mục đã hiện lại trên Desktop như trước khi dọn.</value></data>
+  <data name="Launcher_Title" xml:space="preserve"><value>Tìm nhanh</value></data>
+  <data name="Launcher_Placeholder" xml:space="preserve"><value>Gõ tên ứng dụng, tệp hoặc thư mục…</value></data>
+  <data name="Launcher_NoResults" xml:space="preserve"><value>Không tìm thấy.</value></data>
+  <data name="Launcher_Hint" xml:space="preserve"><value>↑↓ để chọn · Enter để mở · Esc để đóng</value></data>
+  <data name="Launcher_FromBox" xml:space="preserve"><value>Box {0}</value></data>
+  <data name="Launcher_FromDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Launcher_FromStart" xml:space="preserve"><value>Menu Start</value></data>
+  <data name="Focus_Ended" xml:space="preserve"><value>Đã tắt chế độ tập trung.</value></data>
+  <data name="Focus_TurnOff" xml:space="preserve"><value>Tắt chế độ tập trung</value></data>
+  <data name="Focus_UntilOff" xml:space="preserve"><value>Đến khi tôi tắt</value></data>
+  <data name="Focus_ForMinutes" xml:space="preserve"><value>Trong {0} phút</value></data>
+  <data name="Focus_ActiveUntil" xml:space="preserve"><value>Đang tập trung đến {0}</value></data>
+  <data name="Focus_Active" xml:space="preserve"><value>Đang tập trung</value></data>
+  <data name="Laptop_Title" xml:space="preserve"><value>Chế độ laptop</value></data>
+  <data name="Laptop_Desc" xml:space="preserve"><value>Hiệu ứng nhẹ, thời tiết cập nhật thưa hơn và đồng hồ không hiện giây để tiết kiệm pin.</value></data>
+  <data name="Laptop_Auto" xml:space="preserve"><value>Tự bật khi dùng pin</value></data>
+  <data name="Laptop_On" xml:space="preserve"><value>Luôn bật</value></data>
+  <data name="Laptop_Off" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Profile_Work" xml:space="preserve"><value>Làm việc</value></data>
+  <data name="Profile_Study" xml:space="preserve"><value>Học tập</value></data>
+  <data name="Profile_Personal" xml:space="preserve"><value>Cá nhân</value></data>
+  <data name="Profile_Custom" xml:space="preserve"><value>Tùy chỉnh</value></data>
+  <data name="Profile_Section" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Profile_SectionDesc" xml:space="preserve"><value>Mỗi hồ sơ nhớ vị trí, thu gọn và ẩn/hiện của từng box và widget, ví dụ hồ sơ Làm việc ẩn box Trò chơi. Đổi hồ sơ không di chuyển hay xóa tệp nào.</value></data>
+  <data name="Profile_Use" xml:space="preserve"><value>Dùng</value></data>
+  <data name="Profile_SaveCurrent" xml:space="preserve"><value>Lưu bố cục hiện tại vào “{0}”</value></data>
+  <data name="Profile_Rename" xml:space="preserve"><value>Đổi tên hồ sơ…</value></data>
+  <data name="Profile_Delete" xml:space="preserve"><value>Xóa hồ sơ</value></data>
+  <data name="Profile_New" xml:space="preserve"><value>Hồ sơ mới…</value></data>
+  <data name="Profile_ShowHiddenBoxes" xml:space="preserve"><value>Hiện các box đã ẩn ({0})</value></data>
+  <data name="Profile_Saved" xml:space="preserve"><value>Đã lưu bố cục vào hồ sơ “{0}”.</value></data>
+  <data name="Profile_Switched" xml:space="preserve"><value>Đã chuyển sang hồ sơ “{0}”.</value></data>
+  <data name="Profile_NewTitle" xml:space="preserve"><value>Hồ sơ mới</value></data>
+  <data name="Profile_NewPrompt" xml:space="preserve"><value>Tên hồ sơ (bố cục hiện tại sẽ được lưu vào hồ sơ này)</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Hồ sơ của tôi</value></data>
+  <data name="Profile_RenameTitle" xml:space="preserve"><value>Đổi tên hồ sơ</value></data>
+  <data name="Profile_DeleteTitle" xml:space="preserve"><value>Xóa hồ sơ?</value></data>
+  <data name="Profile_DeleteMessage" xml:space="preserve"><value>Hồ sơ “{0}” sẽ bị xóa. Box, widget và tệp không thay đổi.</value></data>
+  <data name="Profile_DeleteConfirm" xml:space="preserve"><value>Xóa</value></data>
+  <data name="QA_Launcher" xml:space="preserve"><value>Tìm nhanh</value></data>
+  <data name="QA_Focus" xml:space="preserve"><value>Tập trung</value></data>
+  <data name="QA_FocusOff" xml:space="preserve"><value>Thôi tập trung</value></data>
+  <data name="QA_Cleanup" xml:space="preserve"><value>Dọn Desktop</value></data>
+  <data name="QA_CleanupTip" xml:space="preserve"><value>Gom các mục trên Desktop vào box theo loại (xem trước, có hoàn tác)</value></data>
+  <data name="QA_Profiles" xml:space="preserve"><value>Hồ sơ</value></data>
+  <data name="Tray_Launcher" xml:space="preserve"><value>Tìm nhanh</value></data>
+  <data name="Tray_Focus" xml:space="preserve"><value>Chế độ tập trung…</value></data>
+  <data name="Tray_FocusOff" xml:space="preserve"><value>Thôi tập trung</value></data>
+  <data name="Tray_Profiles" xml:space="preserve"><value>Hồ sơ…</value></data>
+  <data name="Tray_Cleanup" xml:space="preserve"><value>Dọn Desktop…</value></data>
+  <data name="Tray_CleanupUndo" xml:space="preserve"><value>Hoàn tác dọn Desktop</value></data>
+  <data name="Boxes_AutomationSection" xml:space="preserve"><value>Tự động sắp xếp</value></data>
+  <data name="Boxes_SmartSuggestions" xml:space="preserve"><value>Gợi ý đưa tệp mới vào box</value></data>
+  <data name="Boxes_SmartSuggestionsDesc" xml:space="preserve"><value>Khi có tệp mới trên Desktop (tải về, lưu, lối tắt của trình cài đặt) và có box phù hợp, Qesktop Easy hỏi một lần cho mỗi tệp. Không hỏi khi đang chơi game toàn màn hình, trình chiếu hoặc tập trung. Mọi thứ được quyết định ngay trên máy này.</value></data>
+  <data name="Boxes_Cleanup" xml:space="preserve"><value>Dọn Desktop</value></data>
+  <data name="Boxes_CleanupDesc" xml:space="preserve"><value>Gom các mục còn nằm ngoài box vào box theo loại. Xem trước trước khi làm; tệp không bị di chuyển hay xóa; có hoàn tác.</value></data>
+  <data name="Boxes_CleanupButton" xml:space="preserve"><value>Dọn…</value></data>
+  <data name="Boxes_CleanupUndo" xml:space="preserve"><value>Hoàn tác lần dọn trước</value></data>
+  <data name="Boxes_FocusInfo" xml:space="preserve"><value>Chế độ tập trung (Thao tác nhanh → Tập trung): ẩn các box và widget, chỉ giữ ghi chú, nhắc hẹn và đồng hồ, tạm dừng gợi ý. Nhắc hẹn vẫn báo đúng giờ.</value></data>
+  <data name="Shortcut_Launcher" xml:space="preserve"><value>Mở Tìm nhanh</value></data>
+  <data name="Shortcut_LauncherDesc" xml:space="preserve"><value>Gõ vài chữ để mở ứng dụng, tệp trong box, trên Desktop hoặc trong menu Start.</value></data>
+  <data name="Shortcut_FocusMode" xml:space="preserve"><value>Bật/tắt chế độ tập trung</value></data>
+  <data name="Shortcut_FocusModeDesc" xml:space="preserve"><value>Chưa có phím mặc định; bấm vào ô để chọn.</value></data>
+
+  <!-- Readme written into the storage folder -->
+  <data name="Storage_Readme" xml:space="preserve"><value>Thư mục này do Qesktop Easy tạo ra để chứa nội dung các box trên Desktop.
+
+- Mỗi thư mục Box_xxxxxxxx là nội dung của một box.
+- Khi bạn kéo một mục từ Desktop vào box, mục đó được chuyển vào đây (cùng ổ đĩa, không sao chép, không xóa).
+- Để lấy lại mọi thứ: biểu tượng Qesktop Easy ở khay hệ thống > "Đưa tất cả mục về Desktop…",
+  hoặc Cài đặt > Sao lưu > Đưa tất cả mục về Desktop,
+  hoặc tự di chuyển tệp từ các thư mục này ra Desktop.
+- Đừng xóa thư mục này khi các box còn chứa tệp.
+</value></data>
+  <data name="Nav_Capture" xml:space="preserve"><value>Chụp &amp; quay màn hình</value></data>
+  <data name="Nav_Experimental" xml:space="preserve"><value>Thử nghiệm</value></data>
+  <data name="Capture_Subtitle" xml:space="preserve"><value>Chụp ảnh hoặc quay video màn hình từ khay hệ thống, Thao tác nhanh hoặc phím tắt. Ảnh và video chỉ lưu trên máy này.</value></data>
+  <data name="Capture_ScreenshotSection" xml:space="preserve"><value>Ảnh chụp màn hình</value></data>
+  <data name="Capture_ScreenshotFolder" xml:space="preserve"><value>Thư mục lưu ảnh</value></data>
+  <data name="Capture_ChooseFolder" xml:space="preserve"><value>Chọn thư mục…</value></data>
+  <data name="Capture_Format" xml:space="preserve"><value>Định dạng ảnh</value></data>
+  <data name="Capture_FormatDesc" xml:space="preserve"><value>PNG giữ nguyên chất lượng; JPEG cho tệp nhỏ hơn (hợp với ảnh chụp có nhiều hình ảnh).</value></data>
+  <data name="Capture_FormatPng" xml:space="preserve"><value>PNG (giữ nguyên chất lượng)</value></data>
+  <data name="Capture_FormatJpeg" xml:space="preserve"><value>JPEG (tệp nhỏ hơn)</value></data>
+  <data name="Capture_Clipboard" xml:space="preserve"><value>Chép ảnh vào clipboard</value></data>
+  <data name="Capture_ClipboardDesc" xml:space="preserve"><value>Dán ngay (Ctrl+V) vào Zalo, Word, Paint… sau khi chụp.</value></data>
+  <data name="Capture_TimeNames" xml:space="preserve"><value>Đặt tên tệp theo thời gian</value></data>
+  <data name="Capture_TimeNamesDesc" xml:space="preserve"><value>Ví dụ "Ảnh chụp 2026-10-18 14.05.33". Tắt để đánh số: "Ảnh chụp 0001", "Ảnh chụp 0002"… Không bao giờ ghi đè tệp có sẵn.</value></data>
+  <data name="Capture_RecordSection" xml:space="preserve"><value>Quay màn hình (thử nghiệm)</value></data>
+  <data name="Capture_VideoFolder" xml:space="preserve"><value>Thư mục lưu video</value></data>
+  <data name="Capture_DefaultLength" xml:space="preserve"><value>Thời lượng mặc định</value></data>
+  <data name="Capture_DefaultLengthDesc" xml:space="preserve"><value>Video tự dừng khi hết thời lượng (tối đa 3 phút). Có thể đổi mỗi lần quay.</value></data>
+  <data name="Capture_Privacy" xml:space="preserve"><value>Không ghi micro, không ghi âm thanh hệ thống, không tự quay khi mở ứng dụng và không tải lên Internet. Khi đang quay luôn có thanh đỏ với nút Dừng ở đầu màn hình.</value></data>
+  <data name="Capture_SupportedText" xml:space="preserve"><value>Máy này hỗ trợ Windows Graphics Capture. Video lưu dạng MP4 (H.264) bằng bộ mã hóa có sẵn của Windows; quay toàn bộ một màn hình (chưa hỗ trợ quay một vùng).</value></data>
+  <data name="Capture_NotSupported" xml:space="preserve"><value>Windows trên máy này không hỗ trợ chụp màn hình bằng Windows Graphics Capture (cần Windows 10 phiên bản 1903 trở lên và trình điều khiển đồ họa hỗ trợ).</value></data>
+  <data name="Capture_DefaultFolders" xml:space="preserve"><value>Dùng thư mục mặc định</value></data>
+  <data name="Capture_ChooseScreenshotFolder" xml:space="preserve"><value>Chọn thư mục lưu ảnh chụp màn hình</value></data>
+  <data name="Capture_ChooseVideoFolder" xml:space="preserve"><value>Chọn thư mục lưu video quay màn hình</value></data>
+  <data name="Capture_RegionHint" xml:space="preserve"><value>Kéo chuột để chọn vùng cần chụp · Enter: chụp cả màn hình · Esc: hủy</value></data>
+  <data name="Capture_NoWindow" xml:space="preserve"><value>Không có cửa sổ nào để chụp. Hãy bấm vào cửa sổ cần chụp rồi thử lại.</value></data>
+  <data name="Capture_ScreenshotPrefix" xml:space="preserve"><value>Ảnh chụp</value></data>
+  <data name="Capture_VideoPrefix" xml:space="preserve"><value>Video màn hình</value></data>
+  <data name="Capture_ScreenshotSaved" xml:space="preserve"><value>Đã chụp màn hình</value></data>
+  <data name="Capture_SavedCopied" xml:space="preserve"><value>{0} – đã lưu và chép vào clipboard. Bấm để mở thư mục.</value></data>
+  <data name="Capture_SavedIn" xml:space="preserve"><value>{0} – đã lưu trong {1}. Bấm để mở thư mục.</value></data>
+  <data name="Capture_ScreenshotFailed" xml:space="preserve"><value>Không chụp được màn hình: {0}</value></data>
+  <data name="Record_Title" xml:space="preserve"><value>Quay màn hình</value></data>
+  <data name="Record_Monitor" xml:space="preserve"><value>Màn hình cần quay</value></data>
+  <data name="Record_Limit" xml:space="preserve"><value>Thời lượng tối đa</value></data>
+  <data name="Record_Cursor" xml:space="preserve"><value>Hiện con trỏ chuột trong video</value></data>
+  <data name="Record_NoAudio" xml:space="preserve"><value>Không ghi âm thanh: micro và âm thanh hệ thống đều tắt.</value></data>
+  <data name="Record_SavedIn" xml:space="preserve"><value>Video MP4 lưu trong {0}.</value></data>
+  <data name="Record_HowToStop" xml:space="preserve"><value>Đếm ngược 3 giây rồi bắt đầu quay. Bấm "Dừng" trên thanh đỏ (hoặc trong menu khay hệ thống) để dừng sớm; video tự dừng khi hết thời lượng.</value></data>
+  <data name="Record_Start" xml:space="preserve"><value>Bắt đầu quay</value></data>
+  <data name="Record_MonitorPrimary" xml:space="preserve"><value>Màn hình {0} (chính) – {1}×{2}</value></data>
+  <data name="Record_MonitorOther" xml:space="preserve"><value>Màn hình {0} – {1}×{2}</value></data>
+  <data name="Record_LimitSeconds" xml:space="preserve"><value>{0} giây</value></data>
+  <data name="Record_LimitMinutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Record_IndicatorTitle" xml:space="preserve"><value>Đang quay màn hình</value></data>
+  <data name="Record_Stop" xml:space="preserve"><value>Dừng</value></data>
+  <data name="Record_Countdown" xml:space="preserve"><value>Bắt đầu quay sau {0}…</value></data>
+  <data name="Record_Progress" xml:space="preserve"><value>Đang quay  {0}</value></data>
+  <data name="Record_Finishing" xml:space="preserve"><value>Đang lưu video…</value></data>
+  <data name="Record_SavedTitle" xml:space="preserve"><value>Đã lưu video quay màn hình</value></data>
+  <data name="Record_Saved" xml:space="preserve"><value>{1} ({0}). Bấm để mở thư mục.</value></data>
+  <data name="Record_SavedLimit" xml:space="preserve"><value>Đã hết thời lượng – {1} ({0}). Bấm để mở thư mục.</value></data>
+  <data name="Record_NoEncoder" xml:space="preserve"><value>Windows trên máy này không có bộ mã hóa video H.264 dùng được nên không thể lưu MP4. Trên bản Windows "N", hãy cài "Media Feature Pack" trong Cài đặt → Ứng dụng → Tính năng tùy chọn, rồi thử lại. Có thể thử tắt "Dùng bộ mã hóa của card đồ họa" trong Cài đặt → Thử nghiệm.</value></data>
+  <data name="Record_Failed" xml:space="preserve"><value>Không quay được màn hình: {0}</value></data>
+  <data name="Experimental_Subtitle" xml:space="preserve"><value>Các tùy chọn đang thử nghiệm. Chúng có thể thay đổi ở phiên bản sau; giá trị mặc định phù hợp với hầu hết máy.</value></data>
+  <data name="Experimental_RecordSection" xml:space="preserve"><value>Quay màn hình</value></data>
+  <data name="Experimental_Fps" xml:space="preserve"><value>Số khung hình mỗi giây</value></data>
+  <data name="Experimental_FpsDesc" xml:space="preserve"><value>15 khung hình/giây nhẹ hơn cho máy cũ; 30 cho chuyển động mượt hơn.</value></data>
+  <data name="Experimental_Fps30" xml:space="preserve"><value>30 khung hình/giây</value></data>
+  <data name="Experimental_Fps15" xml:space="preserve"><value>15 khung hình/giây (nhẹ hơn)</value></data>
+  <data name="Experimental_Hardware" xml:space="preserve"><value>Dùng bộ mã hóa của card đồ họa</value></data>
+  <data name="Experimental_HardwareDesc" xml:space="preserve"><value>Ít tốn CPU hơn. Tắt nếu video bị lỗi trên máy này (Windows sẽ mã hóa bằng CPU).</value></data>
+  <data name="Experimental_EncoderTest" xml:space="preserve"><value>Kiểm tra bộ mã hóa video</value></data>
+  <data name="Experimental_EncoderTestDesc" xml:space="preserve"><value>Mã hóa 2 giây hình mẫu thành MP4 rồi xóa tệp thử. Không chụp gì trên màn hình.</value></data>
+  <data name="Experimental_EncoderTestButton" xml:space="preserve"><value>Kiểm tra</value></data>
+  <data name="Experimental_EncoderTesting" xml:space="preserve"><value>Đang kiểm tra…</value></data>
+  <data name="Experimental_EncoderOk" xml:space="preserve"><value>Bộ mã hóa hoạt động: {0} khung hình được mã hóa trong {1:0.0} giây.</value></data>
+  <data name="Experimental_EncoderFailed" xml:space="preserve"><value>Bộ mã hóa không dùng được: {0}</value></data>
+  <data name="Experimental_Limits" xml:space="preserve"><value>Giới hạn hiện tại: quay toàn bộ một màn hình (chưa quay một vùng hay một cửa sổ), không có âm thanh, tối đa 3 phút. Ứng dụng chạy toàn màn hình độc quyền (một số game cũ) có thể cho hình đen.</value></data>
+  <data name="Tray_Capture" xml:space="preserve"><value>Chụp &amp; quay màn hình</value></data>
+  <data name="Tray_CaptureRegion" xml:space="preserve"><value>Chụp một vùng…</value></data>
+  <data name="Tray_CaptureScreen" xml:space="preserve"><value>Chụp toàn màn hình</value></data>
+  <data name="Tray_CaptureMonitor" xml:space="preserve"><value>Chụp {0}</value></data>
+  <data name="Tray_CaptureWindow" xml:space="preserve"><value>Chụp cửa sổ đang dùng</value></data>
+  <data name="Tray_Record" xml:space="preserve"><value>Quay màn hình…</value></data>
+  <data name="Tray_RecordStop" xml:space="preserve"><value>Dừng quay màn hình</value></data>
+  <data name="Tray_ScreenshotFolder" xml:space="preserve"><value>Mở thư mục ảnh chụp</value></data>
+  <data name="Tray_VideoFolder" xml:space="preserve"><value>Mở thư mục video</value></data>
+  <data name="Tray_TooltipRecording" xml:space="preserve"><value>Qesktop Easy – đang quay màn hình</value></data>
+  <data name="QA_Screenshot" xml:space="preserve"><value>Chụp màn hình</value></data>
+  <data name="QA_ScreenshotTip" xml:space="preserve"><value>Chọn vùng hoặc Enter</value></data>
+  <data name="QA_Record" xml:space="preserve"><value>Quay màn hình</value></data>
+  <data name="QA_RecordStop" xml:space="preserve"><value>Dừng quay</value></data>
+  <data name="QA_RecordTip" xml:space="preserve"><value>Tối đa 3 phút</value></data>
+  <data name="Shortcut_Screenshot" xml:space="preserve"><value>Chụp một vùng màn hình</value></data>
+  <data name="Shortcut_ScreenshotDesc" xml:space="preserve"><value>Chưa có phím mặc định; bấm vào ô để chọn (ví dụ Ctrl+Alt+S).</value></data>
+  <data name="Shortcut_ScreenRecord" xml:space="preserve"><value>Bắt đầu/dừng quay màn hình</value></data>
+  <data name="Shortcut_ScreenRecordDesc" xml:space="preserve"><value>Chưa có phím mặc định; bấm vào ô để chọn (ví dụ Ctrl+Alt+R).</value></data>
+  <data name="Setup_NotPackaged" xml:space="preserve"><value>Bản này không phải bản phát hành đầy đủ (thiếu danh sách tệp app-files.txt) nên không cài được. Hãy dùng tệp zip phát hành của Qesktop Easy.</value></data>
+  <data name="Setup_InstallTitle" xml:space="preserve"><value>Cài đặt Qesktop Easy</value></data>
+  <data name="Setup_InstallMessage" xml:space="preserve"><value>Qesktop Easy sẽ được cài vào:
+{0}
+
+Chỉ cho tài khoản Windows này, không cần quyền Administrator. Có lối tắt trong menu Start; gỡ bất cứ lúc nào trong Cài đặt Windows → Ứng dụng → Qesktop Easy.</value></data>
+  <data name="Setup_InstallButton" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Setup_ShortcutDescription" xml:space="preserve"><value>Sắp xếp Desktop gọn gàng bằng các box</value></data>
+  <data name="Setup_InstallFailed" xml:space="preserve"><value>Không cài đặt được: {0}</value></data>
+  <data name="Setup_Installed" xml:space="preserve"><value>Đã cài Qesktop Easy vào {0}. Mở từ menu Start.</value></data>
+  <data name="Setup_StillRunning" xml:space="preserve"><value>Qesktop Easy vẫn đang chạy. Hãy thoát Qesktop Easy (menu khay hệ thống → Thoát) rồi thử lại.</value></data>
+  <data name="Setup_UninstallTitle" xml:space="preserve"><value>Gỡ cài đặt Qesktop Easy</value></data>
+  <data name="Setup_UninstallHeading" xml:space="preserve"><value>Gỡ Qesktop Easy khỏi máy này?</value></data>
+  <data name="Setup_UninstallIntro" xml:space="preserve"><value>Trước khi gỡ, Qesktop Easy đưa Desktop của bạn về như trước khi dùng.</value></data>
+  <data name="Setup_MoveBack" xml:space="preserve"><value>Đưa các mục trong box về lại Desktop (khuyến nghị)</value></data>
+  <data name="Setup_MoveBackDesc" xml:space="preserve"><value>Nếu bỏ chọn, các mục ở lại trong thư mục "Qesktop Easy" trên Desktop. Biểu tượng đang bị ẩn luôn được hiện lại.</value></data>
+  <data name="Setup_DeleteData" xml:space="preserve"><value>Xóa cả dữ liệu của Qesktop Easy (cài đặt, ghi chú, nhắc hẹn, bố cục đã lưu)</value></data>
+  <data name="Setup_DeleteDataDesc" xml:space="preserve"><value>Mặc định được giữ lại để dùng tiếp nếu cài lại: {0}</value></data>
+  <data name="Setup_UninstallSafe" xml:space="preserve"><value>Không tệp nào của bạn bị xóa: tệp trùng tên trên Desktop được đặt tên mới thay vì ghi đè. Ảnh chụp và video quay màn hình vẫn ở nguyên chỗ.</value></data>
+  <data name="Setup_UninstallButton" xml:space="preserve"><value>Gỡ cài đặt</value></data>
+  <data name="Setup_UninstalledTitle" xml:space="preserve"><value>Đã gỡ Qesktop Easy</value></data>
+  <data name="Setup_UninstalledText" xml:space="preserve"><value>Đã đưa {0} mục về Desktop hoặc hiện lại. Khởi động cùng Windows, mục menu chuột phải, lối tắt menu Start và mục trong Cài đặt Windows → Ứng dụng đã được gỡ.</value></data>
+  <data name="Setup_RestoreFailed" xml:space="preserve"><value>{0} mục chưa đưa về được (có thể đang mở). Chúng vẫn nằm trong thư mục "Qesktop Easy" trên Desktop ({1}); dữ liệu Qesktop Easy được giữ lại.</value></data>
+  <data name="Setup_DataDeleted" xml:space="preserve"><value>Dữ liệu của Qesktop Easy đã được xóa.</value></data>
+  <data name="Setup_DataKept" xml:space="preserve"><value>Dữ liệu của Qesktop Easy được giữ trong {0}.</value></data>
+  <data name="Setup_FolderKept" xml:space="preserve"><value>Thư mục chương trình có tệp khác nên được giữ lại: {0}</value></data>
+  <data name="Startup_Install" xml:space="preserve"><value>Cài đặt vào máy</value></data>
+  <data name="Startup_InstallDesc" xml:space="preserve"><value>Đang chạy bản di động. Cài vào {0} để có lối tắt trong menu Start và gỡ được trong Cài đặt Windows → Ứng dụng. Không cần quyền Administrator.</value></data>
+  <data name="Startup_Installed" xml:space="preserve"><value>Đã cài trong {0}. Gỡ cài đặt: Cài đặt Windows → Ứng dụng → Qesktop Easy.</value></data>
+  <data name="Startup_InstallButton" xml:space="preserve"><value>Cài đặt…</value></data>
+  <data name="About_Credit" xml:space="preserve"><value>Qesktop Easy {0} · GQ · Product by Opus 5.5</value></data>
+  <data name="Tray_Update" xml:space="preserve"><value>Cập nhật lên phiên bản {0}…</value></data>
+  <data name="Update_Title" xml:space="preserve"><value>Cập nhật Qesktop Easy</value></data>
+  <data name="Update_Heading" xml:space="preserve"><value>Đã có Qesktop Easy {0}</value></data>
+  <data name="Update_SubInstall" xml:space="preserve"><value>Bạn đang dùng bản {0}. Cập nhật sẽ tải bản mới, kiểm tra tính toàn vẹn, đóng Qesktop Easy rồi mở lại bản mới. Box, ghi chú, nhắc hẹn và cài đặt được giữ nguyên.</value></data>
+  <data name="Update_SubPortable" xml:space="preserve"><value>Bạn đang dùng bản {0} (bản di động, chưa cài vào máy). Mở trang tải về để lấy bản mới, hoặc cài vào máy (Cài đặt → Khởi động) để lần sau cập nhật bằng một cú bấm.</value></data>
+  <data name="Update_Notes" xml:space="preserve"><value>Có gì mới</value></data>
+  <data name="Update_NoNotes" xml:space="preserve"><value>(Không có ghi chú phát hành.)</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Cập nhật ngay</value></data>
+  <data name="Update_OpenPage" xml:space="preserve"><value>Mở trang tải về</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Bỏ qua bản này</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Để sau</value></data>
+  <data name="Update_Safety" xml:space="preserve"><value>Bản cập nhật chỉ được tải từ trang phát hành chính thức của Qesktop Easy trên GitHub và chỉ được cài khi mã SHA-256 khớp với danh sách kiểm tra đi kèm.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Đang tải…</value></data>
+  <data name="Update_DownloadingPercent" xml:space="preserve"><value>Đang tải… {0}%</value></data>
+  <data name="Update_Installing" xml:space="preserve"><value>Đã kiểm tra xong. Qesktop Easy sẽ đóng và mở lại bản mới trong giây lát.</value></data>
+  <data name="Update_NoPackage" xml:space="preserve"><value>Bản phát hành này không có gói cài đặt phù hợp hoặc thiếu danh sách kiểm tra SHA-256. Hãy dùng "Mở trang tải về".</value></data>
+  <data name="Update_BadChecksum" xml:space="preserve"><value>Tệp tải về không khớp mã kiểm tra SHA-256 nên đã bị bỏ, không cài gì. Hãy thử lại sau.</value></data>
+  <data name="Update_Cancelled" xml:space="preserve"><value>Đã hủy tải bản cập nhật.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Không tải được bản cập nhật: {0}</value></data>
+  <data name="Update_NotificationTitle" xml:space="preserve"><value>Có bản cập nhật Qesktop Easy</value></data>
+  <data name="Update_NotificationText" xml:space="preserve"><value>Phiên bản {0} đã có. Bấm để xem có gì mới.</value></data>
+  <data name="Update_SettingTitle" xml:space="preserve"><value>Tự kiểm tra cập nhật</value></data>
+  <data name="Update_SettingDesc" xml:space="preserve"><value>2 tuần một lần, hỏi trang phát hành của Qesktop Easy trên GitHub xem có bản mới không. Chỉ gửi số phiên bản đang dùng; không tự tải hay cài gì khi bạn chưa đồng ý.</value></data>
+  <data name="Update_CheckNowTitle" xml:space="preserve"><value>Phiên bản</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Đang kiểm tra…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Bạn đang dùng bản mới nhất ({0}).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Không kiểm tra được (không có mạng hoặc GitHub không phản hồi). Sẽ tự thử lại sau.</value></data>
+  <data name="Update_NotConfigured" xml:space="preserve"><value>Bản này chưa có nguồn cập nhật.</value></data>
+  <data name="Update_StatusAvailable" xml:space="preserve"><value>Đã có phiên bản {0}.</value></data>
+  <data name="Update_StatusLast" xml:space="preserve"><value>Đang dùng bản {0}. Kiểm tra lần cuối: {1:dd/MM/yyyy HH:mm}.</value></data>
+  <data name="Update_StatusNever" xml:space="preserve"><value>Đang dùng bản {0}. Chưa kiểm tra cập nhật.</value></data>
+</root>

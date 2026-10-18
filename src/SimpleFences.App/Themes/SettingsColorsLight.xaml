@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="SF.WindowBackground" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="SF.NavBackground" Color="#00FFFFFF" />
+    <SolidColorBrush x:Key="SF.CardBackground" Color="#FBFBFB" />
+    <SolidColorBrush x:Key="SF.CardBorder" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="SF.TextPrimary" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="SF.TextSecondary" Color="#5D5D5D" />
+    <SolidColorBrush x:Key="SF.TextTertiary" Color="#8A8A8A" />
+    <SolidColorBrush x:Key="SF.Divider" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="SF.HoverFill" Color="#0A000000" />
+    <SolidColorBrush x:Key="SF.PressedFill" Color="#14000000" />
+    <SolidColorBrush x:Key="SF.ControlFill" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SF.ControlBorder" Color="#D1D1D1" />
+    <SolidColorBrush x:Key="SF.ToggleOffBorder" Color="#8A8A8A" />
+    <SolidColorBrush x:Key="SF.ToggleOffThumb" Color="#5D5D5D" />
+    <SolidColorBrush x:Key="SF.InfoBackground" Color="#E8F1FB" />
+    <SolidColorBrush x:Key="SF.InfoBorder" Color="#C7DDF5" />
+    <SolidColorBrush x:Key="SF.WarningBackground" Color="#FFF4CE" />
+    <SolidColorBrush x:Key="SF.DangerText" Color="#C42B1C" />
+    <SolidColorBrush x:Key="SF.Accent" Color="#0078D4" />
+    <SolidColorBrush x:Key="SF.AccentHover" Color="#1A86D9" />
+    <SolidColorBrush x:Key="SF.OnAccent" Color="#FFFFFF" />
+</ResourceDictionary>

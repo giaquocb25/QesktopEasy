@@ -1,0 +1,247 @@
+﻿<UserControl x:Class="SimpleFences.App.Views.StyleControls"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:StyleViewModel}"
+             x:Name="Root">
+    <UserControl.Resources>
+        <DataTemplate x:Key="BackgroundSwatch">
+            <Button Style="{StaticResource SF.Swatch}" CommandParameter="{Binding}"
+                    Command="{Binding DataContext.PickBackgroundCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Tag="{Binding DataContext.BackgroundColor, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Background="{Binding Converter={StaticResource HexToBrush}}" ToolTip="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="BorderSwatch">
+            <Button Style="{StaticResource SF.Swatch}" CommandParameter="{Binding}"
+                    Command="{Binding DataContext.PickBorderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Tag="{Binding DataContext.BorderColor, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Background="{Binding Converter={StaticResource HexToBrush}}" ToolTip="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="TextSwatch">
+            <Button Style="{StaticResource SF.Swatch}" CommandParameter="{Binding}"
+                    Command="{Binding DataContext.PickTextCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Tag="{Binding DataContext.TextColor, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    Background="{Binding Converter={StaticResource HexToBrush}}" ToolTip="{Binding}" />
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="WrapPanelTemplate">
+            <WrapPanel />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- ================= Colours and shape ================= -->
+        <StackPanel Visibility="{Binding ShowAppearance, ElementName=Root, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource SF.Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_Background}" />
+                    <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_BackgroundDesc}" Margin="0,2,0,10" />
+                    <DockPanel>
+                        <TextBox DockPanel.Dock="Right" Width="104" FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Top"
+                                 Text="{Binding BackgroundColor, UpdateSourceTrigger=LostFocus}" ToolTip="{l:Tr Style_HexTooltip}" />
+                        <ItemsControl ItemsSource="{x:Static vm:StyleViewModel.BackgroundPalette}"
+                                      ItemTemplate="{StaticResource BackgroundSwatch}" ItemsPanel="{StaticResource WrapPanelTemplate}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_Transparency}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_TransparencyDesc}" />
+                    </StackPanel>
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding Transparency, StringFormat={}{0:0}%}" />
+                        <Slider Minimum="0" Maximum="95" Value="{Binding Transparency}" IsSnapToTickEnabled="True" TickFrequency="5" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_CornerRadius}" VerticalAlignment="Center" />
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding CornerRadius, StringFormat={}{0:0} px}" />
+                        <Slider Minimum="0" Maximum="24" Value="{Binding CornerRadius}" IsSnapToTickEnabled="True" TickFrequency="1" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource SF.Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_Border}" />
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBox DockPanel.Dock="Right" Width="104" FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Top"
+                                 Text="{Binding BorderColor, UpdateSourceTrigger=LostFocus}" ToolTip="{l:Tr Style_HexTooltip}" />
+                        <ItemsControl ItemsSource="{x:Static vm:StyleViewModel.AccentPalette}"
+                                      ItemTemplate="{StaticResource BorderSwatch}" ItemsPanel="{StaticResource WrapPanelTemplate}" />
+                    </DockPanel>
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="260" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_BorderThickness}" VerticalAlignment="Center" />
+                        <DockPanel Grid.Column="1">
+                            <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding BorderThickness, StringFormat={}{0:0.#} px}" />
+                            <Slider Minimum="0" Maximum="4" Value="{Binding BorderThickness}" IsSnapToTickEnabled="True" TickFrequency="0.5" />
+                        </DockPanel>
+                    </Grid>
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="260" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_BorderOpacity}" VerticalAlignment="Center" />
+                        <DockPanel Grid.Column="1">
+                            <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding BorderOpacityPercent, StringFormat={}{0:0}%}" />
+                            <Slider Minimum="0" Maximum="100" Value="{Binding BorderOpacityPercent}" IsSnapToTickEnabled="True" TickFrequency="5" />
+                        </DockPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Style_TitleSection}" />
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_ShowTitle}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_ShowTitleDesc}" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ShowTitle}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SF.Card}" IsEnabled="{Binding ShowTitle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_TitleOnHover}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_TitleOnHoverDesc}" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding TitleOnHover}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SF.Card}" IsEnabled="{Binding ShowTitle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_TitleSize}" VerticalAlignment="Center" />
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding TitleFontSize, StringFormat={}{0:0} pt}" />
+                        <Slider Minimum="10" Maximum="22" Value="{Binding TitleFontSize}" IsSnapToTickEnabled="True" TickFrequency="1" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SF.Card}" IsEnabled="{Binding ShowTitle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_TitleCentered}" VerticalAlignment="Center" />
+                    <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding TitleCentered}" />
+                </Grid>
+            </Border>
+
+            <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Style_TextSection}" />
+            <Border Style="{StaticResource SF.Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_TextColor}" />
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBox DockPanel.Dock="Right" Width="104" FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Top"
+                                 Text="{Binding TextColor, UpdateSourceTrigger=LostFocus}" ToolTip="{l:Tr Style_HexTooltip}" />
+                        <ItemsControl ItemsSource="{x:Static vm:StyleViewModel.AccentPalette}"
+                                      ItemTemplate="{StaticResource TextSwatch}" ItemsPanel="{StaticResource WrapPanelTemplate}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_TextShadow}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_TextShadowDesc}" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding TextShadow}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- ================= Icon layout ================= -->
+        <StackPanel Visibility="{Binding ShowIconLayout, ElementName=Root, Converter={StaticResource BoolToVis}}">
+            <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Style_IconSection}"
+                       Visibility="{Binding ShowAppearance, ElementName=Root, Converter={StaticResource BoolToVis}}" />
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_IconSize}" />
+                        <TextBlock Style="{StaticResource SF.RowDescription}" Text="{l:Tr Style_IconSizeDesc}" />
+                    </StackPanel>
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding IconSize, StringFormat={}{0:0} px}" />
+                        <Slider Minimum="24" Maximum="96" Value="{Binding IconSize}" IsSnapToTickEnabled="True" TickFrequency="8" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_IconSpacing}" VerticalAlignment="Center" />
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SF.TextSecondary}" Text="{Binding IconSpacing, StringFormat={}{0:0} px}" />
+                        <Slider Minimum="0" Maximum="24" Value="{Binding IconSpacing}" IsSnapToTickEnabled="True" TickFrequency="1" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SF.Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource SF.RowTitle}" Text="{l:Tr Style_LabelLines}" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" MinWidth="160" ItemsSource="{x:Static vm:StyleViewModel.LabelLineOptions}"
+                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding LabelLines}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,71 @@
+<Window x:Class="SimpleFences.App.Views.TransferPreviewDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Width="720" Height="560" MinWidth="560" MinHeight="380"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="24,20,24,12">
+            <TextBlock x:Name="TitleText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" FontFamily="{StaticResource SF.DisplayFont}" />
+            <TextBlock x:Name="MessageText" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="19"
+                       Foreground="{DynamicResource SF.TextSecondary}" />
+            <Border x:Name="NoteBar" Style="{StaticResource SF.InfoBar}" Margin="0,12,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="NoteText" TextWrapping="Wrap" FontSize="13" />
+            </Border>
+            <DockPanel Margin="0,14,0,0">
+                <CheckBox x:Name="SelectAll" Content="{l:Tr Preview_SelectAll}" IsChecked="True" VerticalAlignment="Center"
+                          Click="SelectAll_Click" />
+                <TextBlock x:Name="CountText" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SF.TextSecondary}" />
+            </DockPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="24,0,24,16" Background="{DynamicResource SF.CardBackground}"
+                BorderBrush="{DynamicResource SF.CardBorder}" BorderThickness="1" CornerRadius="6">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="Rows">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource SF.Divider}" BorderThickness="0,0,0,1" Padding="12,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding Include}" VerticalAlignment="Center" Margin="0,0,10,0"
+                                              Click="Row_Click" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding SourceName}" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock FontSize="12" Foreground="{DynamicResource SF.TextSecondary}" TextTrimming="CharacterEllipsis"
+                                                   Text="{Binding Detail}" ToolTip="{Binding FullDetail}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="2" CornerRadius="4" Padding="8,2" VerticalAlignment="Center" Margin="10,0,0,0"
+                                            Background="{DynamicResource SF.HoverFill}">
+                                        <TextBlock Text="{Binding KindLabel}" FontSize="12" Foreground="{DynamicResource SF.TextSecondary}" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Row="2" Background="{DynamicResource SF.CardBackground}" BorderBrush="{DynamicResource SF.CardBorder}"
+                BorderThickness="0,1,0,0" Padding="24,16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SF.Button}" MinWidth="110" Margin="0,0,8,0" IsCancel="True"
+                        Content="{l:Tr Common_Cancel}" Click="Cancel_Click" />
+                <Button x:Name="ConfirmButton" Style="{StaticResource SF.PrimaryButton}" MinWidth="140" IsDefault="True"
+                        Click="Confirm_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

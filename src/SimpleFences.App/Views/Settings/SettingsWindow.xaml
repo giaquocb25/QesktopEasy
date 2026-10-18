@@ -1,0 +1,158 @@
+<Window x:Class="SimpleFences.App.Views.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+        xmlns:pages="clr-namespace:SimpleFences.App.Views.Settings"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:SettingsViewModel}"
+        Title="{l:Tr Settings_WindowTitle}"
+        Width="980" Height="720" MinWidth="800" MinHeight="540"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="NavText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="14,0,0,0" />
+            <Setter Property="Foreground" Value="{DynamicResource SF.TextPrimary}" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="264" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Navigation: the basic pages; the advanced ones only when asked for -->
+        <DockPanel Margin="12,18,8,16">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,0,0,22">
+                <Image x:Name="AppIcon" Width="20" Height="20" />
+                <TextBlock Text="{l:Tr App_Name}" FontSize="14" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Bottom" Margin="12,6,12,0" FontSize="12" Foreground="{DynamicResource SF.TextTertiary}"
+                       TextWrapping="Wrap" Text="{Binding CreditText}" />
+            <TextBlock DockPanel.Dock="Bottom" Margin="12,0" FontSize="12" Foreground="{DynamicResource SF.TextTertiary}"
+                       TextWrapping="Wrap" Text="{l:Tr Settings_LocalOnly}" />
+            <CheckBox DockPanel.Dock="Bottom" Margin="12,0,0,14" Content="{l:Tr Settings_ShowAdvanced}" IsChecked="{Binding ShowAdvanced}" />
+            <ListBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedPage}" Background="Transparent" BorderThickness="0"
+                     ItemContainerStyle="{StaticResource SF.NavItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.Name="{l:Tr Settings_Title}">
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Appearance}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE790;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Appearance}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Boxes}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE8A9;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Boxes}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Widgets}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE74C;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Widgets}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Capture}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE722;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Capture}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Shortcuts}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE765;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Shortcuts}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Startup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7E8;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Startup}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Backup}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE81C;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Backup}" />
+                    </StackPanel>
+                </ListBoxItem>
+
+                <!-- Advanced group (header item cannot be selected) -->
+                <ListBoxItem IsEnabled="False" Focusable="False" Cursor="Arrow" Margin="0,14,0,2"
+                             Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{l:Tr Nav_AdvancedHeader}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SF.TextTertiary}" />
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Performance}" Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xEC4A;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Performance}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Integration}" Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7F4;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Integration}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Diagnostics}" Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE9D9;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Diagnostics}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Data}" Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE8B7;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Data}" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="{x:Static vm:SettingsPage.Experimental}" Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7C1;" />
+                        <TextBlock Style="{StaticResource NavText}" Text="{l:Tr Nav_Experimental}" />
+                    </StackPanel>
+                </ListBoxItem>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Pages -->
+        <Grid Grid.Column="1">
+            <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid x:Name="PagesHost" Margin="28,22,36,96" MaxWidth="860" HorizontalAlignment="Stretch">
+                    <pages:AppearancePage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Appearance}" />
+                    <pages:BoxesPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Boxes}" />
+                    <pages:WidgetsPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Widgets}" />
+                    <pages:ShortcutsPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Shortcuts}" />
+                    <pages:StartupPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Startup}" />
+                    <pages:BackupPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Backup}" />
+                    <pages:PerformancePage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Performance}" />
+                    <pages:IntegrationPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Integration}" />
+                    <pages:DiagnosticsPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Diagnostics}" />
+                    <pages:DataPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Data}" />
+                    <pages:CapturePage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Capture}" />
+                    <pages:ExperimentalPage Visibility="{Binding SelectedPage, Converter={StaticResource EqualsToVis}, ConverterParameter=Experimental}" />
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Info bar with Undo for actions that change the layout -->
+            <Border Style="{StaticResource SF.InfoBar}" VerticalAlignment="Bottom" Margin="28,0,36,20"
+                    Visibility="{Binding InfoMessage, Converter={StaticResource NullToVis}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SF.SubtleButton}" Padding="8,4" MinHeight="0"
+                            Command="{Binding DismissInfoCommand}" ToolTip="{l:Tr Common_Close}" AutomationProperties.Name="{l:Tr Common_Close}">
+                        <TextBlock Text="&#xE711;" FontFamily="{StaticResource SF.IconFont}" FontSize="11" />
+                    </Button>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SF.Button}" Margin="12,0,8,0" Padding="12,3" MinHeight="0"
+                            Content="{l:Tr Common_Undo}" Command="{Binding UndoCommand}"
+                            Visibility="{Binding CanUndo, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE946;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" />
+                    <TextBlock Text="{Binding InfoMessage}" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="13" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

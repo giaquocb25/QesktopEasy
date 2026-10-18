@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>QesktopEasy</AssemblyName>
+    <RootNamespace>SimpleFences.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>Qesktop Easy</AssemblyTitle>
+    <Description>Organize Windows desktop icons into boxes.</Description>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SimpleFences.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SimpleFences.Core\SimpleFences.Core.csproj" />
+    <ProjectReference Include="..\SimpleFences.Storage\SimpleFences.Storage.csproj" />
+    <ProjectReference Include="..\SimpleFences.Shell\SimpleFences.Shell.csproj" />
+    <ProjectReference Include="..\SimpleFences.Capture\SimpleFences.Capture.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Window icon (pack URI) and tray icon (loaded from disk at exact pixel size). -->
+    <Resource Include="Assets\app.ico" />
+    <None Update="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <!--
+    app-files.txt lists exactly the published files. Installing copies only these, and uninstalling removes the
+    program folder only when it holds nothing else (files a user put there are never deleted).
+  -->
+  <Target Name="WriteInstallManifest" AfterTargets="Publish">
+    <ItemGroup>
+      <_QeAppFile Include="$(PublishDir)**\*" Exclude="$(PublishDir)app-files.txt;$(PublishDir)**\*.pdb" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(PublishDir)app-files.txt" Lines="@(_QeAppFile->'%(RecursiveDir)%(Filename)%(Extension)')" Overwrite="true" Encoding="UTF-8" />
+  </Target>
+
+</Project>

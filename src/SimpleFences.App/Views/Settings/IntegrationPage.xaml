@@ -1,0 +1,38 @@
+<UserControl x:Class="SimpleFences.App.Views.Settings.IntegrationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l="clr-namespace:SimpleFences.App.Localization"
+             xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+             xmlns:s="clr-namespace:SimpleFences.App.Views.Settings"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+    <StackPanel>
+        <TextBlock Style="{StaticResource SF.PageTitle}" Text="{l:Tr Nav_Integration}" />
+        <TextBlock Style="{StaticResource SF.PageSubtitle}" Text="{l:Tr Integration_Subtitle}" />
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Integration_HiddenSection}" Margin="0,0,0,8" />
+        <StackPanel IsEnabled="{Binding HideOnDesktop}">
+            <s:SettingCard Title="{l:Tr Behavior_SuperHide}" Description="{l:Tr Behavior_SuperHideDesc}">
+                <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding SuperHide}" />
+            </s:SettingCard>
+            <s:SettingCard Title="{l:Tr Behavior_HidePublic}" Description="{l:Tr Behavior_HidePublicDesc}">
+                <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding HidePublicItems}" />
+            </s:SettingCard>
+        </StackPanel>
+        <TextBlock Style="{StaticResource SF.RowDescription}" Margin="4,0,0,8" Text="{l:Tr Integration_NeedsHideOnDesktop}"
+                   Visibility="{Binding HideOnDesktop, Converter={StaticResource InvBoolToVis}}" TextWrapping="Wrap" />
+        <s:SettingCard Title="{l:Tr Behavior_ShowAllHidden}" Description="{l:Tr Behavior_ShowAllHiddenDesc}">
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Behavior_ShowAllHiddenButton}" Command="{Binding ShowAllHiddenCommand}" />
+        </s:SettingCard>
+
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Integration_MenuSection}" />
+        <s:SettingCard Title="{l:Tr Behavior_DesktopMenu}" Description="{l:Tr Behavior_DesktopMenuDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding DesktopContextMenu}" />
+        </s:SettingCard>
+
+        <Button Style="{StaticResource SF.Button}" HorizontalAlignment="Left" Margin="0,22,0,0"
+                Content="{l:Tr Settings_ResetPage}" Command="{Binding ResetPageCommand}" CommandParameter="Integration" />
+    </StackPanel>
+</UserControl>

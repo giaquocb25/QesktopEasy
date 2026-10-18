@@ -1,0 +1,36 @@
+<Window x:Class="SimpleFences.App.Views.UninstallWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        Title="{l:Tr Setup_UninstallTitle}" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="22,18,22,18">
+        <TextBlock Text="{l:Tr Setup_UninstallHeading}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Text="{l:Tr Setup_UninstallIntro}" FontSize="13" TextWrapping="Wrap" Margin="0,8,0,0"
+                   Foreground="{DynamicResource SF.TextSecondary}" />
+
+        <CheckBox x:Name="MoveBackBox" IsChecked="True" Margin="0,16,0,0">
+            <TextBlock Text="{l:Tr Setup_MoveBack}" TextWrapping="Wrap" FontSize="13" />
+        </CheckBox>
+        <TextBlock Text="{l:Tr Setup_MoveBackDesc}" FontSize="12.5" TextWrapping="Wrap" Margin="24,3,0,0"
+                   Foreground="{DynamicResource SF.TextSecondary}" />
+
+        <StackPanel x:Name="DataPanel" Margin="0,14,0,0">
+            <CheckBox x:Name="DeleteDataBox" IsChecked="False">
+                <TextBlock Text="{l:Tr Setup_DeleteData}" TextWrapping="Wrap" FontSize="13" />
+            </CheckBox>
+            <TextBlock x:Name="DataText" FontSize="12.5" TextWrapping="Wrap" Margin="24,3,0,0"
+                       Foreground="{DynamicResource SF.TextSecondary}" />
+        </StackPanel>
+
+        <Border Margin="0,16,0,0" Padding="12,10" CornerRadius="6" Background="{DynamicResource SF.CardBackground}"
+                BorderBrush="{DynamicResource SF.CardBorder}" BorderThickness="1">
+            <TextBlock Text="{l:Tr Setup_UninstallSafe}" FontSize="12.5" TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Style="{StaticResource SF.DangerButton}" Content="{l:Tr Setup_UninstallButton}" MinWidth="110" Click="Uninstall_Click" />
+            <Button Style="{StaticResource SF.Button}" Content="{l:Tr Common_Cancel}" MinWidth="96" Margin="8,0,0,0" IsCancel="True" IsDefault="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

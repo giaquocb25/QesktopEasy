@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Screenshots and screen recording with Windows.Graphics.Capture + Media Foundation (MediaTranscoder).
+    Compiled against the Windows 11 SDK projection (optional features such as a border-free capture are checked at
+    run time) and runs on Windows 10 2004 (19041) or later; kept in its own assembly so the rest of the app does not
+    load it until a capture is actually started.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>SimpleFences.Capture</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SimpleFences.Tests" />
+  </ItemGroup>
+
+</Project>
