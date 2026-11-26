@@ -1,0 +1,744 @@
+<Window x:Class="SimpleFences.App.Views.ConverterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:SimpleFences.App.Localization"
+        xmlns:vm="clr-namespace:SimpleFences.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:ConverterViewModel}"
+        Title="{l:Tr Converter_Title}" Width="980" Height="680" MinWidth="560" MinHeight="460"
+        WindowStartupLocation="CenterScreen" AllowDrop="True">
+    <Window.Resources>
+        <!-- One tool in the grid: icon + name, description as tooltip -->
+        <Style x:Key="ToolTile" TargetType="Button">
+            <Setter Property="Width" Value="214" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" CornerRadius="8" Background="{DynamicResource SF.CardBackground}"
+                                BorderBrush="{DynamicResource SF.CardBorder}" BorderThickness="1" Padding="10,0">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Left" Width="28" Height="28" CornerRadius="6" Background="{DynamicResource SF.HoverFill}" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource SF.IconFont}" FontSize="14"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource SF.Accent}" />
+                                </Border>
+                                <TextBlock Text="{Binding Title}" FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SF.TextPrimary}" />
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SF.HoverFill}" />
+                                <Setter TargetName="Back" Property="BorderBrush" Value="{DynamicResource SF.Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Back" Property="BorderBrush" Value="{DynamicResource SF.Accent}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="ToolTemplate" DataType="{x:Type vm:ToolItemViewModel}">
+            <Button Style="{StaticResource ToolTile}" ToolTip="{Binding Description}" AutomationProperties.Name="{Binding Title}"
+                    Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="WrapTools">
+            <WrapPanel />
+        </ItemsPanelTemplate>
+
+        <!-- Small square icon button used on page cards -->
+        <Style x:Key="PageButton" TargetType="Button" BasedOn="{StaticResource SF.SubtleButton}">
+            <Setter Property="Padding" Value="5,3" />
+            <Setter Property="Margin" Value="0,0,2,0" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+
+        <!-- ================= Page editor ================= -->
+        <DataTemplate DataType="{x:Type vm:PageEditorViewModel}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button Style="{StaticResource SF.SubtleButton}" Padding="8,4" Content="{l:Tr PageEditor_SelectAll}" Command="{Binding SelectAllCommand}"
+                                Visibility="{Binding ShowSelectAll, Converter={StaticResource BoolToVis}}" />
+                        <Button Style="{StaticResource SF.SubtleButton}" Padding="8,4" Content="{l:Tr PageEditor_SelectNone}" Command="{Binding SelectNoneCommand}"
+                                Visibility="{Binding ShowSelectAll, Converter={StaticResource BoolToVis}}" />
+                        <Button Style="{StaticResource SF.Button}" Padding="8,4" Margin="4,0,0,0" Command="{Binding TurnSelectedCommand}"
+                                Visibility="{Binding ShowRotateSelected, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7AD;" FontSize="12" Margin="0,0,6,0" />
+                                <TextBlock Text="{l:Tr PageEditor_TurnSelected}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SF.SubtleButton}" Padding="8,4" Margin="4,0,0,0" ToolTip="{l:Tr PageEditor_Reset}" Command="{Binding ResetCommand}">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE777;" FontSize="12" />
+                        </Button>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Hint}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}" />
+                        <TextBlock Text="{Binding Summary}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <Grid>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+                        <ProgressBar IsIndeterminate="True" Width="160" Height="4" />
+                        <TextBlock Text="{l:Tr PageEditor_Loading}" Margin="0,8,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource SF.TextSecondary}" />
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <ItemsControl ItemsSource="{Binding Pages}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:PageItemViewModel}">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Border x:Name="Card" Width="136" Padding="7,7,7,5" CornerRadius="8" BorderThickness="1.5" Cursor="Hand"
+                                                Background="{DynamicResource SF.WindowBackground}" BorderBrush="{DynamicResource SF.CardBorder}" AllowDrop="True"
+                                                MouseLeftButtonDown="Page_MouseLeftButtonDown" MouseMove="Page_MouseMove" MouseLeftButtonUp="Page_MouseLeftButtonUp"
+                                                DragOver="Page_DragOver" Drop="Page_Drop" ToolTip="{Binding FileName}">
+                                            <StackPanel>
+                                                <Grid Height="164">
+                                                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Border x:Name="Paper" Background="White" BorderBrush="#40000000" BorderThickness="1">
+                                                            <Border.LayoutTransform>
+                                                                <RotateTransform Angle="{Binding Rotation}" />
+                                                            </Border.LayoutTransform>
+                                                            <Grid>
+                                                                <Rectangle Width="118" Height="{Binding PlaceholderHeight}" Fill="White" />
+                                                                <Image Source="{Binding Thumbnail}" Width="118" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </Viewbox>
+                                                    <!-- selected -->
+                                                    <Border x:Name="Check" Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                            Margin="0,2,2,0" Background="{DynamicResource SF.Accent}" Visibility="Collapsed">
+                                                        <TextBlock Text="&#xE73E;" FontFamily="{StaticResource SF.IconFont}" FontSize="12" Foreground="{DynamicResource SF.OnAccent}"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <!-- deleted -->
+                                                    <Border x:Name="Deleted" Width="40" Height="40" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                            Background="#E0C42B1C" Visibility="Collapsed">
+                                                        <TextBlock Text="&#xE74D;" FontFamily="{StaticResource SF.IconFont}" FontSize="18" Foreground="White"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <!-- turned -->
+                                                    <Border CornerRadius="4" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,2,0,0"
+                                                            Background="{DynamicResource SF.Accent}" Visibility="{Binding IsTurned, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock Text="{Binding RotationText}" FontSize="10.5" Foreground="{DynamicResource SF.OnAccent}" />
+                                                    </Border>
+                                                </Grid>
+                                                <StackPanel Margin="0,5,0,0">
+                                                    <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
+                                                        <Button Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_MoveLeft}"
+                                                                Visibility="{Binding DataContext.ShowMove, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.MoveLeftCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock Text="&#xE76B;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                        </Button>
+                                                        <Button Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_MoveRight}"
+                                                                Visibility="{Binding DataContext.ShowMove, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.MoveRightCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock Text="&#xE76C;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                        </Button>
+                                                        <Button Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_TurnLeft}"
+                                                                Visibility="{Binding DataContext.ShowTurn, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.TurnLeftCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock Text="&#xE7AD;" FontFamily="{StaticResource SF.IconFont}" FontSize="10">
+                                                                <TextBlock.LayoutTransform>
+                                                                    <ScaleTransform ScaleX="-1" />
+                                                                </TextBlock.LayoutTransform>
+                                                            </TextBlock>
+                                                        </Button>
+                                                        <Button Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_TurnRight}"
+                                                                Visibility="{Binding DataContext.ShowTurn, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.TurnRightCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock Text="&#xE7AD;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                        </Button>
+                                                        <Button Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_Remove}"
+                                                                Visibility="{Binding DataContext.CanRemove, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BoolToVis}}"
+                                                                Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock Text="&#xE711;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                        </Button>
+                                                        <Button x:Name="CutButton" Style="{StaticResource PageButton}" ToolTip="{l:Tr PageEditor_Cut}" Visibility="Collapsed"
+                                                                Command="{Binding DataContext.ToggleCutCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                                            <TextBlock x:Name="CutGlyph" Text="&#xE8C6;" FontFamily="{StaticResource SF.IconFont}" FontSize="11" />
+                                                        </Button>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <!-- cut marker between this page and the next -->
+                                        <Grid Width="12">
+                                            <Rectangle x:Name="Cut" Width="3" Margin="0,6" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SF.DangerText}" Visibility="Collapsed" />
+                                        </Grid>
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource SF.Accent}" />
+                                            <Setter TargetName="Card" Property="Background" Value="{DynamicResource SF.InfoBackground}" />
+                                            <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsDeleted}" Value="True">
+                                            <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource SF.DangerText}" />
+                                            <Setter TargetName="Paper" Property="Opacity" Value="0.35" />
+                                            <Setter TargetName="Deleted" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CutAfter}" Value="True">
+                                            <Setter TargetName="Cut" Property="Visibility" Value="Visible" />
+                                            <Setter TargetName="CutGlyph" Property="Foreground" Value="{DynamicResource SF.DangerText}" />
+                                        </DataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding DataContext.ShowCut, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True" />
+                                                <Condition Binding="{Binding IsLast}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter TargetName="CutButton" Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+
+        <!-- ================= Preview: files written by a trial run ================= -->
+        <DataTemplate DataType="{x:Type vm:OutputPreviewViewModel}">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Style="{StaticResource SF.InfoBar}" Margin="0,0,0,10" Visibility="{Binding HasNote, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding Note}" TextWrapping="Wrap" />
+                </Border>
+                <Border DockPanel.Dock="Left" Style="{StaticResource SF.Card}" Margin="0,0,12,0" Padding="6" Width="230"
+                        Visibility="{Binding HasSeveral, Converter={StaticResource BoolToVis}}">
+                    <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" BorderThickness="0" Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:OutputPreviewItem}">
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" Margin="2,3" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+                <Border Style="{StaticResource SF.Card}" Margin="0" Padding="12" DataContext="{Binding Selected}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource SF.SubtleButton}" Content="{l:Tr Preview_Open}" Padding="8,4"
+                                    Command="{Binding DataContext.OpenOutputCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Path}" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Info}" FontSize="12" Foreground="{DynamicResource SF.TextSecondary}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid>
+                            <ProgressBar IsIndeterminate="True" Width="160" Height="4" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}" />
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False"
+                                          Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}">
+                                <ItemsControl ItemsSource="{Binding Pages}" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,12,12" Background="White" BorderBrush="#40000000" BorderThickness="1" VerticalAlignment="Top">
+                                                <Image Source="{Binding}" Width="210" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <Image Source="{Binding Image}" Stretch="Uniform" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"
+                                   Visibility="{Binding IsImage, Converter={StaticResource BoolToVis}}" />
+                            <TextBox Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                     Visibility="{Binding IsText, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="{l:Tr Preview_NoPreviewFile}" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                                       MaxWidth="420" Foreground="{DynamicResource SF.TextSecondary}" Visibility="{Binding IsOther, Converter={StaticResource BoolToVis}}" />
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+        </DataTemplate>
+
+        <!-- ================= Preview: recognized text, editable ================= -->
+        <DataTemplate DataType="{x:Type vm:RecognizedPreviewViewModel}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Visibility="{Binding ShowFont, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{l:Tr Preview_Font}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding Fonts}" SelectedItem="{Binding Font}" DisplayMemberPath="Label" MinWidth="230" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding HasSeveral, Converter={StaticResource BoolToVis}}" Margin="0,0,12,0" DockPanel.Dock="Left">
+                        <ComboBox ItemsSource="{Binding Files}" SelectedItem="{Binding Selected}" DisplayMemberPath="Name" MinWidth="200" MaxWidth="280" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{l:Tr Preview_EditHint}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsExcel}" Value="True">
+                                            <Setter Property="Text" Value="{l:Tr Preview_EditTableHint}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Note}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource SF.DangerText}"
+                                   Visibility="{Binding HasNote, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid>
+                    <!-- Text -->
+                    <TextBox Text="{Binding Selected.Text, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" FontSize="13.5" Padding="10"
+                             Visibility="{Binding IsText, Converter={StaticResource BoolToVis}}" />
+
+                    <!-- Word: paragraphs on a sheet of paper -->
+                    <Border Background="#FFE9E9E9" CornerRadius="6" Visibility="{Binding IsWord, Converter={StaticResource BoolToVis}}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,16">
+                            <Border Background="White" MaxWidth="720" Margin="16,0" Padding="52,44" BorderBrush="#30000000" BorderThickness="1">
+                                <ItemsControl ItemsSource="{Binding Selected.Paragraphs}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:ParagraphPreview}">
+                                            <StackPanel>
+                                                <DockPanel Margin="-30,18,-30,14" Visibility="{Binding PageStart, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding PageLabel}" FontSize="10.5" Foreground="#FF8A8A8A" Margin="8,0,0,0" />
+                                                    <Rectangle Height="1" Fill="#FFBDBDBD" VerticalAlignment="Center" StrokeDashArray="4 3" Stroke="#FFBDBDBD" />
+                                                </DockPanel>
+                                                <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Background="Transparent"
+                                                         BorderThickness="0" Padding="0" Foreground="Black" CaretBrush="Black" SelectionBrush="#660078D4"
+                                                         FontFamily="{Binding Font}" FontSize="{Binding FontSize}" FontWeight="{Binding Weight}" FontStyle="{Binding Style}"
+                                                         TextAlignment="{Binding Align}" Margin="{Binding Margin}">
+                                                    <TextBox.Template>
+                                                        <ControlTemplate TargetType="TextBox">
+                                                            <Border x:Name="Back" Background="Transparent" CornerRadius="2">
+                                                                <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="Back" Property="Background" Value="#140078D4" />
+                                                                </Trigger>
+                                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                    <Setter TargetName="Back" Property="Background" Value="#1F0078D4" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </TextBox.Template>
+                                                </TextBox>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Border>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Excel: an editable grid per page -->
+                    <DockPanel Visibility="{Binding IsExcel, Converter={StaticResource BoolToVis}}">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8"
+                                    Visibility="{Binding Selected.HasSeveralSheets, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{l:Tr Preview_Sheet}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <ComboBox ItemsSource="{Binding Selected.Sheets}" SelectedItem="{Binding Selected.SelectedSheet}" DisplayMemberPath="Name" MinWidth="140" />
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding Selected.SelectedSheet.Table.DefaultView}" AutoGenerateColumns="True" CanUserAddRows="False"
+                                  CanUserDeleteRows="True" CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="All"
+                                  Background="White" RowBackground="White" AlternatingRowBackground="#FFF7F9FC" Foreground="Black" BorderBrush="#30000000"
+                                  HorizontalGridLinesBrush="#FFDADCE0" VerticalGridLinesBrush="#FFDADCE0" ColumnWidth="SizeToCells" MinColumnWidth="60" MaxColumnWidth="300"
+                                  FontFamily="{Binding Font.Family, TargetNullValue=Segoe UI}" FontSize="13" />
+                    </DockPanel>
+                </Grid>
+            </DockPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <!-- ================= Home: all tools ================= -->
+        <DockPanel Visibility="{Binding IsHome, Converter={StaticResource BoolToVis}}" Margin="24,18,24,0">
+            <DockPanel DockPanel.Dock="Top">
+                <Grid DockPanel.Dock="Right" Width="280" VerticalAlignment="Top" Margin="0,4,0,0">
+                    <DockPanel>
+                        <Grid>
+                            <TextBox x:Name="SearchBox" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                     Padding="32,6,10,6" AutomationProperties.Name="{l:Tr Converter_Search}" />
+                            <TextBlock Text="&#xE721;" FontFamily="{StaticResource SF.IconFont}" FontSize="13" Margin="11,0,0,0" IsHitTestVisible="False"
+                                       VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="{DynamicResource SF.TextSecondary}" />
+                            <TextBlock Text="{l:Tr Converter_Search}" VerticalAlignment="Center" Margin="33,0,0,0" Foreground="{DynamicResource SF.TextTertiary}" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SearchText}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DockPanel>
+                </Grid>
+                <StackPanel>
+                    <TextBlock Text="{l:Tr Converter_Title}" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="{l:Tr Converter_Subtitle}" FontSize="12.5" Foreground="{DynamicResource SF.TextSecondary}" Margin="0,2,0,0" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Category chips -->
+            <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Categories}" Margin="0,14,0,6" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton Style="{StaticResource SF.Segment}" GroupName="Category" Content="{Binding Label}" Margin="0,0,6,6"
+                                     Command="{Binding DataContext.SetCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                     CommandParameter="{Binding}" Loaded="Chip_Loaded" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <StackPanel Margin="0,0,0,20">
+                    <!-- Drop zone / suggestions -->
+                    <Border x:Name="DropZone" CornerRadius="10" BorderThickness="1.5" Padding="16,12" Margin="0,4,8,14"
+                            BorderBrush="{DynamicResource SF.ControlBorder}" Background="{DynamicResource SF.InfoBackground}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Text="&#xE896;" FontFamily="{StaticResource SF.IconFont}" FontSize="20"
+                                           VerticalAlignment="Center" Foreground="{DynamicResource SF.Accent}" />
+                                <TextBlock Text="{l:Tr Converter_DropHint}" FontSize="13" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </DockPanel>
+                            <StackPanel Visibility="{Binding HasSuggestions, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                                <TextBlock Text="{Binding SuggestedTitle}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                                <ItemsControl ItemsSource="{Binding Suggested}" ItemTemplate="{StaticResource ToolTemplate}"
+                                              ItemsPanel="{StaticResource WrapTools}" Focusable="False" />
+                            </StackPanel>
+                            <TextBlock Text="{l:Tr Converter_NothingFits}" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{DynamicResource SF.DangerText}"
+                                       Visibility="{Binding NothingFits, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- All tools by category -->
+                    <ItemsControl ItemsSource="{Binding Groups}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ToolGroupViewModel}">
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="{Binding Header}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"
+                                               Foreground="{DynamicResource SF.TextSecondary}" />
+                                    <ItemsControl ItemsSource="{Binding Tools}" ItemTemplate="{StaticResource ToolTemplate}"
+                                                  ItemsPanel="{StaticResource WrapTools}" Focusable="False" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- ================= One tool ================= -->
+        <DockPanel Margin="24,16,24,18">
+            <DockPanel.Style>
+                <Style TargetType="DockPanel">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHome}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DockPanel.Style>
+
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <Button DockPanel.Dock="Left" Style="{StaticResource SF.SubtleButton}" Command="{Binding BackCommand}" Padding="10,6"
+                        VerticalAlignment="Top" ToolTip="{l:Tr Converter_Back}" AutomationProperties.Name="{l:Tr Converter_Back}">
+                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource SF.IconFont}" FontSize="14" />
+                </Button>
+                <StackPanel Margin="10,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding SelectedTool.Title}" FontSize="20" FontWeight="SemiBold" />
+                        <Border Margin="10,4,0,0" Padding="8,1" CornerRadius="10" VerticalAlignment="Center" Background="{DynamicResource SF.Accent}"
+                                Visibility="{Binding IsPreviewing, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{l:Tr Preview_Title}" FontSize="11.5" Foreground="{DynamicResource SF.OnAccent}" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding SelectedTool.Description}" FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Run / status -->
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                <TextBlock Text="{Binding Error}" Foreground="{DynamicResource SF.DangerText}" TextWrapping="Wrap" Margin="0,0,0,8">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Error}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,8" Visibility="{Binding HasOutputs, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource SF.Button}" Content="{l:Tr Converter_ShowInFolder}" Command="{Binding ShowInFolderCommand}" />
+                            <TextBlock Text="{Binding Status}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBlock Text="{Binding ResultNote}" TextWrapping="Wrap" FontSize="12.5" Margin="0,4,0,0" Foreground="{DynamicResource SF.TextSecondary}" />
+                        <ItemsControl ItemsSource="{Binding Outputs}" Margin="0,6,0,0" MaxHeight="96" Focusable="False">
+                            <ItemsControl.Template>
+                                <ControlTemplate TargetType="ItemsControl">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </ControlTemplate>
+                            </ItemsControl.Template>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock FontSize="12.5" Margin="0,1">
+                                        <Hyperlink Command="{Binding DataContext.OpenOutputCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                            <Run Text="{Binding Mode=OneWay}" />
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}">
+                            <Button Style="{StaticResource SF.Button}" MinWidth="120" Padding="16,8" Margin="0,0,8,0" Command="{Binding ShowPreviewCommand}"
+                                    ToolTip="{Binding PreviewHint}" Visibility="{Binding CanPreview, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE7B3;" FontSize="13" Margin="0,0,7,0" />
+                                    <TextBlock Text="{l:Tr Preview_Button}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SF.PrimaryButton}" MinWidth="150" Padding="18,8"
+                                    Command="{Binding RunCommand}" Content="{l:Tr Converter_Run}" IsDefault="True" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding IsPreviewing, Converter={StaticResource BoolToVis}}">
+                            <Button Style="{StaticResource SF.Button}" MinWidth="120" Padding="16,8" Margin="0,0,8,0"
+                                    Command="{Binding DiscardPreviewCommand}" Content="{l:Tr Preview_Discard}" />
+                            <Button Style="{StaticResource SF.PrimaryButton}" MinWidth="150" Padding="18,8"
+                                    Command="{Binding SavePreviewCommand}" Content="{l:Tr Preview_Save}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SF.Button}" MinWidth="110" Command="{Binding CancelCommand}"
+                            Content="{l:Tr Common_Cancel}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                        <ProgressBar IsIndeterminate="True" Width="120" Height="4" Margin="0,0,10,0" />
+                        <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" MaxWidth="460" />
+                    </StackPanel>
+                    <TextBlock Text="{l:Tr Preview_NotSaved}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" FontSize="12.5"
+                               Foreground="{DynamicResource SF.TextSecondary}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding IsPreviewing}" Value="True" />
+                                            <Condition Binding="{Binding IsBusy}" Value="False" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DockPanel>
+            </StackPanel>
+
+            <Grid>
+                <!-- Preview of the result (nothing saved yet) -->
+                <ContentControl Content="{Binding Preview}" Focusable="False" Visibility="{Binding IsPreviewing, Converter={StaticResource BoolToVis}}" />
+
+                <!-- Files, page editor and options -->
+                <Grid Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="2*" MinWidth="220" MaxWidth="340" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource SF.Card}" Margin="0" Padding="12">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource SF.Button}" Command="{Binding BrowseCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE710;" FontSize="12" Margin="0,0,6,0" />
+                                        <TextBlock Text="{l:Tr Converter_AddFiles}" />
+                                    </StackPanel>
+                                </Button>
+                                <StackPanel>
+                                    <TextBlock Text="{l:Tr Converter_Files}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding FilesHint}" FontSize="11.5" Foreground="{DynamicResource SF.TextSecondary}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="{l:Tr Converter_OrderHint}" FontSize="11.5" Margin="0,0,0,6" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource SF.TextSecondary}" Visibility="{Binding ShowFileOrder, Converter={StaticResource BoolToVis}}" />
+
+                            <!-- File list (small above the page editor) -->
+                            <Grid DockPanel.Dock="Top" Visibility="{Binding ShowFileList, Converter={StaticResource BoolToVis}}">
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasEditor}" Value="True">
+                                                <Setter Property="MaxHeight" Value="104" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding HasEditor}" Value="False">
+                                                <Setter Property="MinHeight" Value="120" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <TextBlock Text="{l:Tr Converter_DropHere}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource SF.TextTertiary}" Margin="20"
+                                           Visibility="{Binding HasFiles, Converter={StaticResource InvBoolToVis}}" />
+                                <ListBox ItemsSource="{Binding Files}" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:ConverterFileViewModel}">
+                                            <DockPanel ToolTip="{Binding Path}">
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                    <Button Style="{StaticResource SF.SubtleButton}" Padding="6,3" ToolTip="{l:Tr Converter_Up}"
+                                                            Visibility="{Binding DataContext.ShowFileOrder, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"
+                                                            Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                        <TextBlock Text="&#xE70E;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                    </Button>
+                                                    <Button Style="{StaticResource SF.SubtleButton}" Padding="6,3" ToolTip="{l:Tr Converter_Down}"
+                                                            Visibility="{Binding DataContext.ShowFileOrder, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"
+                                                            Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                        <TextBlock Text="&#xE70D;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                    </Button>
+                                                    <Button Style="{StaticResource SF.SubtleButton}" Padding="6,3" ToolTip="{l:Tr Converter_Remove}"
+                                                            Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                                        <TextBlock Text="&#xE711;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                                    </Button>
+                                                </StackPanel>
+                                                <StackPanel Margin="2,2">
+                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Folder}" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SF.TextTertiary}" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+
+                            <!-- One file with an editor: its name stays visible above the pages -->
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                <DockPanel.Style>
+                                    <Style TargetType="DockPanel">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding HasEditor}" Value="True" />
+                                                    <Condition Binding="{Binding ShowFileList}" Value="False" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DockPanel.Style>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource SF.SubtleButton}" Padding="6,3" ToolTip="{l:Tr Converter_Remove}"
+                                        Command="{Binding RemoveCommand}" CommandParameter="{Binding Files[0]}">
+                                    <TextBlock Text="&#xE711;" FontFamily="{StaticResource SF.IconFont}" FontSize="10" />
+                                </Button>
+                                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource SF.IconFont}" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource SF.Accent}" />
+                                <TextBlock Text="{Binding Files[0].Name}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding Files[0].Path}" />
+                            </DockPanel>
+
+                            <TextBlock DockPanel.Dock="Top" Text="{Binding EditorNote}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       Foreground="{DynamicResource SF.TextSecondary}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding EditorNote}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <!-- Page editor -->
+                            <ContentControl Content="{Binding PageEditor}" Focusable="False" Margin="0,4,0,0"
+                                            Visibility="{Binding HasEditor, Converter={StaticResource BoolToVis}}" />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Options -->
+                    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+                        <StackPanel>
+                            <StackPanel Visibility="{Binding ShowPages, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_Pages}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding PagesHint}" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}" Margin="0,2,0,6" />
+                                <TextBox Text="{Binding Pages, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Tr Converter_Pages}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowAngle, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_Angle}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <ComboBox ItemsSource="{Binding Angles}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Angle}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowText, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_WatermarkText}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" MaxLength="60" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowPassword, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_Password}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <PasswordBox x:Name="PasswordInput" PasswordChanged="PasswordInput_PasswordChanged" AutomationProperties.Name="{l:Tr Converter_Password}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowImageFormat, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_Format}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <ComboBox ItemsSource="{Binding ImageFormats}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding ImageFormat}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowQuality, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Quality, StringFormat={}{0}%}" />
+                                    <TextBlock Text="{l:Tr Converter_Quality}" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <Slider Minimum="20" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding Quality}" Margin="0,6,0,0" />
+                                <TextBlock Text="{l:Tr Converter_QualityHint}" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowDpi, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_Dpi}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <ComboBox ItemsSource="{Binding DpiChoices}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Dpi}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding ShowMaxSize, Converter={StaticResource BoolToVis}}" Margin="0,0,0,14">
+                                <TextBlock Text="{l:Tr Converter_MaxSize}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <ComboBox ItemsSource="{Binding SizeChoices}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MaxSize}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{l:Tr Converter_Output}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding OutputText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextSecondary}" Margin="0,2,0,6" />
+                            <WrapPanel>
+                                <Button Style="{StaticResource SF.Button}" Content="{l:Tr Converter_ChooseFolder}" Command="{Binding ChooseFolderCommand}" Margin="0,0,6,6" />
+                                <Button Style="{StaticResource SF.SubtleButton}" Content="{l:Tr Converter_NextToOriginal}" Command="{Binding ResetFolderCommand}" Margin="0,0,6,6" />
+                            </WrapPanel>
+                            <TextBlock Text="{l:Tr Converter_Safe}" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextTertiary}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding PreviewHint}" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource SF.TextTertiary}" Margin="0,6,0,0"
+                                       Visibility="{Binding CanPreview, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>

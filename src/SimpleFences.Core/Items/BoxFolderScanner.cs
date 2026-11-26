@@ -6,6 +6,12 @@ public static class BoxFolderScanner
     /// <summary>Prefix of temporary files SimpleFences writes while creating shortcuts.</summary>
     public const string TempPrefix = ".sf-tmp-";
 
+    /// <summary>
+    /// Written by Qesktop Easy so Explorer and Open/Save dialogs show the box name instead of "Box_1a2b3c4d".
+    /// Never shown in a box, never moved back to the Desktop.
+    /// </summary>
+    public const string FolderLabelFileName = "desktop.ini";
+
     /// <param name="includeHidden">True when collecting items to restore, so nothing stays behind.</param>
     public static IReadOnlyList<BoxItem> Scan(string folder, bool includeHidden = false)
     {
@@ -28,7 +34,8 @@ public static class BoxFolderScanner
         {
             foreach (var entry in directory.EnumerateFileSystemInfos("*", options))
             {
-                if (entry.Name.StartsWith(TempPrefix, StringComparison.OrdinalIgnoreCase))
+                if (entry.Name.StartsWith(TempPrefix, StringComparison.OrdinalIgnoreCase)
+                    || (entry is FileInfo && entry.Name.Equals(FolderLabelFileName, StringComparison.OrdinalIgnoreCase)))
                 {
                     continue;
                 }

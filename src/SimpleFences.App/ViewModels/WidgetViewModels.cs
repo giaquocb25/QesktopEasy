@@ -27,6 +27,26 @@ public interface IWidgetActions
     void CompleteReminder(string id);
 
     void DismissReminder(string id);
+
+    /// <summary>Opens the file converter, optionally with files dropped on its widget.</summary>
+    void OpenConverter(IReadOnlyList<string> files);
+}
+
+/// <summary>A one-click launcher for the file converter; files dropped on it open the converter with them.</summary>
+public sealed partial class ConverterWidgetViewModel : WidgetViewModel
+{
+    private readonly IWidgetActions _actions;
+
+    public ConverterWidgetViewModel(WidgetModel model, IWidgetActions actions)
+        : base(model)
+    {
+        _actions = actions;
+    }
+
+    public void Drop(IReadOnlyList<string> files) => _actions.OpenConverter(files);
+
+    [RelayCommand]
+    private void Open() => _actions.OpenConverter([]);
 }
 
 /// <summary>Common look of a widget: the same colours and effects as the boxes.</summary>
@@ -243,6 +263,41 @@ public sealed partial class NoteWidgetViewModel : WidgetViewModel
 
     public NoteModel Note { get; private set; }
 
+    /// <summary>The small month calendar above the text (null when the note does not show one).</summary>
+    public MonthCalendarViewModel? Calendar { get; private set; }
+
+    public bool ShowCalendar => Calendar is not null;
+
+    public void SetCalendar(MonthCalendarViewModel? calendar)
+    {
+        if (Calendar is not null)
+        {
+            Calendar.DayClicked -= InsertDay;
+        }
+
+        Calendar = calendar;
+        if (calendar is not null)
+        {
+            calendar.DayClicked += InsertDay;
+        }
+
+        OnPropertyChanged(nameof(Calendar));
+        OnPropertyChanged(nameof(ShowCalendar));
+    }
+
+    /// <summary>Clicking a day in the note's calendar starts a line for that day at the end of the note.</summary>
+    private void InsertDay(CalendarDayViewModel day)
+    {
+        string line = MonthCalendarViewModel.NoteLine(day, Calendar?.ShowLunar == true);
+        string text = Note.Text;
+        if (text.Contains(line, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        Text = text.Length == 0 || text.EndsWith('\n') ? text + line : text + "\r\n" + line;
+    }
+
     public string Text
     {
         get => Note.Text;
@@ -298,7 +353,7 @@ public sealed class ReminderItemViewModel
         Id = reminder.Id;
         Text = reminder.Text;
         IsMissed = reminder.MissedAt is not null;
-        var when = (reminder.MissedAt ?? reminder.DueAt).ToLocalTime();
+        var when = (reminder.MissedAt?.AddMinutes(reminder.LeadMinutes) ?? reminder.EventAt).ToLocalTime();
         string time = when.ToString("t", CultureInfo.CurrentCulture);
         string day = when.Date == DateTime.Today ? Loc.T("Reminder_Today")
             : when.Date == DateTime.Today.AddDays(1) ? Loc.T("Reminder_Tomorrow")
@@ -307,6 +362,11 @@ public sealed class ReminderItemViewModel
         if (reminder.Repeat != ReminderRepeat.None)
         {
             WhenText += " · " + Loc.T("Repeat_" + reminder.Repeat);
+        }
+
+        if (reminder.LeadMinutes > 0 && !IsMissed)
+        {
+            WhenText += " · 🔔 " + Views.ReminderEditorWindow.LeadLabel(reminder.LeadMinutes);
         }
     }
 

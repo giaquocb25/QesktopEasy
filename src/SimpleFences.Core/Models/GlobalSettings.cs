@@ -152,6 +152,9 @@ public sealed class GlobalSettings
     /// <summary>Opens the Quick Launcher (default Ctrl+Alt+Space).</summary>
     public HotkeySetting LauncherHotkey { get; set; } = ShortcutActions.Default(ShortcutActions.Launcher);
 
+    /// <summary>Opens the file converter (default Ctrl+Alt+C).</summary>
+    public HotkeySetting ConverterHotkey { get; set; } = ShortcutActions.Default(ShortcutActions.Converter);
+
     /// <summary>Turns Focus mode on/off (off by default; set in Settings → Shortcuts).</summary>
     public HotkeySetting FocusHotkey { get; set; } = ShortcutActions.Default(ShortcutActions.Focus);
 
@@ -179,6 +182,29 @@ public sealed class GlobalSettings
     public int ConfirmBulkThreshold { get; set; } = 10;
 
     public bool DesktopContextMenu { get; set; } = true;
+
+    // ---- Calendar and reminders --------------------------------------------------------------
+
+    /// <summary>Which calendar to show: solar only and Catholic/Protestant feasts, or solar + lunar and Buddhist… days.</summary>
+    public Core.Calendar.Faith CalendarFaith { get; set; } = Core.Calendar.Faith.General;
+
+    /// <summary>Announce major holidays and marked days once on the day (tray notification).</summary>
+    public bool CalendarAnnouncements { get; set; } = true;
+
+    /// <summary>How many minutes before an appointment a new reminder goes off by default.</summary>
+    public int DefaultReminderLeadMinutes { get; set; } = 15;
+
+    /// <summary>
+    /// Pins the box folder to Quick Access, so files kept in boxes can be picked in every Open/Save dialog (web
+    /// uploads included) although the folder is hidden on the Desktop.
+    /// </summary>
+    public bool ShowBoxesInFileDialogs { get; set; } = true;
+
+    /// <summary>
+    /// The folder this app pinned to Quick Access. Lets the app pin once and not again after the user unpinned it
+    /// by hand (only turning the setting off and on pins again).
+    /// </summary>
+    public string? QuickAccessPinnedPath { get; set; }
 
     public bool BoxesVisible { get; set; } = true;
 
@@ -280,6 +306,7 @@ public sealed class GlobalSettings
         copy.ToggleHotkey = ToggleHotkey.Clone();
         copy.QuickActionsHotkey = QuickActionsHotkey.Clone();
         copy.LauncherHotkey = LauncherHotkey.Clone();
+        copy.ConverterHotkey = ConverterHotkey.Clone();
         copy.FocusHotkey = FocusHotkey.Clone();
         copy.ScreenshotHotkey = ScreenshotHotkey.Clone();
         copy.RecordHotkey = RecordHotkey.Clone();

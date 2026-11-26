@@ -271,6 +271,8 @@
   <data name="Behavior_HideOnDesktopDesc" xml:space="preserve"><value>Tệp giữ nguyên vị trí và đường dẫn trên Desktop, chỉ được đặt thuộc tính Ẩn; box chứa một lối tắt tới nó. Đưa mục ra khỏi box, xóa box hoặc “Đưa tất cả về Desktop” sẽ hiện lại biểu tượng.</value></data>
   <data name="Behavior_SuperHide" xml:space="preserve"><value>Ẩn hoàn toàn, kể cả khi Explorer bật “Hiện mục ẩn”</value></data>
   <data name="Behavior_SuperHideDesc" xml:space="preserve"><value>Thêm thuộc tính Hệ thống (System) để Explorer coi biểu tượng là tệp hệ thống được bảo vệ. Chúng chỉ hiện lại nếu bạn tắt “Ẩn tệp hệ thống được bảo vệ” trong Explorer. Thuộc tính này được gỡ khi mục được đưa về Desktop.</value></data>
+  <data name="Behavior_FileDialogs" xml:space="preserve"><value>Hiện box khi chọn tệp để tải lên/mở</value></data>
+  <data name="Behavior_FileDialogsDesc" xml:space="preserve"><value>Ghim thư mục box vào Truy cập nhanh (Quick Access). Khi tải tệp lên web hay mở tệp trong bất kỳ ứng dụng nào, chọn "Qesktop Easy" ở cột bên trái để thấy các box (mỗi box là một thư mục mang tên box).</value></data>
   <data name="Behavior_HidePublic" xml:space="preserve"><value>Ẩn cả biểu tượng trên Desktop dùng chung (cần quyền Administrator)</value></data>
   <data name="Behavior_HidePublicDesc" xml:space="preserve"><value>Một số trình cài đặt (Chrome, Edge, game launcher…) đặt lối tắt cho mọi tài khoản. Mỗi lần ẩn hoặc hiện lại, Windows sẽ hỏi xác nhận quyền Administrator một lần; biểu tượng bị ẩn với mọi tài khoản trên máy này.</value></data>
   <data name="Behavior_ShowAllHidden" xml:space="preserve"><value>Hiện lại mọi biểu tượng đã ẩn</value></data>
@@ -867,4 +869,272 @@ Chỉ cho tài khoản Windows này, không cần quyền Administrator. Có l�
   <data name="Update_StatusAvailable" xml:space="preserve"><value>Đã có phiên bản {0}.</value></data>
   <data name="Update_StatusLast" xml:space="preserve"><value>Đang dùng bản {0}. Kiểm tra lần cuối: {1:dd/MM/yyyy HH:mm}.</value></data>
   <data name="Update_StatusNever" xml:space="preserve"><value>Đang dùng bản {0}. Chưa kiểm tra cập nhật.</value></data>
+  <!-- Calendar, reminders lead time, file converter -->
+  <data name="Widget_Calendar" xml:space="preserve"><value>Lịch</value></data>
+  <data name="Widget_Converter" xml:space="preserve"><value>Chuyển đổi tệp</value></data>
+  <data name="Widget_NoteCalendar" xml:space="preserve"><value>Hiện lịch trong ghi chú</value></data>
+  <data name="Calendar_MonthTitle" xml:space="preserve"><value>Tháng {0}, {1}</value></data>
+  <data name="Calendar_LunarMonthOne" xml:space="preserve"><value>Âm lịch tháng {0} · {1}</value></data>
+  <data name="Calendar_LunarMonthTwo" xml:space="preserve"><value>Âm lịch {0}–{1} · {2}</value></data>
+  <data name="Calendar_LunarShort" xml:space="preserve"><value>Âm {0}/{1}</value></data>
+  <data name="Calendar_LunarLong" xml:space="preserve"><value>Âm lịch: ngày {0} tháng {1} năm {2} · ngày {3}</value></data>
+  <data name="Calendar_Leap" xml:space="preserve"><value>nhuận</value></data>
+  <data name="Calendar_WeekDays" xml:space="preserve"><value>T2,T3,T4,T5,T6,T7,CN</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>Tháng trước</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>Tháng sau</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="Calendar_Marked" xml:space="preserve"><value>Ngày đã đánh dấu</value></data>
+  <data name="Calendar_YearlyShort" xml:space="preserve"><value>hằng năm</value></data>
+  <data name="Calendar_YearlyLunarShort" xml:space="preserve"><value>hằng năm theo âm lịch</value></data>
+  <data name="Calendar_Mark" xml:space="preserve"><value>Đánh dấu ngày này</value></data>
+  <data name="Calendar_AddNote" xml:space="preserve"><value>Thêm ghi chú cho ngày này…</value></data>
+  <data name="Calendar_EditNote" xml:space="preserve"><value>Sửa ghi chú của ngày này…</value></data>
+  <data name="Calendar_NoteTitle" xml:space="preserve"><value>Ghi chú cho ngày</value></data>
+  <data name="Calendar_Yearly" xml:space="preserve"><value>Lặp lại hằng năm (dương lịch)</value></data>
+  <data name="Calendar_YearlyLunar" xml:space="preserve"><value>Lặp lại hằng năm theo âm lịch (giỗ, cúng…)</value></data>
+  <data name="Calendar_AddReminder" xml:space="preserve"><value>Thêm nhắc hẹn vào ngày này…</value></data>
+  <data name="Calendar_Unmark" xml:space="preserve"><value>Bỏ đánh dấu</value></data>
+  <data name="Calendar_FaithMenu" xml:space="preserve"><value>Loại lịch</value></data>
+  <data name="Calendar_Announcements" xml:space="preserve"><value>Tự nhắc ngày lễ và ngày đã đánh dấu</value></data>
+  <data name="Calendar_AnnounceTitle" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="Calendar_Faith_General" xml:space="preserve"><value>Chung (dương lịch + âm lịch)</value></data>
+  <data name="Calendar_Faith_Catholic" xml:space="preserve"><value>Công giáo</value></data>
+  <data name="Calendar_Faith_Protestant" xml:space="preserve"><value>Tin Lành</value></data>
+  <data name="Calendar_Faith_Buddhist" xml:space="preserve"><value>Phật giáo</value></data>
+  <data name="Calendar_Faith_CaoDai" xml:space="preserve"><value>Cao Đài</value></data>
+  <data name="Calendar_Faith_HoaHao" xml:space="preserve"><value>Phật giáo Hòa Hảo</value></data>
+  <data name="Calendar_FaithDesc_General" xml:space="preserve"><value>Hiện lịch dương và lịch âm, các ngày lễ, Tết của Việt Nam.</value></data>
+  <data name="Calendar_FaithDesc_Catholic" xml:space="preserve"><value>Chỉ hiện lịch dương, các lễ Công giáo (Phục Sinh, Giáng Sinh, lễ trọng…) và ngày lễ chung của Việt Nam.</value></data>
+  <data name="Calendar_FaithDesc_Protestant" xml:space="preserve"><value>Chỉ hiện lịch dương, các lễ Tin Lành (Thương Khó, Phục Sinh, Giáng Sinh…) và ngày lễ chung của Việt Nam.</value></data>
+  <data name="Calendar_FaithDesc_Buddhist" xml:space="preserve"><value>Hiện lịch dương và âm, các ngày vía Phật, Bồ Tát, Phật Đản, Vu Lan, mùng 1 và rằm, cùng ngày lễ chung.</value></data>
+  <data name="Calendar_FaithDesc_CaoDai" xml:space="preserve"><value>Hiện lịch dương và âm, các đại lễ Cao Đài (Vía Đức Chí Tôn, Thượng – Trung – Hạ Ngươn…) và ngày lễ chung.</value></data>
+  <data name="Calendar_FaithDesc_HoaHao" xml:space="preserve"><value>Hiện lịch dương và âm, các đại lễ Phật giáo Hòa Hảo (Khai đạo 18/5, Đản sanh 25/11…) và ngày lễ chung.</value></data>
+  <data name="MarkColor_red" xml:space="preserve"><value>Đỏ</value></data>
+  <data name="MarkColor_orange" xml:space="preserve"><value>Cam</value></data>
+  <data name="MarkColor_yellow" xml:space="preserve"><value>Vàng</value></data>
+  <data name="MarkColor_green" xml:space="preserve"><value>Xanh lá</value></data>
+  <data name="MarkColor_blue" xml:space="preserve"><value>Xanh dương</value></data>
+  <data name="MarkColor_purple" xml:space="preserve"><value>Tím</value></data>
+  <data name="Widgets_CalendarFaith" xml:space="preserve"><value>Loại lịch</value></data>
+  <data name="Widgets_AnnouncementsDesc" xml:space="preserve"><value>Sáng mỗi ngày (từ 7 giờ), thông báo ngày lễ lớn và ngày bạn đã đánh dấu. Mỗi ngày chỉ một lần.</value></data>
+  <data name="Widgets_CalendarInfo" xml:space="preserve"><value>Bấm vào một ngày để xem chi tiết. Bấm chuột phải vào ngày để đánh dấu, ghi chú, lặp lại hằng năm (sinh nhật, ngày giỗ) hoặc thêm nhắc hẹn. Ghi chú cũng có thể hiện lịch: chuột phải vào ghi chú → "Hiện lịch trong ghi chú".</value></data>
+  <data name="Widgets_ReminderLead" xml:space="preserve"><value>Nhắc trước giờ hẹn</value></data>
+  <data name="Widgets_ReminderLeadDesc" xml:space="preserve"><value>Mặc định cho nhắc hẹn mới đặt giờ cụ thể; vẫn đổi được cho từng nhắc hẹn.</value></data>
+  <data name="Reminder_EditorLead" xml:space="preserve"><value>Nhắc trước</value></data>
+  <data name="Reminder_LeadNone" xml:space="preserve"><value>Đúng giờ hẹn</value></data>
+  <data name="Reminder_LeadMinutes" xml:space="preserve"><value>Trước {0} phút</value></data>
+  <data name="Reminder_LeadHours" xml:space="preserve"><value>Trước {0} giờ</value></data>
+  <data name="Reminder_LeadDays" xml:space="preserve"><value>Trước {0} ngày</value></data>
+  <data name="Reminder_AtTime" xml:space="preserve"><value>Hẹn lúc {0} · {1}</value></data>
+  <data name="Tray_Calendar" xml:space="preserve"><value>Lịch</value></data>
+  <data name="Tray_Converter" xml:space="preserve"><value>Chuyển đổi tệp (PDF, ảnh…)</value></data>
+  <data name="QA_Calendar" xml:space="preserve"><value>Lịch</value></data>
+  <data name="QA_Converter" xml:space="preserve"><value>Chuyển đổi tệp</value></data>
+  <data name="Shortcut_Converter" xml:space="preserve"><value>Chuyển đổi tệp</value></data>
+  <data name="Shortcut_ConverterDesc" xml:space="preserve"><value>Mở công cụ chuyển đổi PDF, ảnh, Word, Excel…</value></data>
+  <data name="Converter_Title" xml:space="preserve"><value>Chuyển đổi tệp</value></data>
+  <data name="Converter_Subtitle" xml:space="preserve"><value>PDF, ảnh, Word, Excel, PowerPoint — xử lý ngay trên máy, tệp gốc không bị thay đổi.</value></data>
+  <data name="Converter_WidgetHint" xml:space="preserve"><value>Bấm để mở · Thả tệp vào đây</value></data>
+  <data name="Converter_WidgetTip" xml:space="preserve"><value>Bấm để mở công cụ chuyển đổi, hoặc kéo thả tệp vào để được gợi ý công cụ phù hợp.</value></data>
+  <data name="Converter_Open" xml:space="preserve"><value>Mở công cụ chuyển đổi</value></data>
+  <data name="Converter_Search" xml:space="preserve"><value>Tìm công cụ (vd: gộp, jpg, word)</value></data>
+  <data name="Converter_All" xml:space="preserve"><value>Tất cả {0}</value></data>
+  <data name="Converter_DropHint" xml:space="preserve"><value>Kéo thả tệp vào cửa sổ này để xem các công cụ dùng được cho chúng, hoặc chọn một công cụ bên dưới.</value></data>
+  <data name="Converter_Suggested" xml:space="preserve"><value>Dùng được cho {0} tệp bạn vừa thả</value></data>
+  <data name="Converter_NothingFits" xml:space="preserve"><value>Không có công cụ nào nhận các tệp này cùng lúc. Hãy thả từng loại tệp (vd: chỉ PDF, hoặc chỉ ảnh).</value></data>
+  <data name="Converter_Back" xml:space="preserve"><value>Quay lại danh sách công cụ</value></data>
+  <data name="Converter_Files" xml:space="preserve"><value>Tệp</value></data>
+  <data name="Converter_FilesHint" xml:space="preserve"><value>Nhận: {0}</value></data>
+  <data name="Converter_AddFiles" xml:space="preserve"><value>Thêm tệp</value></data>
+  <data name="Converter_AllFiles" xml:space="preserve"><value>Mọi tệp</value></data>
+  <data name="Converter_DropHere" xml:space="preserve"><value>Kéo thả tệp vào đây hoặc bấm "Thêm tệp"</value></data>
+  <data name="Converter_OrderHint" xml:space="preserve"><value>Thứ tự trong danh sách là thứ tự trong tệp kết quả. Dùng mũi tên để đổi.</value></data>
+  <data name="Converter_Up" xml:space="preserve"><value>Lên</value></data>
+  <data name="Converter_Down" xml:space="preserve"><value>Xuống</value></data>
+  <data name="Converter_Remove" xml:space="preserve"><value>Bỏ khỏi danh sách</value></data>
+  <data name="Converter_Rejected" xml:space="preserve"><value>Đã bỏ qua {0} tệp không đúng loại (công cụ này nhận: {1}).</value></data>
+  <data name="Converter_Pages" xml:space="preserve"><value>Trang</value></data>
+  <data name="Converter_PagesHint" xml:space="preserve"><value>Để trống = tất cả. Ví dụ: 1-3, 5, 8-</value></data>
+  <data name="Converter_PagesRequiredHint" xml:space="preserve"><value>Ví dụ: 1-3, 5, 8- (8- là từ trang 8 đến hết)</value></data>
+  <data name="Converter_PagesSplitHint" xml:space="preserve"><value>Để trống = mỗi trang một tệp. Hoặc chia nhóm, mỗi nhóm một tệp: 1-3, 4-10, 11-</value></data>
+  <data name="Converter_PagesOrderHint" xml:space="preserve"><value>Thứ tự mới của các trang, vd: 3, 1, 2, 4-10</value></data>
+  <data name="Converter_PagesDeleteHint" xml:space="preserve"><value>Các trang cần xóa, vd: 2, 5-7</value></data>
+  <data name="Converter_NeedPages" xml:space="preserve"><value>Hãy nhập số trang.</value></data>
+  <data name="Converter_BadPages" xml:space="preserve"><value>Số trang không hợp lệ hoặc vượt quá số trang của tệp. Ví dụ đúng: 1-3, 5, 8-</value></data>
+  <data name="Converter_Angle" xml:space="preserve"><value>Xoay</value></data>
+  <data name="Converter_Rotate90" xml:space="preserve"><value>90° theo chiều kim đồng hồ</value></data>
+  <data name="Converter_Rotate180" xml:space="preserve"><value>180°</value></data>
+  <data name="Converter_Rotate270" xml:space="preserve"><value>90° ngược chiều kim đồng hồ</value></data>
+  <data name="Converter_WatermarkText" xml:space="preserve"><value>Chữ đóng dấu</value></data>
+  <data name="Converter_Password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="Converter_Format" xml:space="preserve"><value>Định dạng mới</value></data>
+  <data name="Converter_Quality" xml:space="preserve"><value>Chất lượng JPG</value></data>
+  <data name="Converter_QualityHint" xml:space="preserve"><value>Thấp hơn = tệp nhẹ hơn. 75–85% thường khó thấy khác biệt.</value></data>
+  <data name="Converter_Dpi" xml:space="preserve"><value>Độ nét</value></data>
+  <data name="Converter_DpiScreen" xml:space="preserve"><value>Xem trên màn hình (72 dpi)</value></data>
+  <data name="Converter_DpiNormal" xml:space="preserve"><value>Thường (150 dpi)</value></data>
+  <data name="Converter_DpiPrint" xml:space="preserve"><value>In ấn (300 dpi)</value></data>
+  <data name="Converter_MaxSize" xml:space="preserve"><value>Cạnh dài nhất</value></data>
+  <data name="Converter_Output" xml:space="preserve"><value>Lưu kết quả vào</value></data>
+  <data name="Converter_OutputNextTo" xml:space="preserve"><value>Cùng thư mục với tệp gốc</value></data>
+  <data name="Converter_ChooseFolder" xml:space="preserve"><value>Chọn thư mục…</value></data>
+  <data name="Converter_NextToOriginal" xml:space="preserve"><value>Cạnh tệp gốc</value></data>
+  <data name="Converter_Safe" xml:space="preserve"><value>Tệp gốc không bị sửa. Kết quả không bao giờ ghi đè tệp có sẵn: trùng tên sẽ thành "Tên (2)".</value></data>
+  <data name="Converter_Run" xml:space="preserve"><value>Bắt đầu</value></data>
+  <data name="Converter_Working" xml:space="preserve"><value>Đang xử lý…</value></data>
+  <data name="Converter_WorkingOn" xml:space="preserve"><value>Đang xử lý {0}…</value></data>
+  <data name="Converter_Done" xml:space="preserve"><value>Xong — đã tạo {0} tệp.</value></data>
+  <data name="Converter_Cancelled" xml:space="preserve"><value>Đã hủy.</value></data>
+  <data name="Converter_ShowInFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="Converter_Failed" xml:space="preserve"><value>Không chuyển đổi được tệp này. Chi tiết đã ghi vào nhật ký.</value></data>
+  <data name="Converter_FileError" xml:space="preserve"><value>Không đọc hoặc ghi được tệp (tệp đang mở ở chương trình khác, hoặc không có quyền).</value></data>
+  <data name="Convert_NoFiles" xml:space="preserve"><value>Hãy thêm ít nhất một tệp.</value></data>
+  <data name="Convert_Page" xml:space="preserve"><value>trang</value></data>
+  <data name="Convert_SuffixMerge" xml:space="preserve"><value> (đã gộp)</value></data>
+  <data name="Convert_SuffixSplit" xml:space="preserve"><value> (đã tách)</value></data>
+  <data name="Convert_SuffixExtract" xml:space="preserve"><value> (trích trang)</value></data>
+  <data name="Convert_SuffixDelete" xml:space="preserve"><value> (đã xóa trang)</value></data>
+  <data name="Convert_SuffixReorder" xml:space="preserve"><value> (sắp lại)</value></data>
+  <data name="Convert_SuffixRotate" xml:space="preserve"><value> (đã xoay)</value></data>
+  <data name="Convert_SuffixNumbers" xml:space="preserve"><value> (đánh số)</value></data>
+  <data name="Convert_SuffixWatermark" xml:space="preserve"><value> (đóng dấu)</value></data>
+  <data name="Convert_SuffixCompress" xml:space="preserve"><value> (đã nén)</value></data>
+  <data name="Convert_SuffixProtect" xml:space="preserve"><value> (có mật khẩu)</value></data>
+  <data name="Convert_SuffixUnlock" xml:space="preserve"><value> (đã mở khóa)</value></data>
+  <data name="Convert_SuffixImages" xml:space="preserve"><value> (ảnh)</value></data>
+  <data name="Convert_SuffixResize" xml:space="preserve"><value> (đổi cỡ)</value></data>
+  <data name="Convert_DeleteAll" xml:space="preserve"><value>Không thể xóa hết mọi trang.</value></data>
+  <data name="Convert_NeedText" xml:space="preserve"><value>Hãy nhập chữ để đóng dấu.</value></data>
+  <data name="Convert_NeedPassword" xml:space="preserve"><value>Hãy nhập mật khẩu.</value></data>
+  <data name="Convert_NeedsPassword" xml:space="preserve"><value>Tệp PDF này có mật khẩu. Hãy dùng công cụ "Gỡ mật khẩu PDF" trước.</value></data>
+  <data name="Convert_WrongPassword" xml:space="preserve"><value>Mật khẩu không đúng.</value></data>
+  <data name="Convert_PdfUnreadable" xml:space="preserve"><value>Không mở được "{0}": tệp hỏng hoặc không phải PDF.</value></data>
+  <data name="Convert_NoPages" xml:space="preserve"><value>Không có trang nào để lưu.</value></data>
+  <data name="Convert_CompressNoGain" xml:space="preserve"><value>Tệp này đã gọn sẵn, không nén thêm được (thường do ảnh bên trong đã nén).</value></data>
+  <data name="Convert_CompressResult" xml:space="preserve"><value>{0} → {1} (nhỏ hơn {2}%)</value></data>
+  <data name="Convert_SizeResult" xml:space="preserve"><value>Dung lượng: {0} → {1}</value></data>
+  <data name="Convert_NoTextUseOcr" xml:space="preserve"><value>Không tìm thấy chữ nào trong tệp PDF này.</value></data>
+  <data name="Convert_NoImages" xml:space="preserve"><value>Không tìm thấy ảnh nào trong tệp PDF này.</value></data>
+  <data name="Convert_NeedOffice" xml:space="preserve"><value>Cần Microsoft Office hoặc LibreOffice (miễn phí) để chuyển loại tệp này sang PDF.</value></data>
+  <data name="Convert_OfficeFailed" xml:space="preserve"><value>Office/LibreOffice không chuyển được tệp này.</value></data>
+  <data name="Convert_Timeout" xml:space="preserve"><value>Quá 3 phút mà chưa xong, đã dừng.</value></data>
+  <data name="Convert_NoOcr" xml:space="preserve"><value>Windows trên máy này chưa có gói nhận dạng chữ. Cài thêm trong Cài đặt → Thời gian và ngôn ngữ → Ngôn ngữ.</value></data>
+  <data name="Convert_OcrNothing" xml:space="preserve"><value>Không nhận ra chữ nào.</value></data>
+  <data name="Convert_OcrNoVietnamese" xml:space="preserve"><value>Gói nhận dạng tiếng Việt chưa cài nên dấu tiếng Việt có thể sai. Cài "Tiếng Việt" trong Cài đặt → Thời gian và ngôn ngữ → Ngôn ngữ để chính xác hơn.</value></data>
+  <data name="Convert_ImageUnsupported" xml:space="preserve"><value>Windows không mở được ảnh "{0}". Với HEIC/WebP, hãy cài "HEIF/WebP Image Extensions" từ Microsoft Store.</value></data>
+  <data name="ToolCategory_Organize" xml:space="preserve"><value>Sắp xếp &amp; quản lý</value></data>
+  <data name="ToolCategory_FromPdf" xml:space="preserve"><value>Chuyển đổi từ PDF</value></data>
+  <data name="ToolCategory_ToPdf" xml:space="preserve"><value>Chuyển đổi sang PDF</value></data>
+  <data name="ToolCategory_Edit" xml:space="preserve"><value>Chỉnh sửa &amp; tối ưu</value></data>
+  <data name="ToolCategory_Security" xml:space="preserve"><value>Bảo mật</value></data>
+  <data name="ToolCategory_Image" xml:space="preserve"><value>Ảnh</value></data>
+  <data name="Tool_merge" xml:space="preserve"><value>Gộp PDF</value></data>
+  <data name="ToolDesc_merge" xml:space="preserve"><value>Ghép nhiều tệp PDF thành một, theo thứ tự bạn chọn.</value></data>
+  <data name="Tool_split" xml:space="preserve"><value>Chia PDF</value></data>
+  <data name="ToolDesc_split" xml:space="preserve"><value>Tách mỗi trang thành một tệp, hoặc chia theo nhóm trang.</value></data>
+  <data name="Tool_extract" xml:space="preserve"><value>Trích xuất trang</value></data>
+  <data name="ToolDesc_extract" xml:space="preserve"><value>Lấy ra những trang cần dùng thành tệp PDF mới.</value></data>
+  <data name="Tool_delete" xml:space="preserve"><value>Xóa trang</value></data>
+  <data name="ToolDesc_delete" xml:space="preserve"><value>Tạo bản PDF mới không có các trang đã chọn.</value></data>
+  <data name="Tool_reorder" xml:space="preserve"><value>Sắp xếp trang</value></data>
+  <data name="ToolDesc_reorder" xml:space="preserve"><value>Đổi thứ tự trang, ví dụ 3, 1, 2.</value></data>
+  <data name="Tool_rotate" xml:space="preserve"><value>Xoay PDF</value></data>
+  <data name="ToolDesc_rotate" xml:space="preserve"><value>Xoay tất cả hoặc một số trang 90°, 180°.</value></data>
+  <data name="Tool_pdf2word" xml:space="preserve"><value>PDF sang Word</value></data>
+  <data name="ToolDesc_pdf2word" xml:space="preserve"><value>Chuyển PDF thành tệp Word (.docx) để chỉnh sửa. Có Microsoft Word thì giữ nguyên bố cục; không có thì dựng lại đoạn văn với phông chữ, cỡ chữ của bản gốc (trang scan được nhận dạng bằng OCR).</value></data>
+  <data name="Tool_pdf2jpg" xml:space="preserve"><value>PDF sang JPG</value></data>
+  <data name="ToolDesc_pdf2jpg" xml:space="preserve"><value>Mỗi trang PDF thành một ảnh JPG.</value></data>
+  <data name="Tool_pdf2png" xml:space="preserve"><value>PDF sang PNG</value></data>
+  <data name="ToolDesc_pdf2png" xml:space="preserve"><value>Mỗi trang PDF thành một ảnh PNG sắc nét.</value></data>
+  <data name="Tool_pdf2txt" xml:space="preserve"><value>PDF sang văn bản</value></data>
+  <data name="ToolDesc_pdf2txt" xml:space="preserve"><value>Lấy toàn bộ chữ trong PDF ra tệp .txt; trang scan được nhận dạng bằng OCR.</value></data>
+  <data name="Tool_pdfimages" xml:space="preserve"><value>Trích xuất ảnh</value></data>
+  <data name="ToolDesc_pdfimages" xml:space="preserve"><value>Lưu các ảnh có trong PDF ra thư mục.</value></data>
+  <data name="Tool_ocr" xml:space="preserve"><value>Ảnh / PDF scan sang TXT</value></data>
+  <data name="ToolDesc_ocr" xml:space="preserve"><value>Đọc chữ từ ảnh chụp hoặc PDF scan ra tệp .txt để sao chép, chỉnh sửa (dùng bộ nhận dạng có sẵn của Windows).</value></data>
+  <data name="Tool_img2pdf" xml:space="preserve"><value>Ảnh sang PDF</value></data>
+  <data name="ToolDesc_img2pdf" xml:space="preserve"><value>Ghép ảnh JPG, PNG, HEIC, WebP… thành một tệp PDF.</value></data>
+  <data name="Tool_word2pdf" xml:space="preserve"><value>Word sang PDF</value></data>
+  <data name="ToolDesc_word2pdf" xml:space="preserve"><value>Chuyển tài liệu Word sang PDF (cần Microsoft Office hoặc LibreOffice).</value></data>
+  <data name="Tool_excel2pdf" xml:space="preserve"><value>Excel sang PDF</value></data>
+  <data name="ToolDesc_excel2pdf" xml:space="preserve"><value>Chuyển bảng tính Excel sang PDF (cần Microsoft Office hoặc LibreOffice).</value></data>
+  <data name="Tool_ppt2pdf" xml:space="preserve"><value>PowerPoint sang PDF</value></data>
+  <data name="ToolDesc_ppt2pdf" xml:space="preserve"><value>Chuyển bài trình chiếu sang PDF (cần Microsoft Office hoặc LibreOffice).</value></data>
+  <data name="Tool_txt2pdf" xml:space="preserve"><value>Văn bản sang PDF</value></data>
+  <data name="ToolDesc_txt2pdf" xml:space="preserve"><value>Chuyển tệp .txt thành PDF khổ A4, giữ đúng tiếng Việt.</value></data>
+  <data name="Tool_pagenum" xml:space="preserve"><value>Đánh số trang</value></data>
+  <data name="ToolDesc_pagenum" xml:space="preserve"><value>Thêm "1 / 10" ở cuối mỗi trang.</value></data>
+  <data name="Tool_watermark" xml:space="preserve"><value>Đóng dấu mờ</value></data>
+  <data name="ToolDesc_watermark" xml:space="preserve"><value>In chữ mờ chéo trang, ví dụ "BẢN NHÁP", "MẬT".</value></data>
+  <data name="Tool_compress" xml:space="preserve"><value>Nén PDF</value></data>
+  <data name="ToolDesc_compress" xml:space="preserve"><value>Giảm dung lượng PDF (hiệu quả nhất với tệp chưa được nén).</value></data>
+  <data name="Tool_protect" xml:space="preserve"><value>Đặt mật khẩu PDF</value></data>
+  <data name="ToolDesc_protect" xml:space="preserve"><value>Thêm mật khẩu để mở tệp PDF.</value></data>
+  <data name="Tool_unlock" xml:space="preserve"><value>Gỡ mật khẩu PDF</value></data>
+  <data name="ToolDesc_unlock" xml:space="preserve"><value>Tạo bản không cần mật khẩu (phải biết mật khẩu hiện tại).</value></data>
+  <data name="Tool_imgconvert" xml:space="preserve"><value>Đổi định dạng ảnh</value></data>
+  <data name="ToolDesc_imgconvert" xml:space="preserve"><value>Chuyển giữa JPG, PNG, BMP, TIFF, GIF; mở được cả HEIC, WebP.</value></data>
+  <data name="Tool_imgresize" xml:space="preserve"><value>Đổi kích thước ảnh</value></data>
+  <data name="ToolDesc_imgresize" xml:space="preserve"><value>Thu nhỏ ảnh theo cạnh dài nhất, giữ nguyên tỉ lệ.</value></data>
+  <data name="Tool_imgcompress" xml:space="preserve"><value>Nén ảnh</value></data>
+  <data name="ToolDesc_imgcompress" xml:space="preserve"><value>Lưu lại thành JPG nhẹ hơn với chất lượng bạn chọn.</value></data>
+  <data name="ToolCategory_Recognize" xml:space="preserve"><value>Ảnh → chữ sửa được</value></data>
+  <data name="Tool_ocr2word" xml:space="preserve"><value>Ảnh / PDF scan sang Word</value></data>
+  <data name="ToolDesc_ocr2word" xml:space="preserve"><value>Đọc chữ trong ảnh chụp, ảnh quét hoặc PDF scan thành tệp Word sửa được: giữ đoạn văn, căn lề, cỡ chữ, chữ đậm. Phông chữ theo bản gốc; không nhận ra thì dùng Times New Roman.</value></data>
+  <data name="Tool_ocr2excel" xml:space="preserve"><value>Ảnh / PDF scan sang Excel</value></data>
+  <data name="ToolDesc_ocr2excel" xml:space="preserve"><value>Đọc bảng trong ảnh hoặc PDF thành bảng tính Excel: mỗi dòng một hàng, các cột được xếp thẳng, số được lưu dạng số để tính toán.</value></data>
+  <data name="Convert_ReadingPage" xml:space="preserve"><value>trang {0}/{1}</value></data>
+  <data name="Convert_Part" xml:space="preserve"><value>phần</value></data>
+  <data name="Convert_FontUsed" xml:space="preserve"><value>Phông chữ: {0} (theo bản gốc).</value></data>
+  <data name="Convert_FontFallback" xml:space="preserve"><value>Không nhận ra phông chữ của bản gốc nên đã dùng Times New Roman.</value></data>
+  <data name="Convert_SheetName" xml:space="preserve"><value>Trang {0}</value></data>
+  <data name="PageEditor_Hint_extract" xml:space="preserve"><value>Bấm vào các trang cần lấy ra (hoặc nhập số trang bên phải).</value></data>
+  <data name="PageEditor_Hint_delete" xml:space="preserve"><value>Bấm vào các trang cần xóa (hoặc nhập số trang bên phải).</value></data>
+  <data name="PageEditor_Hint_merge" xml:space="preserve"><value>Kéo thả hoặc dùng mũi tên để đổi thứ tự trang; xoay hoặc bỏ từng trang.</value></data>
+  <data name="PageEditor_Hint_reorder" xml:space="preserve"><value>Kéo thả trang hoặc dùng mũi tên để sắp lại thứ tự.</value></data>
+  <data name="PageEditor_Hint_img2pdf" xml:space="preserve"><value>Mỗi ảnh là một trang. Kéo thả để đổi thứ tự, xoay ảnh bị ngược, bỏ ảnh không cần.</value></data>
+  <data name="PageEditor_Hint_rotate" xml:space="preserve"><value>Dùng nút xoay dưới mỗi trang, hoặc bấm chọn nhiều trang rồi "Xoay trang đã chọn".</value></data>
+  <data name="PageEditor_Hint_split" xml:space="preserve"><value>Bấm vào trang (hoặc nút kéo cắt) để cắt sau trang đó. Không cắt chỗ nào = mỗi trang một tệp.</value></data>
+  <data name="PageEditor_Hint_Images" xml:space="preserve"><value>Bấm chọn các trang cần chuyển thành ảnh. Không chọn trang nào = tất cả.</value></data>
+  <data name="PageEditor_TooMany" xml:space="preserve"><value>Tệp có hơn {0} trang nên không hiện từng trang. Hãy nhập số trang.</value></data>
+  <data name="PageEditor_NeedSelection" xml:space="preserve"><value>Hãy chọn ít nhất một trang.</value></data>
+  <data name="PageEditor_NeedDelete" xml:space="preserve"><value>Hãy bấm vào trang cần xóa.</value></data>
+  <data name="PageEditor_NeedRotation" xml:space="preserve"><value>Chưa xoay trang nào.</value></data>
+  <data name="PageEditor_StillLoading" xml:space="preserve"><value>Đang tải các trang, chờ một chút.</value></data>
+  <data name="PageEditor_Selected" xml:space="preserve"><value>Đã chọn {0}/{1} trang</value></data>
+  <data name="PageEditor_Deleted" xml:space="preserve"><value>Sẽ xóa {0}/{1} trang</value></data>
+  <data name="PageEditor_Turned" xml:space="preserve"><value>Đã xoay {0}/{1} trang</value></data>
+  <data name="PageEditor_Files" xml:space="preserve"><value>Sẽ tạo {0} tệp</value></data>
+  <data name="PageEditor_Total" xml:space="preserve"><value>{0} trang</value></data>
+  <data name="PageEditor_TurnLeft" xml:space="preserve"><value>Xoay trái</value></data>
+  <data name="PageEditor_TurnRight" xml:space="preserve"><value>Xoay phải</value></data>
+  <data name="PageEditor_MoveLeft" xml:space="preserve"><value>Lên trước</value></data>
+  <data name="PageEditor_MoveRight" xml:space="preserve"><value>Ra sau</value></data>
+  <data name="PageEditor_Remove" xml:space="preserve"><value>Bỏ trang này</value></data>
+  <data name="PageEditor_Cut" xml:space="preserve"><value>Cắt sau trang này</value></data>
+  <data name="PageEditor_SelectAll" xml:space="preserve"><value>Chọn tất cả</value></data>
+  <data name="PageEditor_SelectNone" xml:space="preserve"><value>Bỏ chọn</value></data>
+  <data name="PageEditor_TurnSelected" xml:space="preserve"><value>Xoay trang đã chọn</value></data>
+  <data name="PageEditor_Reset" xml:space="preserve"><value>Như ban đầu</value></data>
+  <data name="PageEditor_Loading" xml:space="preserve"><value>Đang tải các trang…</value></data>
+  <data name="Preview_Button" xml:space="preserve"><value>Xem trước</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Xem trước kết quả</value></data>
+  <data name="Preview_OutputHint" xml:space="preserve"><value>Xem trước: chạy thử và cho xem kết quả; chỉ lưu khi bạn bấm Lưu.</value></data>
+  <data name="Preview_RecognizedHint" xml:space="preserve"><value>Xem trước: đọc chữ rồi cho bạn sửa lỗi nhận dạng, đổi phông chữ trước khi lưu.</value></data>
+  <data name="Preview_Working" xml:space="preserve"><value>Đang chuẩn bị bản xem trước…</value></data>
+  <data name="Preview_NotSaved" xml:space="preserve"><value>Chưa lưu — bấm Lưu để giữ kết quả này, hoặc Bỏ để chỉnh lại.</value></data>
+  <data name="Preview_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Preview_Discard" xml:space="preserve"><value>Bỏ, chỉnh lại</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Mở bằng ứng dụng khác</value></data>
+  <data name="Preview_Font" xml:space="preserve"><value>Phông chữ</value></data>
+  <data name="Preview_FontOriginal" xml:space="preserve"><value>Theo bản gốc ({0})</value></data>
+  <data name="Preview_FontFallback" xml:space="preserve"><value>Không nhận ra phông — dùng {0}</value></data>
+  <data name="Preview_EditHint" xml:space="preserve"><value>Bấm vào chữ để sửa trước khi lưu.</value></data>
+  <data name="Preview_EditTableHint" xml:space="preserve"><value>Bấm đúp vào ô để sửa trước khi lưu.</value></data>
+  <data name="Preview_Sheet" xml:space="preserve"><value>Trang</value></data>
+  <data name="Preview_PdfInfo" xml:space="preserve"><value>{0} trang · {1}</value></data>
+  <data name="Preview_FirstPages" xml:space="preserve"><value>hiện {0} trang đầu</value></data>
+  <data name="Preview_ImageInfo" xml:space="preserve"><value>{0} × {1} px · {2}</value></data>
+  <data name="Preview_CannotShow" xml:space="preserve"><value>Không xem trước được tệp này, nhưng vẫn lưu được.</value></data>
+  <data name="Preview_NoPreviewFile" xml:space="preserve"><value>Loại tệp này không xem trực tiếp được. Bấm "Mở bằng ứng dụng khác" để xem bản thử.</value></data>
 </root>

@@ -138,7 +138,7 @@ public static class DesktopLayer
                 return true;
             }
 
-            if (own.Contains(next) || !NativeMethods.IsWindowVisible(next) || IsZeroSized(next))
+            if (own.Contains(next) || !NativeMethods.IsWindowVisible(next) || IsZeroSized(next) || IsDesktopLayerPeer(next))
             {
                 continue;
             }
@@ -147,6 +147,18 @@ public static class DesktopLayer
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// A window of another program that also lives on the desktop layer (another box or widget tool, a Rainmeter
+    /// skin…): a tool window that is not topmost. Sharing the layer with it is fine; insisting on being *directly*
+    /// above the desktop would make both programs re-order each other endlessly (thousands of times a second).
+    /// Ordinary application windows are never tool windows, so a window covering the boxes is still detected.
+    /// </summary>
+    private static bool IsDesktopLayerPeer(IntPtr hwnd)
+    {
+        long ex = NativeMethods.GetExStyle(hwnd);
+        return (ex & Win32Const.WS_EX_TOOLWINDOW) != 0 && (ex & Win32Const.WS_EX_TOPMOST) == 0;
     }
 
     /// <summary>True when <paramref name="upper"/> is above <paramref name="lower"/> in z-order.</summary>

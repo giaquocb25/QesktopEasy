@@ -38,6 +38,7 @@ public sealed class WeatherService : IDisposable
     private readonly Dictionary<string, PlaceState> _places = new(StringComparer.Ordinal);
     private readonly Random _random = new();
     private HttpClient? _http;
+    private bool _watchingNetwork;
     private bool _paused;
     private bool _disposed;
 
@@ -46,7 +47,6 @@ public sealed class WeatherService : IDisposable
         _dispatcher = dispatcher;
         _cacheStore = WidgetDataFiles.WeatherCache(paths);
         _cache = _cacheStore.Load().Value;
-        NetworkChange.NetworkAvailabilityChanged += OnNetworkAvailabilityChanged;
     }
 
     /// <summary>Raised on the UI thread when a place has new data or a new status (argument: <see cref="Key"/>).</summary>
@@ -83,6 +83,30 @@ public sealed class WeatherService : IDisposable
             };
             _places[key] = state;
             ScheduleFromCache(key);
+        }
+
+        WatchNetwork(_places.Count > 0 && !_disposed);
+    }
+
+    /// <summary>
+    /// "Back online" only matters while a weather widget is shown. Watching the network loads the socket and
+    /// network-information code and keeps a wait running, so without weather widgets the app does not do it.
+    /// </summary>
+    private void WatchNetwork(bool watch)
+    {
+        if (watch == _watchingNetwork)
+        {
+            return;
+        }
+
+        _watchingNetwork = watch;
+        if (watch)
+        {
+            NetworkChange.NetworkAvailabilityChanged += OnNetworkAvailabilityChanged;
+        }
+        else
+        {
+            NetworkChange.NetworkAvailabilityChanged -= OnNetworkAvailabilityChanged;
         }
     }
 
@@ -171,7 +195,7 @@ public sealed class WeatherService : IDisposable
     public void Dispose()
     {
         _disposed = true;
-        NetworkChange.NetworkAvailabilityChanged -= OnNetworkAvailabilityChanged;
+        WatchNetwork(false);
         foreach (var state in _places.Values)
         {
             state.Timer.Stop();

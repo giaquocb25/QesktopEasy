@@ -4,6 +4,7 @@ using SimpleFences.App.Infrastructure;
 using SimpleFences.App.Localization;
 using SimpleFences.App.ViewModels;
 using SimpleFences.App.Views;
+using SimpleFences.Core.Calendar;
 using SimpleFences.Core.Diagnostics;
 using SimpleFences.Core.Geometry;
 using SimpleFences.Core.Graphics;
@@ -31,6 +32,16 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
     private const int CmdRefresh = NativeMenu.CustomIdBase + 6;
     private const int CmdNewReminder = NativeMenu.CustomIdBase + 7;
     private const int CmdRemove = NativeMenu.CustomIdBase + 8;
+    private const int CmdNoteCalendar = NativeMenu.CustomIdBase + 9;
+    private const int CmdCalendarToday = NativeMenu.CustomIdBase + 10;
+    private const int CmdAnnouncements = NativeMenu.CustomIdBase + 11;
+    private const int CmdDayNote = NativeMenu.CustomIdBase + 12;
+    private const int CmdDayYearly = NativeMenu.CustomIdBase + 13;
+    private const int CmdDayYearlyLunar = NativeMenu.CustomIdBase + 14;
+    private const int CmdDayReminder = NativeMenu.CustomIdBase + 15;
+    private const int CmdDayUnmark = NativeMenu.CustomIdBase + 16;
+    private const int CmdFaithBase = NativeMenu.CustomIdBase + 200;
+    private const int CmdMarkColorBase = NativeMenu.CustomIdBase + 300;
     private const int CmdColorBase = NativeMenu.CustomIdBase + 100;
 
     private readonly AppServices _s;
@@ -54,6 +65,7 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
         _clockTimer.Tick += (_, _) => TickClocks();
         _weather.Updated += OnWeatherUpdated;
         _data.RemindersChanged += UpdateReminderWidgets;
+        _data.CalendarChanged += RefreshCalendars;
         _data.NotesReplaced += () =>
         {
             foreach (var entry in _entries.Where(e => e.ViewModel is NoteWidgetViewModel))
@@ -65,6 +77,12 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
 
     /// <summary>Widgets were added or removed (the Settings page lists them).</summary>
     public event Action? Changed;
+
+    /// <summary>The converter widget was clicked, or files were dropped on it.</summary>
+    public event Action<IReadOnlyList<string>>? ConverterRequested;
+
+    /// <summary>The calendar faith or announcement setting was changed from a widget menu.</summary>
+    public event Action? CalendarSettingsChanged;
 
     public IReadOnlyList<WidgetEntry> Entries => _entries;
 
@@ -196,8 +214,15 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
             WidgetKind.Clock => new ClockWidgetViewModel(model) { SecondsAllowed = !_laptop },
             WidgetKind.Weather => new WeatherWidgetViewModel(model),
             WidgetKind.Note => new NoteWidgetViewModel(model, _data.GetOrCreateNote(model.NoteId ??= WidgetModel.NewId()), this),
+            WidgetKind.Calendar => new CalendarWidgetViewModel(model, () => _data.Calendar, () => Config.Settings.CalendarFaith),
+            WidgetKind.Converter => new ConverterWidgetViewModel(model, this),
             _ => new RemindersWidgetViewModel(model, this),
         };
+        if (vm is NoteWidgetViewModel noteVm && model.ShowCalendar)
+        {
+            noteVm.SetCalendar(NewNoteCalendar());
+        }
+
         var window = new WidgetWindow(vm, this, _graphics);
         window.Initialize();
         var entry = new WidgetEntry(model, vm, window);
@@ -412,23 +437,162 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
         _s.Saver.Request();
     }
 
+    // ---- Calendar -----------------------------------------------------------------------------------------
+
+    private MonthCalendarViewModel NewNoteCalendar() =>
+        new(() => _data.Calendar, () => Config.Settings.CalendarFaith) { ShowDetails = false };
+
+    /// <summary>Marks, faith or the date changed: every calendar (widget or inside a note) is redrawn.</summary>
+    public void RefreshCalendars()
+    {
+        foreach (var vm in _entries.Select(e => e.ViewModel))
+        {
+            if (vm is CalendarWidgetViewModel calendar)
+            {
+                calendar.Calendar.Refresh();
+            }
+            else if (vm is NoteWidgetViewModel { Calendar: { } noteCalendar })
+            {
+                noteCalendar.Refresh();
+            }
+        }
+    }
+
+    public void ShowDayMenu(WidgetViewModel widget, CalendarDayViewModel day, POINT screenPoint)
+    {
+        if (_menuOpen)
+        {
+            return;
+        }
+
+        var date = day.Date;
+        var calendar = _data.Calendar;
+        var own = calendar.Marks.FirstOrDefault(m => m.Date == DayMark.Key(date));
+        var shown = calendar.MarksFor(date).FirstOrDefault();
+        bool lunar = Holidays.ShowsLunar(Config.Settings.CalendarFaith);
+        string header = date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)
+            + (lunar ? "  ·  " + Loc.F("Calendar_LunarShort", day.Info.Lunar.Day, day.Info.Lunar.Month) : string.Empty);
+        var items = new List<MenuEntry>
+        {
+            MenuEntry.Item(CmdDayNote - 100, header, enabled: false),
+            MenuEntry.Separator,
+            MenuEntry.Submenu(Loc.T("Calendar_Mark"), DayMark.Palette
+                .Select((p, i) => MenuEntry.Item(CmdMarkColorBase + i, Loc.T("MarkColor_" + p.Name), isChecked: shown?.Color == p.Name)).ToList()),
+            MenuEntry.Item(CmdDayNote, Loc.T(shown is null ? "Calendar_AddNote" : "Calendar_EditNote")),
+            MenuEntry.Item(CmdDayYearly, Loc.T("Calendar_Yearly"), enabled: own is not null, isChecked: own?.Yearly == true),
+        };
+        if (lunar)
+        {
+            items.Add(MenuEntry.Item(CmdDayYearlyLunar, Loc.T("Calendar_YearlyLunar"), enabled: own is not null, isChecked: own?.YearlyLunar == true));
+        }
+
+        items.Add(MenuEntry.Separator);
+        items.Add(MenuEntry.Item(CmdDayReminder, Loc.T("Calendar_AddReminder")));
+        if (shown is not null)
+        {
+            items.Add(MenuEntry.Item(CmdDayUnmark, Loc.T("Calendar_Unmark")));
+        }
+
+        _menuOpen = true;
+        int cmd;
+        try
+        {
+            cmd = NativeMenu.Show(_s.Messages, items, screenPoint);
+        }
+        finally
+        {
+            _menuOpen = false;
+        }
+
+        switch (cmd)
+        {
+            case >= CmdMarkColorBase when cmd - CmdMarkColorBase < DayMark.Palette.Count:
+                if (shown is not null && own is null)
+                {
+                    shown.Color = DayMark.Palette[cmd - CmdMarkColorBase].Name; // recolour the yearly mark it comes from
+                }
+                else
+                {
+                    calendar.SetMark(date, DayMark.Palette[cmd - CmdMarkColorBase].Name);
+                }
+
+                break;
+            case CmdDayNote:
+                string? note = TextInputDialog.Ask(Loc.T("Calendar_NoteTitle"), header, (shown ?? own)?.Note ?? string.Empty, DayMark.MaxNoteLength);
+                if (note is null)
+                {
+                    return;
+                }
+
+                if (shown is not null && own is null)
+                {
+                    shown.Note = note;
+                }
+                else
+                {
+                    calendar.SetMark(date, own?.Color ?? DayMark.Palette[0].Name, note);
+                }
+
+                break;
+            case CmdDayYearly when own is not null:
+                own.Yearly = !own.Yearly;
+                own.YearlyLunar = false;
+                break;
+            case CmdDayYearlyLunar when own is not null:
+                own.YearlyLunar = !own.YearlyLunar;
+                own.Yearly = false;
+                break;
+            case CmdDayReminder:
+                AddReminderOn(date, shown?.Note ?? string.Empty);
+                return;
+            case CmdDayUnmark:
+                calendar.RemoveMarks(date);
+                break;
+            default:
+                return;
+        }
+
+        _data.CalendarEdited();
+    }
+
+    /// <summary>A reminder for a day picked on the calendar (the user chooses the time and how early to be reminded).</summary>
+    public void AddReminderOn(DateOnly date, string text)
+    {
+        var editor = new ReminderEditorWindow(text, date.ToDateTime(TimeOnly.MinValue), Config.Settings.DefaultReminderLeadMinutes);
+        if (editor.ShowDialog() == true)
+        {
+            AddReminder(editor.ResultText, editor.ResultTime, editor.ResultRepeat, editor.ResultLead);
+        }
+    }
+
+    public void OpenConverter(IReadOnlyList<string> files) => ConverterRequested?.Invoke(files);
+
     // ---- Notes and reminders (IWidgetActions) ---------------------------------------------------------
 
     public void NoteEdited(NoteWidgetViewModel note) => _data.NoteChanged(note.Note);
 
-    public void AddReminder(string text, DateTimeOffset dueAt, ReminderRepeat repeat)
+    public void AddReminder(string text, DateTimeOffset dueAt, ReminderRepeat repeat) => AddReminder(text, dueAt, repeat, 0);
+
+    public void AddReminder(string text, DateTimeOffset dueAt, ReminderRepeat repeat, int leadMinutes)
     {
-        _data.Reminders.Reminders.Add(new ReminderModel { Text = text, DueAt = dueAt, Repeat = repeat });
+        _data.Reminders.Reminders.Add(new ReminderModel
+        {
+            Text = text,
+            DueAt = dueAt,
+            Repeat = repeat,
+            LeadMinutes = leadMinutes,
+            MonthDay = repeat == ReminderRepeat.Monthly ? dueAt.AddMinutes(leadMinutes).ToLocalTime().Day : 0,
+        });
         _data.RemindersEdited();
-        Log.Info($"Reminder added for {dueAt:yyyy-MM-dd HH:mm} ({repeat}).");
+        Log.Info($"Reminder added for {dueAt:yyyy-MM-dd HH:mm} ({repeat}, {leadMinutes} min early).");
     }
 
     public void AddReminderWithCustomTime(string text)
     {
-        var editor = new ReminderEditorWindow(text);
+        var editor = new ReminderEditorWindow(text, null, Config.Settings.DefaultReminderLeadMinutes);
         if (editor.ShowDialog() == true)
         {
-            AddReminder(editor.ResultText, editor.ResultTime, editor.ResultRepeat);
+            AddReminder(editor.ResultText, editor.ResultTime, editor.ResultRepeat, editor.ResultLead);
         }
     }
 
@@ -442,7 +606,7 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
             }
             else
             {
-                reminder.DueAt = ReminderSchedule.Next(reminder.DueAt, reminder.Repeat); // done for this time: skip to the next one
+                reminder.DueAt = ReminderSchedule.NextDue(reminder); // done for this time: skip to the next one
             }
 
             _data.RemindersEdited();
@@ -505,6 +669,17 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
             case WidgetKind.Note when widget is NoteWidgetViewModel note:
                 items.Add(MenuEntry.Submenu(Loc.T("Widget_NoteColor"), NoteModel.Palette
                     .Select((p, i) => MenuEntry.Item(CmdColorBase + i, Loc.T("NoteColor_" + p.Name), isChecked: note.Note.Color == p.Name)).ToList()));
+                items.Add(MenuEntry.Item(CmdNoteCalendar, Loc.T("Widget_NoteCalendar"), isChecked: model.ShowCalendar));
+                break;
+            case WidgetKind.Calendar:
+                items.Add(MenuEntry.Item(CmdCalendarToday, Loc.T("Calendar_Today")));
+                items.Add(MenuEntry.Item(CmdNewReminder, Loc.T("Widget_NewReminder")));
+                items.Add(MenuEntry.Submenu(Loc.T("Calendar_FaithMenu"), Enum.GetValues<Faith>()
+                    .Select(f => MenuEntry.Item(CmdFaithBase + (int)f, Loc.T("Calendar_Faith_" + f), isChecked: Config.Settings.CalendarFaith == f)).ToList()));
+                items.Add(MenuEntry.Item(CmdAnnouncements, Loc.T("Calendar_Announcements"), isChecked: Config.Settings.CalendarAnnouncements));
+                break;
+            case WidgetKind.Converter:
+                items.Add(MenuEntry.Item(CmdCalendarToday, Loc.T("Converter_Open")));
                 break;
             case WidgetKind.Reminders:
                 items.Add(MenuEntry.Item(CmdNewReminder, Loc.T("Widget_NewReminder")));
@@ -553,8 +728,30 @@ public sealed class WidgetCoordinator : IWidgetActions, IWidgetWindowHost, IDisp
             case CmdRefresh when model.Place is { } refreshPlace:
                 _weather.RefreshNow(refreshPlace);
                 break;
+            case CmdNewReminder when widget is CalendarWidgetViewModel newCal:
+                AddReminderOn(newCal.Calendar.SelectedDate, string.Empty);
+                break;
             case CmdNewReminder:
                 AddReminderWithCustomTime(string.Empty);
+                break;
+            case CmdNoteCalendar when widget is NoteWidgetViewModel noteWithCalendar:
+                model.ShowCalendar = !model.ShowCalendar;
+                noteWithCalendar.SetCalendar(model.ShowCalendar ? NewNoteCalendar() : null);
+                break;
+            case CmdCalendarToday when widget is CalendarWidgetViewModel todayCal:
+                todayCal.Calendar.TodayCommand.Execute(null);
+                return;
+            case CmdCalendarToday when widget is ConverterWidgetViewModel:
+                OpenConverter([]);
+                return;
+            case >= CmdFaithBase and < CmdFaithBase + 20 when Enum.IsDefined((Faith)(cmd - CmdFaithBase)):
+                Config.Settings.CalendarFaith = (Faith)(cmd - CmdFaithBase);
+                RefreshCalendars();
+                CalendarSettingsChanged?.Invoke();
+                break;
+            case CmdAnnouncements:
+                Config.Settings.CalendarAnnouncements = !Config.Settings.CalendarAnnouncements;
+                CalendarSettingsChanged?.Invoke();
                 break;
             case CmdRemove:
                 Remove(entry);

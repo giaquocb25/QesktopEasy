@@ -87,6 +87,57 @@ public sealed class BoxStorage
         return folder;
     }
 
+    /// <summary>
+    /// Makes Explorer and every Open/Save dialog (browser uploads included) show the box name for the box folder,
+    /// via desktop.ini. The real folder name never changes. Best effort: returns false when it could not be written.
+    /// </summary>
+    public bool WriteFolderLabel(BoxModel box)
+    {
+        string folder = GetBoxFolder(box);
+        if (!Directory.Exists(folder))
+        {
+            return false;
+        }
+
+        string label = new string(box.Name.Where(c => !char.IsControl(c)).ToArray()).Trim();
+        string ini = Path.Combine(folder, BoxFolderScanner.FolderLabelFileName);
+        string content = "[.ShellClassInfo]\r\nLocalizedResourceName=" + label + "\r\n";
+        try
+        {
+            if (label.Length == 0)
+            {
+                return false;
+            }
+
+            if (File.Exists(ini))
+            {
+                if (File.ReadAllText(ini) == content)
+                {
+                    return true;
+                }
+
+                File.SetAttributes(ini, FileAttributes.Normal);
+            }
+
+            File.WriteAllText(ini, content, System.Text.Encoding.Unicode); // UTF-16: names with Vietnamese letters
+            File.SetAttributes(ini, FileAttributes.Hidden | FileAttributes.System);
+
+            // Explorer reads desktop.ini only for folders marked ReadOnly or System. ReadOnly on a folder does not
+            // make its files read-only.
+            var dir = new DirectoryInfo(folder);
+            if (!dir.Attributes.HasFlag(FileAttributes.ReadOnly))
+            {
+                dir.Attributes |= FileAttributes.ReadOnly;
+            }
+
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
     /// <summary>True for a direct child folder of the storage root.</summary>
     public bool IsBoxFolder(string? path) =>
         path is not null && PathUtil.AreEqual(Path.GetDirectoryName(PathUtil.Normalize(path)), RootPath);
@@ -133,10 +184,23 @@ public sealed class BoxStorage
 
         try
         {
-            // Leftover temp files from an interrupted shortcut creation are ours and can go.
+            // Leftover temp files from an interrupted shortcut creation are ours and can go, and so can the label.
             foreach (var temp in Directory.EnumerateFiles(folder, BoxFolderScanner.TempPrefix + "*"))
             {
                 File.Delete(temp);
+            }
+
+            string label = Path.Combine(folder, BoxFolderScanner.FolderLabelFileName);
+            if (File.Exists(label))
+            {
+                File.SetAttributes(label, FileAttributes.Normal);
+                File.Delete(label);
+            }
+
+            var dir = new DirectoryInfo(folder);
+            if (dir.Attributes.HasFlag(FileAttributes.ReadOnly))
+            {
+                dir.Attributes &= ~FileAttributes.ReadOnly;
             }
 
             Directory.Delete(folder, recursive: false);

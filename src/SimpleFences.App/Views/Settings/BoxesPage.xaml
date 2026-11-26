@@ -24,6 +24,10 @@
             <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ExpandCollapsedOnHover}" />
         </s:SettingCard>
 
+        <s:SettingCard Title="{l:Tr Behavior_FileDialogs}" Description="{l:Tr Behavior_FileDialogsDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding ShowBoxesInFileDialogs}" />
+        </s:SettingCard>
+
         <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Behavior_DragSection}" />
         <s:SettingCard Title="{l:Tr Behavior_HideOnDesktop}" Description="{l:Tr Behavior_HideOnDesktopDesc}">
             <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding HideOnDesktop}" />

@@ -54,6 +54,23 @@ public static class SystemInfo
     [DllImport("shell32.dll")]
     private static extern int SHQueryUserNotificationState(out int state);
 
+    /// <summary>
+    /// Gives the pages the app is not using back to Windows (they move to the standby list and come back on the next
+    /// touch, cheaply). For a resident app that mostly waits, this keeps its footprint small for other programs.
+    /// </summary>
+    public static bool TrimWorkingSet()
+    {
+        // (SIZE_T)-1 for both limits = empty the working set (same as K32EmptyWorkingSet).
+        return SetProcessWorkingSetSizeEx(GetCurrentProcess(), -1, -1, 0);
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetProcessWorkingSetSizeEx(IntPtr process, nint minimum, nint maximum, uint flags);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentProcess();
+
     /// <summary>Tells Explorer that an item's attributes changed so the Desktop updates immediately.</summary>
     public static void NotifyItemChanged(string path)
     {

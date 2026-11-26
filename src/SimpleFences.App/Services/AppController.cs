@@ -32,6 +32,9 @@ public sealed class AppController : ISettingsHost, IDisposable
     private const int FocusHotkeyId = 0x5F13;
     private const int ScreenshotHotkeyId = 0x5F14;
     private const int RecordHotkeyId = 0x5F15;
+    private const int ConverterHotkeyId = 0x5F16;
+    private const int TrayConverter = NativeMenu.CustomIdBase + 23;
+    private const int TrayCalendar = NativeMenu.CustomIdBase + 24;
     private const int TrayCaptureRegion = NativeMenu.CustomIdBase + 16;
     private const int TrayCaptureScreen = NativeMenu.CustomIdBase + 17;
     private const int TrayCaptureWindow = NativeMenu.CustomIdBase + 18;
@@ -72,7 +75,10 @@ public sealed class AppController : ISettingsHost, IDisposable
     private TrayIcon? _tray;
     private HotkeyService? _hotkeys;
     private DesktopLayerKeeper? _keeper;
+    private CalendarService? _calendar;
+    private Views.ConverterWindow? _converter;
     private FolderWatcher? _watcher;
+    private MemoryTrimmer? _trimmer;
     private IntPtr _trayIconHandle;
     private SettingsWindow? _settingsWindow;
     private QuickActionsWindow? _quickActions;
@@ -105,6 +111,15 @@ public sealed class AppController : ISettingsHost, IDisposable
     public void Start(CommandLineOptions options)
     {
         var stopwatch = Stopwatch.StartNew();
+        var phases = new System.Text.StringBuilder();
+        long lastMark = 0;
+        void Mark(string phase)
+        {
+            long now = stopwatch.ElapsedMilliseconds;
+            phases.Append(phases.Length == 0 ? "" : ", ").Append(phase).Append(' ').Append(now - lastMark);
+            lastMark = now;
+        }
+
         var env = AppEnvironment.Detect();
         env.Paths.EnsureCreated();
         Log.Configure(env.Paths.LogsDirectory);
@@ -112,10 +127,12 @@ public sealed class AppController : ISettingsHost, IDisposable
         bool elevated = SystemInfo.IsProcessElevated();
         Log.Info($"Qesktop Easy {typeof(AppController).Assembly.GetName().Version} starting; Windows build {SystemInfo.WindowsBuild}; elevated={elevated}; sandbox={env.IsSandbox}.");
         NativeMenu.InitializeTheme();
+        Mark("env+log+theme");
 
         var store = new ConfigStore(env.Paths);
         var load = store.Load();
         var config = load.Config;
+        Mark("config load");
         Loc.SetLanguage(config.Settings.Language);
         if (load.IsFirstRun)
         {
@@ -165,12 +182,20 @@ public sealed class AppController : ISettingsHost, IDisposable
         }
 
         int recovered = RecoverOrphanFolders();
+        Mark("storage+services");
 
         _boxes = new BoxCoordinator(_s);
         _widgetData = new WidgetDataService(env.Paths, _dispatcher);
         _weather = new WeatherService(env.Paths, _dispatcher);
         _widgets = new WidgetCoordinator(_s, _widgetData, _weather, () => _boxes.VisibleRects());
         _widgets.Changed += () => _settingsWindow?.ViewModel.RefreshWidgets();
+        _widgets.ConverterRequested += ShowConverter;
+        _widgets.CalendarSettingsChanged += () =>
+        {
+            _s.Saver.Request();
+            _settingsWindow?.ViewModel.RefreshFromConfig();
+            _calendar?.Check();
+        };
         _automation = new AutomationService(_s, _boxes, _widgets, _weather, _dispatcher);
         _automation.StateChanged += () =>
         {
@@ -178,6 +203,7 @@ public sealed class AppController : ISettingsHost, IDisposable
             _settingsWindow?.ViewModel.RefreshAutomation();
         };
         UpdateGraphics(); // before any box window exists: windows are created plain or layered accordingly
+        Mark("box/widget/automation services");
         _boxes.OpenSettingsRequested += () => OpenSettings();
         _boxes.DrawRequested += StartDraw;
         _boxes.ToggleRequested += ToggleVisibility;
@@ -193,8 +219,10 @@ public sealed class AppController : ISettingsHost, IDisposable
         _s.Keeper = _keeper;
         _capture = new CaptureService(_s, _dispatcher);
         _capture.StateChanged += UpdateTrayTooltip;
+        Mark("graphics+backup+keeper+capture");
         _boxes.ReconcileHiddenItems();
         LoadBoxesWhenDesktopReady();
+        Mark("boxes+widgets shown");
 
         _watcher = new FolderWatcher(storage.RootPath, _dispatcher);
         _watcher.FoldersChanged += names => _boxes.RefreshFolders(names);
@@ -202,6 +230,7 @@ public sealed class AppController : ISettingsHost, IDisposable
 
         SetupTray();
         RetryTrayUntilAdded();
+        Mark("watcher+tray");
         _hotkeys = new HotkeyService(_s.Messages, () => Config.Settings, registerGlobally: !env.IsSandbox);
         _hotkeys.Add(ShortcutActions.ToggleBoxes, ToggleHotkeyId, ToggleVisibility);
         _hotkeys.Add(ShortcutActions.QuickActions, QuickActionsHotkeyId, ShowQuickActions);
@@ -209,14 +238,21 @@ public sealed class AppController : ISettingsHost, IDisposable
         _hotkeys.Add(ShortcutActions.Focus, FocusHotkeyId, () => _automation.ToggleFocus());
         _hotkeys.Add(ShortcutActions.Screenshot, ScreenshotHotkeyId, () => _capture.ScreenshotRegion());
         _hotkeys.Add(ShortcutActions.ScreenRecord, RecordHotkeyId, () => _capture.ToggleRecording(Owner));
+        _hotkeys.Add(ShortcutActions.Converter, ConverterHotkeyId, () => ShowConverter([]));
         ApplyShortcuts();
         ApplyStartupRegistration();
         ApplyDesktopMenuRegistration();
+        ApplyFileDialogAccess();
+        Mark("hotkeys+registration");
         _reminders = new ReminderService(_widgetData, _dispatcher, (title, text) => _tray?.ShowNotification(title, text));
         _reminders.Check(); // reminders missed while Qesktop Easy was not running are announced once
+        _calendar = new CalendarService(_widgetData, _dispatcher, () => Config.Settings, (title, text) => _tray?.ShowNotification(title, text));
+        _calendar.DayChanged += () => _widgets.RefreshCalendars();
+        _calendar.Check(); // today's holidays and marked days, once a day
         _updates = new UpdateService(_s, _dispatcher);
         _updates.StateChanged += () => _settingsWindow?.ViewModel.RefreshUpdates();
         _updates.Start(); // first look a few minutes after startup, then every 14 days
+        Mark("reminders+calendar+updates");
 
         SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
@@ -228,9 +264,14 @@ public sealed class AppController : ISettingsHost, IDisposable
         ReportStartupProblems(load, recovered, elevated);
         _backup.AutoSnapshotIfDue();
         _s.Saver.Flush();
+        Mark("system events+settle+snapshot+save");
 
         var uptime = DateTime.Now - Process.GetCurrentProcess().StartTime;
-        Log.Info($"Startup finished: {stopwatch.ElapsedMilliseconds} ms in controller, {uptime.TotalMilliseconds:0} ms since process start; {config.Boxes.Count} boxes.");
+        Log.Info($"Startup finished: {stopwatch.ElapsedMilliseconds} ms in controller, {uptime.TotalMilliseconds:0} ms since process start; {config.Boxes.Count} boxes. Phases (ms): {phases}.");
+
+        // Once icons and thumbnails have loaded, the memory used to start up is handed back (and again after any window closes).
+        _trimmer = new MemoryTrimmer(_dispatcher, TimeSpan.FromSeconds(20), () => _capture?.IsRecording != true);
+        _trimmer.Schedule();
 
         if (load.IsFirstRun || !config.Settings.FirstRunCompleted)
         {
@@ -345,6 +386,9 @@ public sealed class AppController : ISettingsHost, IDisposable
             case StartupCommand.QuickActions:
                 ShowQuickActions();
                 break;
+            case StartupCommand.Converter:
+                ShowConverter(options.Files ?? []);
+                break;
             case StartupCommand.Exit:
                 Log.Info("Exit requested by command.");
                 Application.Current.Shutdown();
@@ -422,6 +466,8 @@ public sealed class AppController : ISettingsHost, IDisposable
             MenuEntry.Item(TrayToggle, Loc.T(Config.Settings.BoxesVisible ? "Tray_HideAll" : "Tray_ShowAll") + (hotkey.Length > 0 ? "\t" + hotkey : string.Empty), isDefault: true),
             MenuEntry.Item(TrayQuickActions, Loc.T("Tray_QuickActions") + (quick.Length > 0 ? "\t" + quick : string.Empty)),
             MenuEntry.Item(TrayLauncher, Loc.T("Tray_Launcher") + (_hotkeys?.Label(ShortcutActions.Launcher) is { Length: > 0 } l ? "\t" + l : string.Empty)),
+            MenuEntry.Item(TrayConverter, Loc.T("Tray_Converter") + (_hotkeys?.Label(ShortcutActions.Converter) is { Length: > 0 } c ? "\t" + c : string.Empty)),
+            MenuEntry.Item(TrayCalendar, Loc.T("Tray_Calendar")),
             MenuEntry.Item(TrayFocus, Loc.T(_automation?.FocusActive == true ? "Tray_FocusOff" : "Tray_Focus")),
             MenuEntry.Item(TrayProfiles, Loc.T("Tray_Profiles")),
             MenuEntry.Submenu(Loc.T("Tray_Capture"), captureItems),
@@ -487,6 +533,12 @@ public sealed class AppController : ISettingsHost, IDisposable
                 break;
             case TrayLauncher:
                 _automation?.ShowLauncher();
+                break;
+            case TrayConverter:
+                ShowConverter([]);
+                break;
+            case TrayCalendar:
+                ShowCalendar();
                 break;
             case TrayFocus:
                 _automation?.ShowFocusMenu(point);
@@ -723,6 +775,10 @@ public sealed class AppController : ISettingsHost, IDisposable
                 _widgets?.ApplyAllStyles();
                 ApplyPreviewStyle();
                 break;
+            case SettingsChange.Calendar:
+                _widgets?.RefreshCalendars();
+                _calendar?.Check();
+                break;
             case SettingsChange.Weather:
                 _widgets?.ApplyWeatherSettings();
                 break;
@@ -758,6 +814,9 @@ public sealed class AppController : ISettingsHost, IDisposable
                 break;
             case SettingsChange.DesktopMenu:
                 ApplyDesktopMenuRegistration();
+                break;
+            case SettingsChange.FileDialogs:
+                ApplyFileDialogAccess();
                 break;
             case SettingsChange.Language when settings.Language != Loc.Culture.Name:
                 ApplyLanguage();
@@ -1110,6 +1169,41 @@ public sealed class AppController : ISettingsHost, IDisposable
         }
     }
 
+    /// <summary>
+    /// Box files live in a folder that is hidden on the Desktop, so Open/Save dialogs (web uploads included) could not
+    /// reach them. The folder is pinned to Quick Access once; if the user unpins it by hand it is not pinned again.
+    /// </summary>
+    private void ApplyFileDialogAccess()
+    {
+        var settings = Config.Settings;
+        string root = _s.Storage.RootPath;
+        if (_s.Environment.IsSandbox)
+        {
+            Log.Info($"Sandbox: show boxes in file dialogs = {settings.ShowBoxesInFileDialogs} (Quick Access not touched).");
+            return;
+        }
+
+        if (settings.ShowBoxesInFileDialogs)
+        {
+            if (string.Equals(settings.QuickAccessPinnedPath, root, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(root))
+            {
+                return;
+            }
+
+            settings.QuickAccessPinnedPath = root;
+            _s.Saver.Request();
+            _ = QuickAccess.PinAsync(root).ContinueWith(
+                t => Log.Info(t.Result ? "Box folder pinned to Quick Access." : "Box folder could not be pinned to Quick Access."),
+                TaskScheduler.Default);
+        }
+        else if (settings.QuickAccessPinnedPath is { } pinned)
+        {
+            settings.QuickAccessPinnedPath = null;
+            _s.Saver.Request();
+            _ = QuickAccess.UnpinAsync(pinned);
+        }
+    }
+
     private void ApplyDesktopMenuRegistration()
     {
         if (_s.Environment.IsSandbox)
@@ -1334,6 +1428,47 @@ public sealed class AppController : ISettingsHost, IDisposable
         window.Activate(); // asked for by the user (tray click or shortcut)
     }
 
+    /// <summary>
+    /// The file converter in one click (tray, Quick Actions, Ctrl+Alt+C, the Desktop widget, "--converter"). One window:
+    /// asking again brings it to the front and adds the files.
+    /// </summary>
+    public void ShowConverter(IReadOnlyList<string> files)
+    {
+        if (_converter is null)
+        {
+            _converter = new Views.ConverterWindow(new ConverterViewModel());
+            _converter.Closed += (_, _) => _converter = null;
+            _converter.Show();
+        }
+        else if (_converter.WindowState == WindowState.Minimized)
+        {
+            _converter.WindowState = WindowState.Normal;
+        }
+
+        _converter.Activate();
+        if (files.Count > 0)
+        {
+            _converter.ViewModel.AcceptFiles(files);
+        }
+    }
+
+    /// <summary>Shows the calendar: the existing Calendar widget (Desktop shown if hidden), or a new one.</summary>
+    private void ShowCalendar()
+    {
+        if (_widgets!.Entries.All(e => e.Model.Kind != WidgetKind.Calendar))
+        {
+            AddWidget(WidgetKind.Calendar);
+            return;
+        }
+
+        if (!Config.Settings.BoxesVisible)
+        {
+            ToggleVisibility();
+        }
+
+        _widgets.RefreshCalendars();
+    }
+
     private List<QuickActionItem> QuickActionItems()
     {
         bool visible = Config.Settings.BoxesVisible;
@@ -1346,6 +1481,8 @@ public sealed class AppController : ISettingsHost, IDisposable
             new("draw-box", Glyph(0xE70F), Loc.T("QA_DrawBox"), null, StartDraw),
             new("toggle-boxes", Glyph(visible ? 0xED1A : 0xE890), Loc.T(visible ? "QA_HideBoxes" : "QA_ShowBoxes"), Shortcut(ShortcutActions.ToggleBoxes), ToggleVisibility),
             new("launcher", Glyph(0xE721), Loc.T("QA_Launcher"), Shortcut(ShortcutActions.Launcher), () => _automation?.ShowLauncher()),
+            new("converter", Glyph(0xE8AB), Loc.T("QA_Converter"), Shortcut(ShortcutActions.Converter), () => ShowConverter([])),
+            new("calendar", Glyph(0xE787), Loc.T("QA_Calendar"), null, ShowCalendar),
             new("new-note", Glyph(0xE70B), Loc.T("QA_NewNote"), null, () => AddWidget(WidgetKind.Note)),
             new("new-reminder", Glyph(0xE823), Loc.T("QA_NewReminder"), null, NewReminder),
             new("focus", Glyph(0xE708), Loc.T(focus ? "QA_FocusOff" : "QA_Focus"), focus ? _automation!.FocusStatus : Shortcut(ShortcutActions.Focus),
@@ -1387,6 +1524,7 @@ public sealed class AppController : ISettingsHost, IDisposable
     private void OnTimeChanged(object? sender, EventArgs e) => _dispatcher.BeginInvoke(() =>
     {
         _reminders?.Check();
+        _calendar?.Check();
         _widgets?.TimeChanged();
     });
 
@@ -1408,6 +1546,7 @@ public sealed class AppController : ISettingsHost, IDisposable
                 _widgets?.RepositionAll();
                 _widgets?.TimeChanged();
                 _reminders?.Check(); // reminders due while asleep: announced as missed, once
+                _calendar?.Check();
                 _updates?.Resumed();
                 _keeper?.Settle();
             });
@@ -1536,6 +1675,7 @@ public sealed class AppController : ISettingsHost, IDisposable
         }
 
         _disposed = true;
+        _trimmer?.Dispose();
         SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
         SystemEvents.PowerModeChanged -= OnPowerModeChanged;
         SystemEvents.SessionEnding -= OnSessionEnding;
@@ -1549,7 +1689,7 @@ public sealed class AppController : ISettingsHost, IDisposable
 
         if (_keeper is { } keeper)
         {
-            Log.Info($"Desktop layer: {keeper.ForegroundEventCount} foreground events, {keeper.TimerTickCount} settle ticks, {keeper.CorrectionCount} corrections.");
+            Log.Info($"Desktop layer: {keeper.ForegroundEventCount} foreground events, {keeper.ReorderEventCount} desktop reorders, {keeper.TimerTickCount} settle ticks, {keeper.CorrectionCount} corrections, {keeper.ThrottleCount} pauses.");
         }
 
         _capture?.Dispose(); // a running recording is finished first, so the video file is complete
@@ -1568,6 +1708,8 @@ public sealed class AppController : ISettingsHost, IDisposable
         _keeper?.Dispose();
         _hotkeys?.Dispose();
         _reminders?.Dispose();
+        _calendar?.Dispose();
+        _converter?.Close();
         _updates?.Dispose();
         _automation?.Dispose();
         _widgets?.Dispose();

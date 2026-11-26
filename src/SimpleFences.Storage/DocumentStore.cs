@@ -105,6 +105,10 @@ public static class WidgetDataFiles
 {
     public const string NotesEntry = "notes.json";
     public const string RemindersEntry = "reminders.json";
+    public const string CalendarEntry = "calendar.json";
+
+    public static DocumentStore<Core.Calendar.CalendarDocument> Calendar(AppPaths paths) =>
+        new(System.IO.Path.Combine(paths.DataDirectory, CalendarEntry), StorageJsonContext.Default.CalendarDocument);
 
     public static DocumentStore<NotesDocument> Notes(AppPaths paths) =>
         new(System.IO.Path.Combine(paths.DataDirectory, NotesEntry), StorageJsonContext.Default.NotesDocument);

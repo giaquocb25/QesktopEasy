@@ -271,6 +271,8 @@
   <data name="Behavior_HideOnDesktopDesc" xml:space="preserve"><value>Files keep their place and path on the desktop and only get the Hidden attribute; the box holds a shortcut to them. Taking an item out of the box, deleting the box or “Move all items to the desktop” shows the icon again.</value></data>
   <data name="Behavior_SuperHide" xml:space="preserve"><value>Hide completely, even when Explorer shows hidden items</value></data>
   <data name="Behavior_SuperHideDesc" xml:space="preserve"><value>Also sets the System attribute, so Explorer treats the icon as a protected system file. It only shows again if you turn off “Hide protected operating system files” in Explorer. The attribute is removed when the item goes back to the desktop.</value></data>
+  <data name="Behavior_FileDialogs" xml:space="preserve"><value>Show boxes when picking files to upload or open</value></data>
+  <data name="Behavior_FileDialogsDesc" xml:space="preserve"><value>Pins the box folder to Quick Access. When uploading a file to a website or opening one in any app, choose "Qesktop Easy" in the left pane to see your boxes (one folder per box, named after the box).</value></data>
   <data name="Behavior_HidePublic" xml:space="preserve"><value>Also hide icons on the shared desktop (needs administrator rights)</value></data>
   <data name="Behavior_HidePublicDesc" xml:space="preserve"><value>Some installers (Chrome, Edge, game launchers…) put shortcuts there for every account. Each time icons are hidden or shown, Windows asks for administrator approval once; the icons are hidden for every account on this PC.</value></data>
   <data name="Behavior_ShowAllHidden" xml:space="preserve"><value>Show every hidden icon again</value></data>
@@ -867,4 +869,272 @@ For this Windows account only, no administrator rights needed. A shortcut is add
   <data name="Update_StatusAvailable" xml:space="preserve"><value>Version {0} is available.</value></data>
   <data name="Update_StatusLast" xml:space="preserve"><value>Using {0}. Last checked: {1:yyyy-MM-dd HH:mm}.</value></data>
   <data name="Update_StatusNever" xml:space="preserve"><value>Using {0}. Not checked for updates yet.</value></data>
+  <!-- Calendar, reminders lead time, file converter -->
+  <data name="Widget_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Widget_Converter" xml:space="preserve"><value>File converter</value></data>
+  <data name="Widget_NoteCalendar" xml:space="preserve"><value>Show a calendar in the note</value></data>
+  <data name="Calendar_MonthTitle" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Calendar_LunarMonthOne" xml:space="preserve"><value>Lunar month {0} · {1}</value></data>
+  <data name="Calendar_LunarMonthTwo" xml:space="preserve"><value>Lunar {0}–{1} · {2}</value></data>
+  <data name="Calendar_LunarShort" xml:space="preserve"><value>Lunar {0}/{1}</value></data>
+  <data name="Calendar_LunarLong" xml:space="preserve"><value>Lunar date: day {0}, month {1}, year {2} · {3} day</value></data>
+  <data name="Calendar_Leap" xml:space="preserve"><value>leap</value></data>
+  <data name="Calendar_WeekDays" xml:space="preserve"><value>Mo,Tu,We,Th,Fr,Sa,Su</value></data>
+  <data name="Calendar_Previous" xml:space="preserve"><value>Previous month</value></data>
+  <data name="Calendar_Next" xml:space="preserve"><value>Next month</value></data>
+  <data name="Calendar_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Calendar_Marked" xml:space="preserve"><value>Marked day</value></data>
+  <data name="Calendar_YearlyShort" xml:space="preserve"><value>every year</value></data>
+  <data name="Calendar_YearlyLunarShort" xml:space="preserve"><value>every year, lunar</value></data>
+  <data name="Calendar_Mark" xml:space="preserve"><value>Mark this day</value></data>
+  <data name="Calendar_AddNote" xml:space="preserve"><value>Add a note for this day…</value></data>
+  <data name="Calendar_EditNote" xml:space="preserve"><value>Edit the note of this day…</value></data>
+  <data name="Calendar_NoteTitle" xml:space="preserve"><value>Note for the day</value></data>
+  <data name="Calendar_Yearly" xml:space="preserve"><value>Repeat every year</value></data>
+  <data name="Calendar_YearlyLunar" xml:space="preserve"><value>Repeat every year on the lunar date</value></data>
+  <data name="Calendar_AddReminder" xml:space="preserve"><value>Add a reminder on this day…</value></data>
+  <data name="Calendar_Unmark" xml:space="preserve"><value>Remove the mark</value></data>
+  <data name="Calendar_FaithMenu" xml:space="preserve"><value>Calendar type</value></data>
+  <data name="Calendar_Announcements" xml:space="preserve"><value>Announce holidays and marked days</value></data>
+  <data name="Calendar_AnnounceTitle" xml:space="preserve"><value>Today</value></data>
+  <data name="Calendar_Faith_General" xml:space="preserve"><value>General (solar + lunar)</value></data>
+  <data name="Calendar_Faith_Catholic" xml:space="preserve"><value>Catholic</value></data>
+  <data name="Calendar_Faith_Protestant" xml:space="preserve"><value>Protestant</value></data>
+  <data name="Calendar_Faith_Buddhist" xml:space="preserve"><value>Buddhist</value></data>
+  <data name="Calendar_Faith_CaoDai" xml:space="preserve"><value>Cao Dai</value></data>
+  <data name="Calendar_Faith_HoaHao" xml:space="preserve"><value>Hoa Hao Buddhism</value></data>
+  <data name="Calendar_FaithDesc_General" xml:space="preserve"><value>Solar and lunar dates with Vietnamese public holidays and festivals.</value></data>
+  <data name="Calendar_FaithDesc_Catholic" xml:space="preserve"><value>Solar dates only, Catholic feasts (Easter, Christmas, solemnities…) and Vietnamese holidays.</value></data>
+  <data name="Calendar_FaithDesc_Protestant" xml:space="preserve"><value>Solar dates only, Protestant holidays (Good Friday, Easter, Christmas…) and Vietnamese holidays.</value></data>
+  <data name="Calendar_FaithDesc_Buddhist" xml:space="preserve"><value>Solar and lunar dates, Buddhist days (Vesak, Vu Lan, the 1st and 15th) and Vietnamese holidays.</value></data>
+  <data name="Calendar_FaithDesc_CaoDai" xml:space="preserve"><value>Solar and lunar dates, Cao Dai festivals and Vietnamese holidays.</value></data>
+  <data name="Calendar_FaithDesc_HoaHao" xml:space="preserve"><value>Solar and lunar dates, Hoa Hao festivals and Vietnamese holidays.</value></data>
+  <data name="MarkColor_red" xml:space="preserve"><value>Red</value></data>
+  <data name="MarkColor_orange" xml:space="preserve"><value>Orange</value></data>
+  <data name="MarkColor_yellow" xml:space="preserve"><value>Yellow</value></data>
+  <data name="MarkColor_green" xml:space="preserve"><value>Green</value></data>
+  <data name="MarkColor_blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="MarkColor_purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Widgets_CalendarFaith" xml:space="preserve"><value>Calendar type</value></data>
+  <data name="Widgets_AnnouncementsDesc" xml:space="preserve"><value>Each morning (from 7:00), a notification lists major holidays and the days you marked. Once a day.</value></data>
+  <data name="Widgets_CalendarInfo" xml:space="preserve"><value>Click a day to see its details. Right-click a day to mark it, add a note, repeat it every year (birthdays, anniversaries) or add a reminder. A note can show a calendar too: right-click the note → "Show a calendar in the note".</value></data>
+  <data name="Widgets_ReminderLead" xml:space="preserve"><value>Remind before the appointment</value></data>
+  <data name="Widgets_ReminderLeadDesc" xml:space="preserve"><value>Default for new reminders set for a time; each reminder can still change it.</value></data>
+  <data name="Reminder_EditorLead" xml:space="preserve"><value>Remind me</value></data>
+  <data name="Reminder_LeadNone" xml:space="preserve"><value>At the time</value></data>
+  <data name="Reminder_LeadMinutes" xml:space="preserve"><value>{0} minutes before</value></data>
+  <data name="Reminder_LeadHours" xml:space="preserve"><value>{0} hour(s) before</value></data>
+  <data name="Reminder_LeadDays" xml:space="preserve"><value>{0} day(s) before</value></data>
+  <data name="Reminder_AtTime" xml:space="preserve"><value>At {0} · {1}</value></data>
+  <data name="Tray_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="Tray_Converter" xml:space="preserve"><value>Convert files (PDF, images…)</value></data>
+  <data name="QA_Calendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="QA_Converter" xml:space="preserve"><value>Convert files</value></data>
+  <data name="Shortcut_Converter" xml:space="preserve"><value>File converter</value></data>
+  <data name="Shortcut_ConverterDesc" xml:space="preserve"><value>Opens the PDF, image and Office converter.</value></data>
+  <data name="Converter_Title" xml:space="preserve"><value>File converter</value></data>
+  <data name="Converter_Subtitle" xml:space="preserve"><value>PDF, images, Word, Excel, PowerPoint — done on this PC; your original files are never changed.</value></data>
+  <data name="Converter_WidgetHint" xml:space="preserve"><value>Click to open · Drop files here</value></data>
+  <data name="Converter_WidgetTip" xml:space="preserve"><value>Click to open the converter, or drop files here to see the tools that fit them.</value></data>
+  <data name="Converter_Open" xml:space="preserve"><value>Open the converter</value></data>
+  <data name="Converter_Search" xml:space="preserve"><value>Find a tool (e.g. merge, jpg, word)</value></data>
+  <data name="Converter_All" xml:space="preserve"><value>All {0}</value></data>
+  <data name="Converter_DropHint" xml:space="preserve"><value>Drop files on this window to see the tools that work with them, or pick a tool below.</value></data>
+  <data name="Converter_Suggested" xml:space="preserve"><value>Works with the {0} file(s) you dropped</value></data>
+  <data name="Converter_NothingFits" xml:space="preserve"><value>No tool takes all of these files together. Drop one kind of file at a time (e.g. only PDFs or only images).</value></data>
+  <data name="Converter_Back" xml:space="preserve"><value>Back to all tools</value></data>
+  <data name="Converter_Files" xml:space="preserve"><value>Files</value></data>
+  <data name="Converter_FilesHint" xml:space="preserve"><value>Accepts: {0}</value></data>
+  <data name="Converter_AddFiles" xml:space="preserve"><value>Add files</value></data>
+  <data name="Converter_AllFiles" xml:space="preserve"><value>All files</value></data>
+  <data name="Converter_DropHere" xml:space="preserve"><value>Drop files here or click "Add files"</value></data>
+  <data name="Converter_OrderHint" xml:space="preserve"><value>The list order is the order in the result. Use the arrows to change it.</value></data>
+  <data name="Converter_Up" xml:space="preserve"><value>Move up</value></data>
+  <data name="Converter_Down" xml:space="preserve"><value>Move down</value></data>
+  <data name="Converter_Remove" xml:space="preserve"><value>Remove from the list</value></data>
+  <data name="Converter_Rejected" xml:space="preserve"><value>Skipped {0} file(s) of another type (this tool takes: {1}).</value></data>
+  <data name="Converter_Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="Converter_PagesHint" xml:space="preserve"><value>Empty = all pages. Example: 1-3, 5, 8-</value></data>
+  <data name="Converter_PagesRequiredHint" xml:space="preserve"><value>Example: 1-3, 5, 8- (8- means page 8 to the end)</value></data>
+  <data name="Converter_PagesSplitHint" xml:space="preserve"><value>Empty = one file per page. Or groups, one file each: 1-3, 4-10, 11-</value></data>
+  <data name="Converter_PagesOrderHint" xml:space="preserve"><value>The new page order, e.g. 3, 1, 2, 4-10</value></data>
+  <data name="Converter_PagesDeleteHint" xml:space="preserve"><value>Pages to delete, e.g. 2, 5-7</value></data>
+  <data name="Converter_NeedPages" xml:space="preserve"><value>Enter the pages.</value></data>
+  <data name="Converter_BadPages" xml:space="preserve"><value>The pages are not valid or go past the end of the file. Example: 1-3, 5, 8-</value></data>
+  <data name="Converter_Angle" xml:space="preserve"><value>Rotate</value></data>
+  <data name="Converter_Rotate90" xml:space="preserve"><value>90° clockwise</value></data>
+  <data name="Converter_Rotate180" xml:space="preserve"><value>180°</value></data>
+  <data name="Converter_Rotate270" xml:space="preserve"><value>90° counter-clockwise</value></data>
+  <data name="Converter_WatermarkText" xml:space="preserve"><value>Watermark text</value></data>
+  <data name="Converter_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Converter_Format" xml:space="preserve"><value>New format</value></data>
+  <data name="Converter_Quality" xml:space="preserve"><value>JPG quality</value></data>
+  <data name="Converter_QualityHint" xml:space="preserve"><value>Lower = smaller files. 75–85% usually looks the same.</value></data>
+  <data name="Converter_Dpi" xml:space="preserve"><value>Resolution</value></data>
+  <data name="Converter_DpiScreen" xml:space="preserve"><value>Screen (72 dpi)</value></data>
+  <data name="Converter_DpiNormal" xml:space="preserve"><value>Normal (150 dpi)</value></data>
+  <data name="Converter_DpiPrint" xml:space="preserve"><value>Print (300 dpi)</value></data>
+  <data name="Converter_MaxSize" xml:space="preserve"><value>Longest side</value></data>
+  <data name="Converter_Output" xml:space="preserve"><value>Save results in</value></data>
+  <data name="Converter_OutputNextTo" xml:space="preserve"><value>The folder of the original file</value></data>
+  <data name="Converter_ChooseFolder" xml:space="preserve"><value>Choose folder…</value></data>
+  <data name="Converter_NextToOriginal" xml:space="preserve"><value>Next to the original</value></data>
+  <data name="Converter_Safe" xml:space="preserve"><value>Originals are never changed. Results never overwrite a file: same names become "Name (2)".</value></data>
+  <data name="Converter_Run" xml:space="preserve"><value>Start</value></data>
+  <data name="Converter_Working" xml:space="preserve"><value>Working…</value></data>
+  <data name="Converter_WorkingOn" xml:space="preserve"><value>Working on {0}…</value></data>
+  <data name="Converter_Done" xml:space="preserve"><value>Done — {0} file(s) created.</value></data>
+  <data name="Converter_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Converter_ShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="Converter_Failed" xml:space="preserve"><value>This file could not be converted. Details are in the log.</value></data>
+  <data name="Converter_FileError" xml:space="preserve"><value>A file could not be read or written (open in another program, or no permission).</value></data>
+  <data name="Convert_NoFiles" xml:space="preserve"><value>Add at least one file.</value></data>
+  <data name="Convert_Page" xml:space="preserve"><value>page</value></data>
+  <data name="Convert_SuffixMerge" xml:space="preserve"><value> (merged)</value></data>
+  <data name="Convert_SuffixSplit" xml:space="preserve"><value> (split)</value></data>
+  <data name="Convert_SuffixExtract" xml:space="preserve"><value> (pages)</value></data>
+  <data name="Convert_SuffixDelete" xml:space="preserve"><value> (pages removed)</value></data>
+  <data name="Convert_SuffixReorder" xml:space="preserve"><value> (reordered)</value></data>
+  <data name="Convert_SuffixRotate" xml:space="preserve"><value> (rotated)</value></data>
+  <data name="Convert_SuffixNumbers" xml:space="preserve"><value> (numbered)</value></data>
+  <data name="Convert_SuffixWatermark" xml:space="preserve"><value> (watermarked)</value></data>
+  <data name="Convert_SuffixCompress" xml:space="preserve"><value> (compressed)</value></data>
+  <data name="Convert_SuffixProtect" xml:space="preserve"><value> (protected)</value></data>
+  <data name="Convert_SuffixUnlock" xml:space="preserve"><value> (unlocked)</value></data>
+  <data name="Convert_SuffixImages" xml:space="preserve"><value> (images)</value></data>
+  <data name="Convert_SuffixResize" xml:space="preserve"><value> (resized)</value></data>
+  <data name="Convert_DeleteAll" xml:space="preserve"><value>You cannot delete every page.</value></data>
+  <data name="Convert_NeedText" xml:space="preserve"><value>Enter the watermark text.</value></data>
+  <data name="Convert_NeedPassword" xml:space="preserve"><value>Enter a password.</value></data>
+  <data name="Convert_NeedsPassword" xml:space="preserve"><value>This PDF has a password. Use "Remove PDF password" first.</value></data>
+  <data name="Convert_WrongPassword" xml:space="preserve"><value>Wrong password.</value></data>
+  <data name="Convert_PdfUnreadable" xml:space="preserve"><value>"{0}" could not be opened: damaged or not a PDF.</value></data>
+  <data name="Convert_NoPages" xml:space="preserve"><value>There are no pages to save.</value></data>
+  <data name="Convert_CompressNoGain" xml:space="preserve"><value>This file is already compact and cannot be made smaller (its images are usually compressed already).</value></data>
+  <data name="Convert_CompressResult" xml:space="preserve"><value>{0} → {1} ({2}% smaller)</value></data>
+  <data name="Convert_SizeResult" xml:space="preserve"><value>Size: {0} → {1}</value></data>
+  <data name="Convert_NoTextUseOcr" xml:space="preserve"><value>No text was found in this PDF.</value></data>
+  <data name="Convert_NoImages" xml:space="preserve"><value>No images were found in this PDF.</value></data>
+  <data name="Convert_NeedOffice" xml:space="preserve"><value>Microsoft Office or the free LibreOffice is needed to turn this kind of file into a PDF.</value></data>
+  <data name="Convert_OfficeFailed" xml:space="preserve"><value>Office/LibreOffice could not convert this file.</value></data>
+  <data name="Convert_Timeout" xml:space="preserve"><value>Stopped after 3 minutes without finishing.</value></data>
+  <data name="Convert_NoOcr" xml:space="preserve"><value>Windows on this PC has no text recognition pack. Add one in Settings → Time &amp; language → Language.</value></data>
+  <data name="Convert_OcrNothing" xml:space="preserve"><value>No text was recognized.</value></data>
+  <data name="Convert_OcrNoVietnamese" xml:space="preserve"><value>The Vietnamese recognition pack is not installed, so accents may be wrong. Add Vietnamese in Settings → Time &amp; language → Language.</value></data>
+  <data name="Convert_ImageUnsupported" xml:space="preserve"><value>Windows cannot open the image "{0}". For HEIC/WebP, install "HEIF/WebP Image Extensions" from the Microsoft Store.</value></data>
+  <data name="ToolCategory_Organize" xml:space="preserve"><value>Organize</value></data>
+  <data name="ToolCategory_FromPdf" xml:space="preserve"><value>Convert from PDF</value></data>
+  <data name="ToolCategory_ToPdf" xml:space="preserve"><value>Convert to PDF</value></data>
+  <data name="ToolCategory_Edit" xml:space="preserve"><value>Edit &amp; optimize</value></data>
+  <data name="ToolCategory_Security" xml:space="preserve"><value>Security</value></data>
+  <data name="ToolCategory_Image" xml:space="preserve"><value>Images</value></data>
+  <data name="Tool_merge" xml:space="preserve"><value>Merge PDF</value></data>
+  <data name="ToolDesc_merge" xml:space="preserve"><value>Combine several PDFs into one, in the order you choose.</value></data>
+  <data name="Tool_split" xml:space="preserve"><value>Split PDF</value></data>
+  <data name="ToolDesc_split" xml:space="preserve"><value>One file per page, or one file per group of pages.</value></data>
+  <data name="Tool_extract" xml:space="preserve"><value>Extract pages</value></data>
+  <data name="ToolDesc_extract" xml:space="preserve"><value>Copy the pages you need into a new PDF.</value></data>
+  <data name="Tool_delete" xml:space="preserve"><value>Delete pages</value></data>
+  <data name="ToolDesc_delete" xml:space="preserve"><value>Make a new PDF without the chosen pages.</value></data>
+  <data name="Tool_reorder" xml:space="preserve"><value>Reorder pages</value></data>
+  <data name="ToolDesc_reorder" xml:space="preserve"><value>Put the pages in a new order, e.g. 3, 1, 2.</value></data>
+  <data name="Tool_rotate" xml:space="preserve"><value>Rotate PDF</value></data>
+  <data name="ToolDesc_rotate" xml:space="preserve"><value>Rotate all or some pages by 90° or 180°.</value></data>
+  <data name="Tool_pdf2word" xml:space="preserve"><value>PDF to Word</value></data>
+  <data name="ToolDesc_pdf2word" xml:space="preserve"><value>Turn a PDF into an editable Word file (.docx). With Microsoft Word the layout is kept; without it the paragraphs are rebuilt with the original fonts and sizes (scanned pages are read by OCR).</value></data>
+  <data name="Tool_pdf2jpg" xml:space="preserve"><value>PDF to JPG</value></data>
+  <data name="ToolDesc_pdf2jpg" xml:space="preserve"><value>Each PDF page becomes a JPG image.</value></data>
+  <data name="Tool_pdf2png" xml:space="preserve"><value>PDF to PNG</value></data>
+  <data name="ToolDesc_pdf2png" xml:space="preserve"><value>Each PDF page becomes a sharp PNG image.</value></data>
+  <data name="Tool_pdf2txt" xml:space="preserve"><value>PDF to text</value></data>
+  <data name="ToolDesc_pdf2txt" xml:space="preserve"><value>Get all the text of a PDF into a .txt file; scanned pages are read by OCR.</value></data>
+  <data name="Tool_pdfimages" xml:space="preserve"><value>Extract images</value></data>
+  <data name="ToolDesc_pdfimages" xml:space="preserve"><value>Save the images inside a PDF to a folder.</value></data>
+  <data name="Tool_ocr" xml:space="preserve"><value>Picture / scan to TXT</value></data>
+  <data name="ToolDesc_ocr" xml:space="preserve"><value>Read the text of a photo or a scanned PDF into a .txt file you can copy and edit (uses the recognizer built into Windows).</value></data>
+  <data name="Tool_img2pdf" xml:space="preserve"><value>Images to PDF</value></data>
+  <data name="ToolDesc_img2pdf" xml:space="preserve"><value>Combine JPG, PNG, HEIC, WebP… images into one PDF.</value></data>
+  <data name="Tool_word2pdf" xml:space="preserve"><value>Word to PDF</value></data>
+  <data name="ToolDesc_word2pdf" xml:space="preserve"><value>Turn Word documents into PDF (needs Microsoft Office or LibreOffice).</value></data>
+  <data name="Tool_excel2pdf" xml:space="preserve"><value>Excel to PDF</value></data>
+  <data name="ToolDesc_excel2pdf" xml:space="preserve"><value>Turn Excel workbooks into PDF (needs Microsoft Office or LibreOffice).</value></data>
+  <data name="Tool_ppt2pdf" xml:space="preserve"><value>PowerPoint to PDF</value></data>
+  <data name="ToolDesc_ppt2pdf" xml:space="preserve"><value>Turn presentations into PDF (needs Microsoft Office or LibreOffice).</value></data>
+  <data name="Tool_txt2pdf" xml:space="preserve"><value>Text to PDF</value></data>
+  <data name="ToolDesc_txt2pdf" xml:space="preserve"><value>Turn .txt files into A4 PDFs, Vietnamese included.</value></data>
+  <data name="Tool_pagenum" xml:space="preserve"><value>Page numbers</value></data>
+  <data name="ToolDesc_pagenum" xml:space="preserve"><value>Add "1 / 10" at the bottom of every page.</value></data>
+  <data name="Tool_watermark" xml:space="preserve"><value>Watermark</value></data>
+  <data name="ToolDesc_watermark" xml:space="preserve"><value>Print faint diagonal text such as "DRAFT" on every page.</value></data>
+  <data name="Tool_compress" xml:space="preserve"><value>Compress PDF</value></data>
+  <data name="ToolDesc_compress" xml:space="preserve"><value>Make a PDF smaller (works best on files that are not compressed yet).</value></data>
+  <data name="Tool_protect" xml:space="preserve"><value>Protect PDF</value></data>
+  <data name="ToolDesc_protect" xml:space="preserve"><value>Add a password needed to open the PDF.</value></data>
+  <data name="Tool_unlock" xml:space="preserve"><value>Remove PDF password</value></data>
+  <data name="ToolDesc_unlock" xml:space="preserve"><value>Make a copy without a password (you need the current password).</value></data>
+  <data name="Tool_imgconvert" xml:space="preserve"><value>Convert images</value></data>
+  <data name="ToolDesc_imgconvert" xml:space="preserve"><value>Convert between JPG, PNG, BMP, TIFF and GIF; also opens HEIC and WebP.</value></data>
+  <data name="Tool_imgresize" xml:space="preserve"><value>Resize images</value></data>
+  <data name="ToolDesc_imgresize" xml:space="preserve"><value>Shrink images to a longest side, keeping the proportions.</value></data>
+  <data name="Tool_imgcompress" xml:space="preserve"><value>Compress images</value></data>
+  <data name="ToolDesc_imgcompress" xml:space="preserve"><value>Save as a lighter JPG at the quality you choose.</value></data>
+  <data name="ToolCategory_Recognize" xml:space="preserve"><value>Picture → editable text</value></data>
+  <data name="Tool_ocr2word" xml:space="preserve"><value>Picture / scan to Word</value></data>
+  <data name="ToolDesc_ocr2word" xml:space="preserve"><value>Read the text of a photo, a scan or a scanned PDF into an editable Word file: paragraphs, alignment, sizes and bold are kept. The font follows the original; Times New Roman when it cannot be told.</value></data>
+  <data name="Tool_ocr2excel" xml:space="preserve"><value>Picture / scan to Excel</value></data>
+  <data name="ToolDesc_ocr2excel" xml:space="preserve"><value>Read a table from a picture or a PDF into an Excel workbook: one row per line, columns lined up, numbers stored as numbers you can calculate with.</value></data>
+  <data name="Convert_ReadingPage" xml:space="preserve"><value>page {0}/{1}</value></data>
+  <data name="Convert_Part" xml:space="preserve"><value>part</value></data>
+  <data name="Convert_FontUsed" xml:space="preserve"><value>Font: {0} (as in the original).</value></data>
+  <data name="Convert_FontFallback" xml:space="preserve"><value>The original's font could not be told, so Times New Roman was used.</value></data>
+  <data name="Convert_SheetName" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="PageEditor_Hint_extract" xml:space="preserve"><value>Click the pages to take out (or type page numbers on the right).</value></data>
+  <data name="PageEditor_Hint_delete" xml:space="preserve"><value>Click the pages to delete (or type page numbers on the right).</value></data>
+  <data name="PageEditor_Hint_merge" xml:space="preserve"><value>Drag or use the arrows to change the page order; turn or remove single pages.</value></data>
+  <data name="PageEditor_Hint_reorder" xml:space="preserve"><value>Drag pages or use the arrows to put them in a new order.</value></data>
+  <data name="PageEditor_Hint_img2pdf" xml:space="preserve"><value>Each image is one page. Drag to change the order, turn images that are sideways, remove the ones you do not need.</value></data>
+  <data name="PageEditor_Hint_rotate" xml:space="preserve"><value>Use the turn buttons under each page, or click several pages and use "Turn selected".</value></data>
+  <data name="PageEditor_Hint_split" xml:space="preserve"><value>Click a page (or the scissors) to cut after it. No cut = one file per page.</value></data>
+  <data name="PageEditor_Hint_Images" xml:space="preserve"><value>Click the pages to turn into images. None selected = all pages.</value></data>
+  <data name="PageEditor_TooMany" xml:space="preserve"><value>The file has more than {0} pages, so pages are not shown one by one. Type page numbers instead.</value></data>
+  <data name="PageEditor_NeedSelection" xml:space="preserve"><value>Select at least one page.</value></data>
+  <data name="PageEditor_NeedDelete" xml:space="preserve"><value>Click the pages to delete.</value></data>
+  <data name="PageEditor_NeedRotation" xml:space="preserve"><value>No page has been turned yet.</value></data>
+  <data name="PageEditor_StillLoading" xml:space="preserve"><value>Still loading the pages, one moment.</value></data>
+  <data name="PageEditor_Selected" xml:space="preserve"><value>{0} of {1} pages selected</value></data>
+  <data name="PageEditor_Deleted" xml:space="preserve"><value>{0} of {1} pages will be deleted</value></data>
+  <data name="PageEditor_Turned" xml:space="preserve"><value>{0} of {1} pages turned</value></data>
+  <data name="PageEditor_Files" xml:space="preserve"><value>{0} files will be made</value></data>
+  <data name="PageEditor_Total" xml:space="preserve"><value>{0} pages</value></data>
+  <data name="PageEditor_TurnLeft" xml:space="preserve"><value>Turn left</value></data>
+  <data name="PageEditor_TurnRight" xml:space="preserve"><value>Turn right</value></data>
+  <data name="PageEditor_MoveLeft" xml:space="preserve"><value>Move earlier</value></data>
+  <data name="PageEditor_MoveRight" xml:space="preserve"><value>Move later</value></data>
+  <data name="PageEditor_Remove" xml:space="preserve"><value>Remove this page</value></data>
+  <data name="PageEditor_Cut" xml:space="preserve"><value>Cut after this page</value></data>
+  <data name="PageEditor_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="PageEditor_SelectNone" xml:space="preserve"><value>Clear</value></data>
+  <data name="PageEditor_TurnSelected" xml:space="preserve"><value>Turn selected</value></data>
+  <data name="PageEditor_Reset" xml:space="preserve"><value>Start over</value></data>
+  <data name="PageEditor_Loading" xml:space="preserve"><value>Loading pages…</value></data>
+  <data name="Preview_Button" xml:space="preserve"><value>Preview</value></data>
+  <data name="Preview_Title" xml:space="preserve"><value>Preview</value></data>
+  <data name="Preview_OutputHint" xml:space="preserve"><value>Preview: does a trial run and shows the result; nothing is saved until you press Save.</value></data>
+  <data name="Preview_RecognizedHint" xml:space="preserve"><value>Preview: reads the text and lets you fix mistakes and change the font before saving.</value></data>
+  <data name="Preview_Working" xml:space="preserve"><value>Preparing the preview…</value></data>
+  <data name="Preview_NotSaved" xml:space="preserve"><value>Not saved yet — press Save to keep this result, or Discard to change the settings.</value></data>
+  <data name="Preview_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Preview_Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="Preview_Open" xml:space="preserve"><value>Open in another app</value></data>
+  <data name="Preview_Font" xml:space="preserve"><value>Font</value></data>
+  <data name="Preview_FontOriginal" xml:space="preserve"><value>As in the original ({0})</value></data>
+  <data name="Preview_FontFallback" xml:space="preserve"><value>Font not recognized — using {0}</value></data>
+  <data name="Preview_EditHint" xml:space="preserve"><value>Click the text to correct it before saving.</value></data>
+  <data name="Preview_EditTableHint" xml:space="preserve"><value>Double-click a cell to correct it before saving.</value></data>
+  <data name="Preview_Sheet" xml:space="preserve"><value>Page</value></data>
+  <data name="Preview_PdfInfo" xml:space="preserve"><value>{0} pages · {1}</value></data>
+  <data name="Preview_FirstPages" xml:space="preserve"><value>first {0} pages shown</value></data>
+  <data name="Preview_ImageInfo" xml:space="preserve"><value>{0} × {1} px · {2}</value></data>
+  <data name="Preview_CannotShow" xml:space="preserve"><value>This file cannot be previewed, but it can still be saved.</value></data>
+  <data name="Preview_NoPreviewFile" xml:space="preserve"><value>This kind of file cannot be shown here. Use "Open in another app" to look at the trial copy.</value></data>
 </root>

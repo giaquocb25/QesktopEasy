@@ -238,6 +238,11 @@ internal static class Setup
         }
 
         store.Save(config);
+        if (config.Settings.QuickAccessPinnedPath is { } pinned && !env.IsSandbox)
+        {
+            QuickAccess.Unpin(pinned);
+        }
+
         if (moveItemsBack && failed == 0)
         {
             foreach (var box in config.Boxes)

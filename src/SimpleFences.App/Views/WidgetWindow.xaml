@@ -89,15 +89,234 @@
             </DockPanel>
         </DataTemplate>
 
-        <!-- Sticky note -->
+        <!-- One day of the month grid: solar number, lunar number below, mark colour, holiday colour -->
+        <Style x:Key="DayButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="ToolTipService.InitialShowDelay" Value="350" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Back" CornerRadius="6" Background="#01000000" Margin="1" BorderThickness="1.5" BorderBrush="Transparent" ClipToBounds="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background"
+                                        Value="{Binding DataContext.HoverBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Back" Property="Background"
+                                        Value="{Binding DataContext.HoverBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                <Setter TargetName="Back" Property="BorderBrush"
+                                        Value="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsMarked}" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{Binding MarkBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                <Setter TargetName="Back" Property="BorderBrush"
+                                        Value="{Binding DataContext.AccentBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate DataType="{x:Type vm:MonthCalendarViewModel}">
+            <DockPanel>
+                <!-- Month header -->
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,26,4">
+                    <Button DockPanel.Dock="Left" Style="{StaticResource WidgetButton}" Command="{Binding PreviousCommand}" Padding="6,4"
+                            ToolTip="{l:Tr Calendar_Previous}" AutomationProperties.Name="{l:Tr Calendar_Previous}">
+                        <TextBlock Text="&#xE76B;" FontFamily="{StaticResource SF.IconFont}" FontSize="11" />
+                    </Button>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource WidgetButton}" Command="{Binding TodayCommand}" Padding="7,3"
+                            Content="{l:Tr Calendar_Today}" FontSize="11.5" />
+                    <Button DockPanel.Dock="Right" Style="{StaticResource WidgetButton}" Command="{Binding NextCommand}" Padding="6,4"
+                            ToolTip="{l:Tr Calendar_Next}" AutomationProperties.Name="{l:Tr Calendar_Next}">
+                        <TextBlock Text="&#xE76C;" FontFamily="{StaticResource SF.IconFont}" FontSize="11" />
+                    </Button>
+                    <StackPanel VerticalAlignment="Center" Margin="4,0">
+                        <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                   Foreground="{Binding DataContext.TextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="10.5" TextTrimming="CharacterEllipsis"
+                                   Foreground="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Weekday names (Monday first) -->
+                <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding WeekDays}" Focusable="False" Margin="0,2,0,2">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="7" Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" FontSize="10.5" HorizontalAlignment="Center" FontWeight="SemiBold"
+                                       Foreground="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Selected day -->
+                <Border DockPanel.Dock="Bottom" Margin="0,6,0,0" Padding="2,6,2,0" BorderThickness="0,1,0,0"
+                        BorderBrush="{Binding DataContext.HoverBrush, RelativeSource={RelativeSource AncestorType=Window}}"
+                        Visibility="{Binding ShowDetails, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SelectedTitle}" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{Binding DataContext.TextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <TextBlock Text="{Binding SelectedLunar}" FontSize="11.5" TextWrapping="Wrap"
+                                   Foreground="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <TextBlock Text="{Binding SelectedDetails}" FontSize="11.5" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                   Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}"
+                                   Foreground="{Binding DataContext.WarningBrush, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="MaxHeight" Value="64" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ShowNamesInCells}" Value="True">
+                                            <Setter Property="MaxHeight" Value="96" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- 6 × 7 days; large cells also show the day's holidays in full -->
+                <ItemsControl ItemsSource="{Binding Days}" Focusable="False" SizeChanged="CalendarDays_SizeChanged">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="7" Rows="6" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:CalendarDayViewModel}">
+                            <Button x:Name="Cell" Style="{StaticResource DayButton}" ToolTip="{Binding ToolTip}"
+                                    Command="{Binding DataContext.SelectCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}">
+                                <StackPanel>
+                                    <TextBlock x:Name="Solar" Text="{Binding SolarText}" FontSize="13.5" HorizontalAlignment="Center"
+                                               Foreground="{Binding DataContext.TextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <TextBlock x:Name="Lunar" Text="{Binding LunarText}" FontSize="9" HorizontalAlignment="Center" Margin="0,-2,0,0"
+                                               Visibility="{Binding ShowLunar, Converter={StaticResource BoolToVis}}"
+                                               Foreground="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <Ellipse x:Name="Dot" Width="4" Height="4" Margin="0,1,0,0" Visibility="Collapsed"
+                                             Fill="{Binding DataContext.AccentBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <TextBlock x:Name="Names" Text="{Binding HolidayText}" FontSize="9.5" TextWrapping="Wrap" TextAlignment="Center"
+                                               Margin="3,1,3,0" Visibility="Collapsed" LineStackingStrategy="BlockLineHeight" LineHeight="11.5"
+                                               Foreground="{Binding DataContext.SubtleTextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <TextBlock x:Name="Notes" Text="{Binding MarkText}" FontSize="9.5" TextWrapping="Wrap" TextAlignment="Center"
+                                               Margin="3,1,3,0" Visibility="Collapsed" LineStackingStrategy="BlockLineHeight" LineHeight="11.5" TextTrimming="CharacterEllipsis"
+                                               Foreground="{Binding DataContext.TextBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                </StackPanel>
+                            </Button>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSunday}" Value="True">
+                                    <Setter TargetName="Solar" Property="Foreground"
+                                            Value="{Binding DataContext.WarningBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding HasHoliday}" Value="True">
+                                    <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsMajorHoliday}" Value="True">
+                                    <Setter TargetName="Solar" Property="Foreground"
+                                            Value="{Binding DataContext.WarningBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <Setter TargetName="Solar" Property="FontWeight" Value="Bold" />
+                                    <Setter TargetName="Dot" Property="Fill"
+                                            Value="{Binding DataContext.WarningBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsLunarFirst}" Value="True">
+                                    <Setter TargetName="Lunar" Property="FontWeight" Value="Bold" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding DataContext.ShowNamesInCells, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                    <Setter TargetName="Cell" Property="VerticalContentAlignment" Value="Top" />
+                                    <Setter TargetName="Cell" Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter TargetName="Solar" Property="FontSize" Value="15" />
+                                    <Setter TargetName="Solar" Property="Margin" Value="0,2,0,0" />
+                                </DataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding DataContext.ShowNamesInCells, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True" />
+                                        <Condition Binding="{Binding HasHolidayText}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="Names" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="Dot" Property="Visibility" Value="Collapsed" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding DataContext.ShowNamesInCells, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True" />
+                                        <Condition Binding="{Binding HasMarkText}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="Notes" Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                                <DataTrigger Binding="{Binding IsMajorHoliday}" Value="True">
+                                    <Setter TargetName="Names" Property="Foreground"
+                                            Value="{Binding DataContext.WarningBrush, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                    <Setter TargetName="Names" Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsMarked}" Value="True">
+                                    <Setter TargetName="Solar" Property="Foreground" Value="White" />
+                                    <Setter TargetName="Lunar" Property="Foreground" Value="#E6FFFFFF" />
+                                    <Setter TargetName="Solar" Property="FontWeight" Value="Bold" />
+                                    <Setter TargetName="Names" Property="Foreground" Value="White" />
+                                    <Setter TargetName="Notes" Property="Foreground" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                    <Setter TargetName="Solar" Property="FontWeight" Value="Bold" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding InMonth}" Value="False">
+                                    <Setter TargetName="Cell" Property="Opacity" Value="0.35" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+        </DataTemplate>
+
+        <!-- Calendar widget -->
+        <DataTemplate DataType="{x:Type vm:CalendarWidgetViewModel}">
+            <ContentControl Content="{Binding Calendar}" Focusable="False" />
+        </DataTemplate>
+
+        <!-- File converter launcher: one click opens the tools, files dropped here open them with those files -->
+        <DataTemplate DataType="{x:Type vm:ConverterWidgetViewModel}">
+            <Border Background="#01000000" Cursor="Hand" ToolTip="{l:Tr Converter_WidgetTip}" AutomationProperties.Name="{l:Tr Converter_Title}">
+                <Viewbox Stretch="Uniform" StretchDirection="Both" Margin="0,0,18,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8AB;" FontFamily="{StaticResource SF.IconFont}" FontSize="30" VerticalAlignment="Center"
+                                   Foreground="{Binding AccentBrush}" />
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{l:Tr Converter_Title}" FontSize="15" FontWeight="SemiBold" Foreground="{Binding TextBrush}" />
+                            <TextBlock Text="{l:Tr Converter_WidgetHint}" FontSize="11" Foreground="{Binding SubtleTextBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Viewbox>
+            </Border>
+        </DataTemplate>
+
+        <!-- Sticky note (optionally with a small calendar above the text) -->
         <DataTemplate DataType="{x:Type vm:NoteWidgetViewModel}">
-            <Grid>
-                <TextBlock Text="{Binding Placeholder}" FontSize="15" Foreground="{Binding SubtleTextBrush}" IsHitTestVisible="False"
-                           TextWrapping="Wrap" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
-                <TextBox x:Name="Editor" Style="{StaticResource WidgetTextBox}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
-                         FontSize="15" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                         AutomationProperties.Name="{Binding Placeholder}" />
-            </Grid>
+            <DockPanel>
+                <Viewbox DockPanel.Dock="Top" Stretch="Uniform" StretchDirection="Both" MaxHeight="250" Margin="0,0,0,6"
+                         Visibility="{Binding ShowCalendar, Converter={StaticResource BoolToVis}}">
+                    <ContentControl Content="{Binding Calendar}" Width="260" Height="250" Focusable="False" />
+                </Viewbox>
+                <Grid>
+                    <TextBlock Text="{Binding Placeholder}" FontSize="15" Foreground="{Binding SubtleTextBrush}" IsHitTestVisible="False"
+                               TextWrapping="Wrap" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+                    <TextBox x:Name="Editor" Style="{StaticResource WidgetTextBox}" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="15" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             AutomationProperties.Name="{Binding Placeholder}" />
+                </Grid>
+            </DockPanel>
         </DataTemplate>
 
         <!-- Reminders -->

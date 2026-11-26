@@ -41,6 +41,18 @@
                             <TextBlock Text="{l:Tr Widget_Reminders}" />
                         </StackPanel>
                     </Button>
+                    <Button Style="{StaticResource SF.Button}" Margin="0,0,8,8" Command="{Binding AddWidgetCommand}" CommandParameter="Calendar">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE787;" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:Tr Widget_Calendar}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SF.Button}" Margin="0,0,8,8" Command="{Binding AddWidgetCommand}" CommandParameter="Converter">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE8AB;" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:Tr Widget_Converter}" />
+                        </StackPanel>
+                    </Button>
                 </WrapPanel>
                 <TextBlock Style="{StaticResource SF.RowDescription}" Text="{Binding WidgetCountText}" />
             </StackPanel>
@@ -65,7 +77,26 @@
             </DockPanel>
         </Border>
 
+        <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Widget_Calendar}" />
+        <s:SettingCard Title="{l:Tr Widgets_CalendarFaith}" Description="{Binding CalendarFaithDescription}">
+            <ComboBox MinWidth="200" ItemsSource="{Binding FaithOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding CalendarFaith}" />
+        </s:SettingCard>
+        <s:SettingCard Title="{l:Tr Calendar_Announcements}" Description="{l:Tr Widgets_AnnouncementsDesc}">
+            <CheckBox Style="{StaticResource SF.ToggleSwitch}" IsChecked="{Binding CalendarAnnouncements}" />
+        </s:SettingCard>
+        <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4">
+            <DockPanel>
+                <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE946;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />
+                <TextBlock Text="{l:Tr Widgets_CalendarInfo}" TextWrapping="Wrap" FontSize="13" />
+            </DockPanel>
+        </Border>
+
         <TextBlock Style="{StaticResource SF.SectionTitle}" Text="{l:Tr Widget_Reminders}" />
+        <s:SettingCard Title="{l:Tr Widgets_ReminderLead}" Description="{l:Tr Widgets_ReminderLeadDesc}">
+            <ComboBox MinWidth="200" ItemsSource="{Binding LeadOptions}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding DefaultReminderLeadMinutes}" />
+        </s:SettingCard>
         <Border Style="{StaticResource SF.InfoBar}" Margin="0,0,0,4">
             <DockPanel>
                 <TextBlock Style="{StaticResource SF.Glyph}" Text="&#xE946;" Foreground="{DynamicResource SF.Accent}" Margin="0,0,12,0" VerticalAlignment="Top" />

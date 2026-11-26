@@ -250,6 +250,7 @@ public sealed class BackupService
         to.HidePublicItems = from.HidePublicItems;
         to.ConfirmBulkThreshold = from.ConfirmBulkThreshold;
         to.DesktopContextMenu = from.DesktopContextMenu;
+        to.ShowBoxesInFileDialogs = from.ShowBoxesInFileDialogs;
         to.BoxesVisible = from.BoxesVisible;
         to.SnapToGrid = from.SnapToGrid;
         to.GridSize = from.GridSize;
@@ -266,6 +267,10 @@ public sealed class BackupService
         to.WeatherPlace = from.WeatherPlace;
         to.TemperatureUnit = from.TemperatureUnit;
         to.LauncherHotkey = from.LauncherHotkey.Clone();
+        to.ConverterHotkey = from.ConverterHotkey.Clone();
+        to.CalendarFaith = from.CalendarFaith;
+        to.CalendarAnnouncements = from.CalendarAnnouncements;
+        to.DefaultReminderLeadMinutes = from.DefaultReminderLeadMinutes;
         to.FocusHotkey = from.FocusHotkey.Clone();
         to.SmartSuggestions = from.SmartSuggestions;
         to.LaptopMode = from.LaptopMode;

@@ -287,6 +287,7 @@ public sealed class SpaceShortcutTests
         Assert.Equal(string.Empty, ShortcutActions.Get(settings, ShortcutActions.Focus).Key); // off until chosen
         Assert.Equal(string.Empty, ShortcutActions.Get(settings, ShortcutActions.Screenshot).Key);
         Assert.Equal(string.Empty, ShortcutActions.Get(settings, ShortcutActions.ScreenRecord).Key);
-        Assert.Equal(6, ShortcutActions.All.Count); // + screenshot and screen recording (Phase 5)
+        Assert.Equal("Ctrl+Alt+C", ShortcutActions.Get(settings, ShortcutActions.Converter).ToString());
+        Assert.Equal(7, ShortcutActions.All.Count); // + screenshot and screen recording (Phase 5), converter
     }
 }

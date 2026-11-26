@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json;
 using System.Windows.Threading;
+using SimpleFences.Core.Calendar;
 using SimpleFences.Core.Diagnostics;
 using SimpleFences.Core.Widgets;
 using SimpleFences.Storage;
@@ -15,14 +16,17 @@ public sealed class WidgetDataService : IDisposable
 {
     private readonly DocumentStore<NotesDocument> _notesStore;
     private readonly DocumentStore<RemindersDocument> _remindersStore;
+    private readonly DocumentStore<CalendarDocument> _calendarStore;
     private readonly DispatcherTimer _saveTimer;
     private bool _notesDirty;
     private bool _remindersDirty;
+    private bool _calendarDirty;
 
     public WidgetDataService(AppPaths paths, Dispatcher dispatcher)
     {
         _notesStore = WidgetDataFiles.Notes(paths);
         _remindersStore = WidgetDataFiles.Reminders(paths);
+        _calendarStore = WidgetDataFiles.Calendar(paths);
 
         var notes = _notesStore.Load();
         Notes = notes.Value;
@@ -30,7 +34,10 @@ public sealed class WidgetDataService : IDisposable
         var reminders = _remindersStore.Load();
         Reminders = reminders.Value;
         LogFixes("reminders", Reminders.Normalize());
-        Recovered = notes.Recovered || reminders.Recovered;
+        var calendar = _calendarStore.Load();
+        Calendar = calendar.Value;
+        LogFixes("calendar", Calendar.Normalize());
+        Recovered = notes.Recovered || reminders.Recovered || calendar.Recovered;
         if (Recovered)
         {
             Log.Warn("A notes/reminders file could not be read; it was set aside and the backup was used.");
@@ -43,6 +50,23 @@ public sealed class WidgetDataService : IDisposable
     public NotesDocument Notes { get; private set; }
 
     public RemindersDocument Reminders { get; private set; }
+
+    /// <summary>Days marked on the calendar.</summary>
+    public CalendarDocument Calendar { get; private set; }
+
+    /// <summary>Calendar marks were added, changed or replaced.</summary>
+    public event Action? CalendarChanged;
+
+    /// <summary>Call after changing <see cref="Calendar"/>.</summary>
+    public void CalendarEdited(bool notify = true)
+    {
+        _calendarDirty = true;
+        ScheduleSave();
+        if (notify)
+        {
+            CalendarChanged?.Invoke();
+        }
+    }
 
     /// <summary>A file was damaged at startup and its backup was used (the user is told once).</summary>
     public bool Recovered { get; }
@@ -102,6 +126,11 @@ public sealed class WidgetDataService : IDisposable
         {
             _remindersDirty = !TrySave(() => _remindersStore.Save(Reminders), "reminders");
         }
+
+        if (_calendarDirty)
+        {
+            _calendarDirty = !TrySave(() => _calendarStore.Save(Calendar), "calendar");
+        }
     }
 
     /// <summary>Parts of a backup package.</summary>
@@ -109,6 +138,7 @@ public sealed class WidgetDataService : IDisposable
     {
         [WidgetDataFiles.NotesEntry] = _notesStore.Serialize(Notes),
         [WidgetDataFiles.RemindersEntry] = _remindersStore.Serialize(Reminders),
+        [WidgetDataFiles.CalendarEntry] = _calendarStore.Serialize(Calendar),
     };
 
     /// <summary>Replaces notes/reminders with the ones from a backup (the current files stay as .bak).</summary>
@@ -136,6 +166,16 @@ public sealed class WidgetDataService : IDisposable
                 _remindersDirty = true;
                 replaced++;
                 RemindersChanged?.Invoke();
+            }
+
+            if (parts.TryGetValue(WidgetDataFiles.CalendarEntry, out string? calendar))
+            {
+                var document = _calendarStore.Deserialize(calendar);
+                document.Normalize();
+                Calendar = document;
+                _calendarDirty = true;
+                replaced++;
+                CalendarChanged?.Invoke();
             }
         }
         catch (JsonException ex)

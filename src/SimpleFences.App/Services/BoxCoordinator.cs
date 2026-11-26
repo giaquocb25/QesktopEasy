@@ -160,6 +160,7 @@ public sealed class BoxCoordinator : IBoxActions, IStyleEditorHost, IDisposable
         try
         {
             entry.Folder = _s.Storage.EnsureBoxFolder(model);
+            _s.Storage.WriteFolderLabel(model); // the box name in Explorer and Open/Save dialogs
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -866,6 +867,11 @@ public sealed class BoxCoordinator : IBoxActions, IStyleEditorHost, IDisposable
 
         entry.Model.Name = newName;
         box.Name = newName;
+        if (_s.Storage.WriteFolderLabel(entry.Model))
+        {
+            SystemInfo.NotifyItemChanged(entry.Folder);
+        }
+
         _s.Saver.Request();
     }
 

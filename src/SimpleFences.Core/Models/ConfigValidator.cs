@@ -263,6 +263,12 @@ public static class ConfigValidator
         s.SnapDistance = Clamp(s.SnapDistance, 0, 48, nameof(s.SnapDistance));
         s.ConfirmBulkThreshold = Clamp(s.ConfirmBulkThreshold, 1, 1000, nameof(s.ConfirmBulkThreshold));
         s.MaxAutoSnapshots = Clamp(s.MaxAutoSnapshots, 1, 100, nameof(s.MaxAutoSnapshots));
+        s.DefaultReminderLeadMinutes = Clamp(s.DefaultReminderLeadMinutes, 0, Widgets.ReminderModel.MaxLeadMinutes, nameof(s.DefaultReminderLeadMinutes));
+        if (!Enum.IsDefined(s.CalendarFaith))
+        {
+            s.CalendarFaith = Calendar.Faith.General;
+            fixes.Add("calendar faith reset");
+        }
 
         if (!Enum.IsDefined(s.Theme))
         {

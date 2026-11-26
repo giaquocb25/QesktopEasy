@@ -85,6 +85,29 @@ public sealed class ReminderScheduleTests
     }
 
     [Fact]
+    public void Monthly_GoesBackToItsDayAfterAShortMonth()
+    {
+        var reminder = new ReminderModel { DueAt = Local(2027, 1, 31, 7, 0), Repeat = ReminderRepeat.Monthly, MonthDay = 31 };
+        reminder.DueAt = ReminderSchedule.NextDue(reminder);
+        Assert.Equal(Local(2027, 2, 28, 7, 0), reminder.DueAt);
+        reminder.DueAt = ReminderSchedule.NextDue(reminder);
+        Assert.Equal(Local(2027, 3, 31, 7, 0), reminder.DueAt);
+    }
+
+    [Fact]
+    public void RepeatsFollowTheAppointmentNotTheEarlyReminder()
+    {
+        // Weekdays at 9:00, reminded a day before: the Friday appointment is reminded on Thursday, the next one (Monday)
+        // on Sunday — not on Friday for a Saturday appointment.
+        var reminder = new ReminderModel { DueAt = Local(2026, 10, 15, 9, 0), Repeat = ReminderRepeat.Weekdays, LeadMinutes = 1440 };
+        Assert.Equal(DayOfWeek.Friday, reminder.EventAt.DayOfWeek);
+        var check = ReminderSchedule.Process([reminder], Local(2026, 10, 15, 9, 0));
+        Assert.Single(check.Fired);
+        Assert.Equal(Local(2026, 10, 18, 9, 0), reminder.DueAt); // Sunday
+        Assert.Equal(DayOfWeek.Monday, reminder.EventAt.DayOfWeek);
+    }
+
+    [Fact]
     public void NextWake_IsTheEarliestActiveReminder()
     {
         var done = At(Now.AddMinutes(1));

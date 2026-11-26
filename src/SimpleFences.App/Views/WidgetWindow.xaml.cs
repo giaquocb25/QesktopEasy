@@ -22,6 +22,9 @@ public interface IWidgetWindowHost
     void WidgetResized(WidgetViewModel widget, PixelRect rect);
 
     void ShowWidgetMenu(WidgetViewModel widget, POINT screenPoint);
+
+    /// <summary>Right-click on a day of a calendar (mark, note, reminder).</summary>
+    void ShowDayMenu(WidgetViewModel widget, CalendarDayViewModel day, POINT screenPoint);
 }
 
 /// <summary>
@@ -67,6 +70,25 @@ public partial class WidgetWindow : Window
         PreviewMouseLeftButtonDown += OnPreviewMouseLeftButtonDown;
         PreviewKeyDown += OnPreviewKeyDown;
         Deactivated += (_, _) => EndTyping();
+        if (vm is ConverterWidgetViewModel converter)
+        {
+            AllowDrop = true;
+            DragOver += (_, e) =>
+            {
+                e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
+                e.Handled = true;
+            };
+            Drop += (_, e) =>
+            {
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
+                {
+                    e.Effects = DragDropEffects.Copy; // the files are only read: never moved
+                    Dispatcher.BeginInvoke(() => converter.Drop(files));
+                }
+
+                e.Handled = true;
+            };
+        }
     }
 
     private enum PointerMode
@@ -185,6 +207,12 @@ public partial class WidgetWindow : Window
         }
 
         e.Handled = true;
+        if (FindAncestor<Button>(e.OriginalSource) is { DataContext: CalendarDayViewModel day })
+        {
+            _host.ShowDayMenu(_vm, day, DesktopLayer.GetCursorPosition());
+            return;
+        }
+
         _host.ShowWidgetMenu(_vm, DesktopLayer.GetCursorPosition());
     }
 
@@ -259,6 +287,11 @@ public partial class WidgetWindow : Window
 
         if (!_moved)
         {
+            if (mode == PointerMode.PendingMove && _vm is ConverterWidgetViewModel converter)
+            {
+                converter.OpenCommand.Execute(null); // a click (not a drag) opens the converter
+            }
+
             return;
         }
 
@@ -293,6 +326,15 @@ public partial class WidgetWindow : Window
         }
 
         return IntPtr.Zero;
+    }
+
+    /// <summary>The month grid tells its calendar how big a day cell is (large cells write holiday names in full).</summary>
+    private void CalendarDays_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: MonthCalendarViewModel calendar } grid)
+        {
+            calendar.SetCellSize(grid.ActualWidth / 7, grid.ActualHeight / 6);
+        }
     }
 
     private static T? FindAncestor<T>(object? source)

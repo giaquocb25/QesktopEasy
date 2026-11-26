@@ -13,6 +13,8 @@
             <ComboBox x:Name="HourBox" DockPanel.Dock="Right" Width="72" Margin="10,0,0,0" AutomationProperties.Name="Hour" />
             <DatePicker x:Name="DateBox" SelectedDateFormat="Short" AutomationProperties.Name="{l:Tr Reminder_EditorWhen}" />
         </DockPanel>
+        <TextBlock Text="{l:Tr Reminder_EditorLead}" FontSize="13" Margin="0,14,0,4" />
+        <ComboBox x:Name="LeadBox" DisplayMemberPath="Label" SelectedValuePath="Value" AutomationProperties.Name="{l:Tr Reminder_EditorLead}" />
         <TextBlock Text="{l:Tr Reminder_EditorRepeat}" FontSize="13" Margin="0,14,0,4" />
         <ComboBox x:Name="RepeatBox" DisplayMemberPath="Label" SelectedValuePath="Value" AutomationProperties.Name="{l:Tr Reminder_EditorRepeat}" />
         <TextBlock x:Name="ErrorText" Foreground="#C42B1C" FontSize="12.5" Margin="0,10,0,0" TextWrapping="Wrap" Visibility="Collapsed" />

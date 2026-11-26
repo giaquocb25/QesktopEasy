@@ -17,6 +17,7 @@ namespace SimpleFences.Storage;
 [JsonSerializable(typeof(MoveRecord))]
 [JsonSerializable(typeof(Core.Widgets.NotesDocument))]
 [JsonSerializable(typeof(Core.Widgets.RemindersDocument))]
+[JsonSerializable(typeof(Core.Calendar.CalendarDocument))]
 [JsonSerializable(typeof(WeatherCacheFile))]
 [JsonSerializable(typeof(Core.Automation.SuggestionLog))]
 internal sealed partial class StorageJsonContext : JsonSerializerContext

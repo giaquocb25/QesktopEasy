@@ -12,11 +12,18 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <AssemblyTitle>Qesktop Easy</AssemblyTitle>
     <Description>Organize Windows desktop icons into boxes.</Description>
-    <TieredPGO>true</TieredPGO>
+    <!--
+      The published app is precompiled (ReadyToRun), so the JIT has little to do. Without tiered compilation that
+      precompiled code is kept instead of being recompiled in the background: measured 28% less CPU during startup
+      (1.87 s → 1.34 s) and slightly faster startup, same idle CPU and memory.
+    -->
+    <TieredCompilation>false</TieredCompilation>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
   </ItemGroup>
 
   <ItemGroup>

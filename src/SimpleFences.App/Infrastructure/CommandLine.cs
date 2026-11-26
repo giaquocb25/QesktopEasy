@@ -20,6 +20,9 @@ public enum StartupCommand
     /// <summary>Opens the Quick Actions panel (e.g. from a pinned shortcut).</summary>
     QuickActions,
 
+    /// <summary>Opens the file converter (Start menu shortcut, "Send to"); files after it are added.</summary>
+    Converter,
+
     /// <summary>Asks the running instance to save and quit (scripts, uninstall).</summary>
     Exit,
 
@@ -47,7 +50,7 @@ public enum StartupCommand
 
 /// <param name="Quiet">Install/uninstall without questions (uninstall then keeps the user's data).</param>
 /// <param name="NoLaunch">Install without starting the app afterwards.</param>
-public sealed record CommandLineOptions(StartupCommand Command, PixelPoint? Point = null, string? Directory = null, string? Second = null, bool Quiet = false, bool NoLaunch = false)
+public sealed record CommandLineOptions(StartupCommand Command, PixelPoint? Point = null, string? Directory = null, string? Second = null, bool Quiet = false, bool NoLaunch = false, IReadOnlyList<string>? Files = null)
 {
     public static CommandLineOptions Parse(IReadOnlyList<string> args, PixelPoint? cursor = null)
     {
@@ -72,6 +75,8 @@ public sealed record CommandLineOptions(StartupCommand Command, PixelPoint? Poin
                     return new(StartupCommand.Draw);
                 case "--quick-actions":
                     return new(StartupCommand.QuickActions);
+                case "--converter":
+                    return new(StartupCommand.Converter, Files: args.Skip(i + 1).Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToList());
                 case "--exit":
                     return new(StartupCommand.Exit);
                 case "--unregister":
@@ -99,6 +104,7 @@ public sealed record CommandLineOptions(StartupCommand Command, PixelPoint? Poin
         StartupCommand.Toggle => "toggle",
         StartupCommand.Draw => "draw",
         StartupCommand.QuickActions => "quick-actions",
+        StartupCommand.Converter => "converter" + string.Concat((Files ?? []).Select(f => "\u001F" + f)),
         StartupCommand.Exit => "exit",
         StartupCommand.Autostart => "autostart",
         _ => "show",
@@ -106,6 +112,12 @@ public sealed record CommandLineOptions(StartupCommand Command, PixelPoint? Poin
 
     public static CommandLineOptions FromPipeMessage(string message)
     {
+        if (message.StartsWith("converter", StringComparison.Ordinal))
+        {
+            // Paths can contain spaces: they are separated by the unit separator character.
+            return new(StartupCommand.Converter, Files: message.Split('\u001F').Skip(1).Where(p => p.Length > 0).ToList());
+        }
+
         var parts = message.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length == 0)
         {

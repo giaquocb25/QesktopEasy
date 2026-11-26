@@ -133,7 +133,14 @@ internal static class UiRenderer
         await RenderWidgetsAsync(directory, accent);
         await RenderAutomationAsync(directory, icons);
         await RenderDialogAsync(new PlacePickerWindow(new Core.Widgets.WeatherPlace("Đà Nẵng", 16.05, 108.21)), directory, "dialog-place.png", 0, 0);
-        await RenderDialogAsync(new ReminderEditorWindow("Họp nhóm dự án"), directory, "dialog-reminder.png", 0, 0);
+        await RenderDialogAsync(new ReminderEditorWindow("Họp nhóm dự án", DateTime.Today.AddDays(2), 15), directory, "dialog-reminder.png", 0, 0);
+        var converterHome = new ConverterViewModel();
+        converterHome.AcceptFiles([System.IO.Path.Combine(AppContext.BaseDirectory, "QesktopEasy.dll")]);
+        await RenderDialogAsync(new ConverterWindow(converterHome), directory, "converter-home.png", 980, 680);
+        var converterTool = new ConverterViewModel();
+        converterTool.OpenCommand.Execute(converterTool.Groups.SelectMany(g => g.Tools).First(t => t.Tool.Id == "split"));
+        await RenderDialogAsync(new ConverterWindow(converterTool), directory, "converter-tool.png", 980, 680);
+        await RenderConverterEditingAsync(directory);
 
         var onboardingVm = new OnboardingViewModel(GraphicsPreset.Medium, GraphicsPreset.Medium, ThemePreference.Dark, true, true, false, "Ctrl+Alt+D", "Ctrl+Alt+Q");
         var onboarding = new OnboardingWindow(onboardingVm);
@@ -264,6 +271,31 @@ internal static class UiRenderer
             new Core.Widgets.ReminderModel { Text = "Nộp tiền điện", DueAt = now.AddDays(1), Repeat = Core.Widgets.ReminderRepeat.Monthly },
         ]);
         reminders.NewText = "Đón con";
+        reminders.Update(
+        [
+            new Core.Widgets.ReminderModel { Text = "Uống thuốc", DueAt = now.AddHours(-3), MissedAt = now.AddHours(-3), Done = true },
+            new Core.Widgets.ReminderModel { Text = "Họp nhóm dự án", DueAt = now.AddMinutes(30), LeadMinutes = 15 },
+            new Core.Widgets.ReminderModel { Text = "Nộp tiền điện", DueAt = now.AddDays(1), Repeat = Core.Widgets.ReminderRepeat.Monthly },
+        ]);
+
+        var marks = new Core.Calendar.CalendarDocument();
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        marks.SetMark(today.AddDays(3), "blue", "Sinh nhật mẹ").Yearly = true;
+        marks.SetMark(today.AddDays(9), "green", "Họp phụ huynh");
+        var calendarGeneral = new CalendarWidgetViewModel(new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Calendar }, () => marks, () => Core.Calendar.Faith.General);
+        var calendarCatholic = new CalendarWidgetViewModel(new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Calendar }, () => marks, () => Core.Calendar.Faith.Catholic);
+        var calendarLarge = new CalendarWidgetViewModel(new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Calendar }, () => marks, () => Core.Calendar.Faith.General);
+        for (int i = 0; i < 3; i++)
+        {
+            calendarLarge.Calendar.NextCommand.Execute(null); // February 2027: Tết
+        }
+
+        var calendarBuddhist = new CalendarWidgetViewModel(new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Calendar }, () => marks, () => Core.Calendar.Faith.Buddhist);
+        var noteCalendar = new NoteWidgetViewModel(
+            new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Note, NoteId = "abcd5678", ShowCalendar = true },
+            new Core.Widgets.NoteModel { Text = "📅 Thứ Hai 10/11/2026: họp giao ban", Color = "green" }, host);
+        noteCalendar.SetCalendar(new MonthCalendarViewModel(() => marks, () => Core.Calendar.Faith.General) { ShowDetails = false });
+        var converter = new ConverterWidgetViewModel(new Core.Widgets.WidgetModel { Kind = Core.Widgets.WidgetKind.Converter }, host);
 
         var widgets = new (WidgetViewModel Vm, string File, double W, double H)[]
         {
@@ -271,6 +303,12 @@ internal static class UiRenderer
             (weather, "widget-weather.png", 300, 170),
             (note, "widget-note.png", 260, 230),
             (reminders, "widget-reminders.png", 300, 330),
+            (calendarGeneral, "widget-calendar.png", 320, 400),
+            (calendarLarge, "widget-calendar-large.png", 640, 660),
+            (calendarCatholic, "widget-calendar-catholic.png", 320, 400),
+            (calendarBuddhist, "widget-calendar-buddhist.png", 320, 400),
+            (noteCalendar, "widget-note-calendar.png", 270, 330),
+            (converter, "widget-converter.png", 210, 124),
         };
         foreach (var (vm, file, w, h) in widgets)
         {
@@ -290,6 +328,150 @@ internal static class UiRenderer
             Save(RenderElement(backdrop, null), Path.Combine(directory, file));
             window.Close();
         }
+    }
+
+    /// <summary>
+    /// The converter's page editor (split, merge, delete) and its previews (output pages, a recognized Word document and
+    /// table), on sample PDFs written to a temporary folder that is removed afterwards.
+    /// </summary>
+    private static async Task RenderConverterEditingAsync(string directory)
+    {
+        string samples = Path.Combine(Path.GetTempPath(), "QesktopEasy-render-" + Guid.NewGuid().ToString("N")[..6]);
+        Directory.CreateDirectory(samples);
+        try
+        {
+            PdfSharp.Fonts.GlobalFontSettings.UseWindowsFontsUnderWindows = true;
+            string report = SamplePdf(Path.Combine(samples, "Báo cáo quý 3.pdf"), 7, landscapeEvery: 4);
+            string annex = SamplePdf(Path.Combine(samples, "Phụ lục.pdf"), 2, landscapeEvery: 0);
+            string table = SampleTablePdf(Path.Combine(samples, "Bảng kê kinh phí.pdf"));
+
+            async Task Shot(string toolId, string[] files, Func<ConverterViewModel, Task> act, string file)
+            {
+                var vm = new ConverterViewModel();
+                vm.AcceptFiles(files);
+                var window = new ConverterWindow(vm);
+                vm.OpenCommand.Execute(vm.Groups.SelectMany(g => g.Tools).First(t => t.Tool.Id == toolId));
+                await ShowOffscreenAsync(window, 980, 680);
+                for (int i = 0; i < 100 && (vm.PageEditor is null && PageEditorViewModel.ModeFor(toolId) is not null || vm.PageEditor?.Pages.Any(p => p.Thumbnail is null) == true); i++)
+                {
+                    await Task.Delay(50);
+                }
+
+                await act(vm);
+                for (int i = 0; i < 200 && vm.IsBusy; i++)
+                {
+                    await Task.Delay(50);
+                }
+
+                if (vm.Preview is OutputPreviewViewModel output)
+                {
+                    for (int i = 0; i < 100 && (output.Selected?.IsLoading != false || output.Selected.Pages.Count == 0 && output.Selected.IsPdf); i++)
+                    {
+                        await Task.Delay(50);
+                    }
+                }
+
+                await Task.Delay(150);
+                await IdleAsync();
+                Save(RenderWindow(window), Path.Combine(directory, file));
+                window.Close();
+            }
+
+            await Shot("split", [report], vm =>
+            {
+                vm.PageEditor!.ToggleCutCommand.Execute(vm.PageEditor.Pages[2]);
+                vm.PageEditor.ToggleCutCommand.Execute(vm.PageEditor.Pages[4]);
+                return Task.CompletedTask;
+            }, "converter-split-editor.png");
+            await Shot("merge", [report, annex], vm =>
+            {
+                var pages = vm.PageEditor!.Pages;
+                vm.PageEditor.TurnRightCommand.Execute(pages[3]);
+                vm.PageEditor.MoveTo(pages[^1], pages[1]);
+                return Task.CompletedTask;
+            }, "converter-merge-editor.png");
+            await Shot("delete", [report], vm =>
+            {
+                vm.Pages = "2, 5-6";
+                return Task.CompletedTask;
+            }, "converter-delete-editor.png");
+            await Shot("watermark", [annex], async vm =>
+            {
+                vm.Text = "BẢN NHÁP";
+                await vm.ShowPreviewCommand.ExecuteAsync(null);
+            }, "converter-preview-output.png");
+            await Shot("ocr2word", [table], vm => vm.ShowPreviewCommand.ExecuteAsync(null), "converter-preview-word.png");
+            await Shot("ocr2excel", [table], vm => vm.ShowPreviewCommand.ExecuteAsync(null), "converter-preview-excel.png");
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(samples, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+        }
+    }
+
+    private static string SamplePdf(string path, int pages, int landscapeEvery)
+    {
+        using var doc = new PdfSharp.Pdf.PdfDocument();
+        var colors = new[] { PdfSharp.Drawing.XColors.SteelBlue, PdfSharp.Drawing.XColors.IndianRed, PdfSharp.Drawing.XColors.SeaGreen, PdfSharp.Drawing.XColors.DarkOrange };
+        for (int i = 1; i <= pages; i++)
+        {
+            var page = doc.AddPage();
+            if (landscapeEvery > 0 && i % landscapeEvery == 0)
+            {
+                page.Orientation = PdfSharp.PageOrientation.Landscape;
+            }
+
+            using var gfx = PdfSharp.Drawing.XGraphics.FromPdfPage(page);
+            var color = colors[(i - 1) % colors.Length];
+            gfx.DrawRectangle(new PdfSharp.Drawing.XSolidBrush(color), 40, 40, gfx.PageSize.Width - 80, 70);
+            gfx.DrawString(Path.GetFileNameWithoutExtension(path), new PdfSharp.Drawing.XFont("Arial", 22, PdfSharp.Drawing.XFontStyleEx.Bold), PdfSharp.Drawing.XBrushes.White, new PdfSharp.Drawing.XPoint(60, 85));
+            gfx.DrawString($"Trang {i}", new PdfSharp.Drawing.XFont("Arial", 64, PdfSharp.Drawing.XFontStyleEx.Bold), new PdfSharp.Drawing.XSolidBrush(color), new PdfSharp.Drawing.XPoint(60, 260));
+            for (int line = 0; line < 14; line++)
+            {
+                gfx.DrawRectangle(PdfSharp.Drawing.XBrushes.LightGray, 60, 320 + line * 26, (gfx.PageSize.Width - 120) * (line % 4 == 3 ? 0.6 : 1), 9);
+            }
+        }
+
+        doc.Save(path);
+        return path;
+    }
+
+    private static string SampleTablePdf(string path)
+    {
+        using var doc = new PdfSharp.Pdf.PdfDocument();
+        var page = doc.AddPage();
+        using (var gfx = PdfSharp.Drawing.XGraphics.FromPdfPage(page))
+        {
+            var bold = new PdfSharp.Drawing.XFont("Times New Roman", 13, PdfSharp.Drawing.XFontStyleEx.Bold);
+            var regular = new PdfSharp.Drawing.XFont("Times New Roman", 13);
+            void Center(string text, PdfSharp.Drawing.XFont font, double y) =>
+                gfx.DrawString(text, font, PdfSharp.Drawing.XBrushes.Black, new PdfSharp.Drawing.XRect(0, y, page.Width.Point, 20), PdfSharp.Drawing.XStringFormats.Center);
+            Center("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", bold, 50);
+            Center("Độc lập - Tự do - Hạnh phúc", bold, 70);
+            Center("BẢNG KÊ KINH PHÍ HỘI NGHỊ", new PdfSharp.Drawing.XFont("Times New Roman", 16, PdfSharp.Drawing.XFontStyleEx.Bold), 120);
+            gfx.DrawString("Kính gửi: Ban Giám đốc công ty. Phòng Hành chính xin báo cáo kinh phí tổ chức hội nghị tổng kết", regular, PdfSharp.Drawing.XBrushes.Black, new PdfSharp.Drawing.XPoint(72, 175));
+            gfx.DrawString("năm 2026 của các phòng ban như sau:", regular, PdfSharp.Drawing.XBrushes.Black, new PdfSharp.Drawing.XPoint(72, 193));
+            string[][] rows = [["STT", "Phòng ban", "Số người", "Kinh phí (đồng)"], ["1", "Kế toán", "12", "1.500.000"], ["2", "Kinh doanh", "25", "3.250.000"], ["3", "Kỹ thuật", "18", "2.100.000"], ["", "Tổng cộng", "55", "6.850.000"]];
+            double[] x = [72, 130, 300, 400];
+            for (int r = 0; r < rows.Length; r++)
+            {
+                for (int c = 0; c < rows[r].Length; c++)
+                {
+                    gfx.DrawString(rows[r][c], r == 0 || r == rows.Length - 1 ? bold : regular, PdfSharp.Drawing.XBrushes.Black, new PdfSharp.Drawing.XPoint(x[c], 240 + r * 24));
+                }
+            }
+
+            gfx.DrawString("Người lập bảng", bold, PdfSharp.Drawing.XBrushes.Black, new PdfSharp.Drawing.XPoint(400, 400));
+        }
+
+        doc.Save(path);
+        return path;
     }
 
     /// <summary>Quick Launcher, clean-up preview and a suggestion, with sample data (nothing is read from the real Desktop).</summary>
@@ -366,6 +548,14 @@ internal static class UiRenderer
         }
 
         public void ShowWidgetMenu(WidgetViewModel widget, Shell.Interop.POINT screenPoint)
+        {
+        }
+
+        public void ShowDayMenu(WidgetViewModel widget, CalendarDayViewModel day, Shell.Interop.POINT screenPoint)
+        {
+        }
+
+        public void OpenConverter(IReadOnlyList<string> files)
         {
         }
     }

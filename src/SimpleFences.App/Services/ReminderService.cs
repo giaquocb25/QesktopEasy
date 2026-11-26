@@ -69,15 +69,21 @@ public sealed class ReminderService : IDisposable
         _timer.Start();
     }
 
+    /// <summary>A reminder that goes off before the appointment says when the appointment is.</summary>
+    private static string WithTime(ReminderModel reminder) =>
+        reminder.LeadMinutes <= 0 ? reminder.Text
+            : reminder.Text + "\n" + Loc.F("Reminder_AtTime", reminder.EventAt.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentCulture),
+                Views.ReminderEditorWindow.LeadLabel(reminder.LeadMinutes));
+
     private void Announce(ReminderCheck result)
     {
         if (result.Fired.Count == 1)
         {
-            _notify(Loc.T("Reminder_Title"), result.Fired[0].Text);
+            _notify(Loc.T("Reminder_Title"), WithTime(result.Fired[0]));
         }
         else if (result.Fired.Count > 1)
         {
-            _notify(Loc.F("Reminder_TitleMany", result.Fired.Count), string.Join("\n", result.Fired.Take(4).Select(r => "• " + r.Text)));
+            _notify(Loc.F("Reminder_TitleMany", result.Fired.Count), string.Join("\n", result.Fired.Take(4).Select(r => "• " + WithTime(r))));
         }
 
         if (result.Missed.Count > 0)

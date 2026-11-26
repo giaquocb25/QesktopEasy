@@ -11,7 +11,7 @@ namespace SimpleFences.App.Infrastructure;
 /// </summary>
 public sealed class SingleInstance : IDisposable
 {
-    private const int MaxMessageLength = 256;
+    private const int MaxMessageLength = 32 * 1024; // the converter receives file paths
     private readonly Mutex _mutex;
     private CancellationTokenSource? _cts;
     private Task? _server;
@@ -61,9 +61,25 @@ public sealed class SingleInstance : IDisposable
                         PipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
                     await server.WaitForConnectionAsync(token).ConfigureAwait(false);
                     using var reader = new StreamReader(server);
+                    // One line; a single read may return only part of it (file lists for the converter are long).
                     var buffer = new char[MaxMessageLength];
-                    int read = await reader.ReadAsync(buffer.AsMemory(), token).ConfigureAwait(false);
-                    string message = new string(buffer, 0, read).Split('\n')[0].Trim();
+                    int total = 0;
+                    while (total < buffer.Length)
+                    {
+                        int read = await reader.ReadAsync(buffer.AsMemory(total), token).ConfigureAwait(false);
+                        if (read == 0)
+                        {
+                            break;
+                        }
+
+                        total += read;
+                        if (Array.IndexOf(buffer, '\n', total - read, read) >= 0)
+                        {
+                            break;
+                        }
+                    }
+
+                    string message = new string(buffer, 0, total).Split('\n')[0].Trim();
                     if (message.Length > 0)
                     {
                         onMessage(message);

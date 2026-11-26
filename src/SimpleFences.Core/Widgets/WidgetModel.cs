@@ -8,6 +8,8 @@ public enum WidgetKind
     Weather,
     Note,
     Reminders,
+    Calendar,
+    Converter,
 }
 
 public enum TemperatureUnit
@@ -39,7 +41,7 @@ public sealed class WidgetModel
     public bool IsHidden { get; set; }
 
     /// <summary>Stays visible in Focus mode: notes, reminders and the clock.</summary>
-    public static bool StaysInFocusMode(WidgetKind kind) => kind is WidgetKind.Note or WidgetKind.Reminders or WidgetKind.Clock;
+    public static bool StaysInFocusMode(WidgetKind kind) => kind is WidgetKind.Note or WidgetKind.Reminders or WidgetKind.Clock or WidgetKind.Calendar;
 
     // ---- Clock ---------------------------------------------------------------------------
     public bool ShowSeconds { get; set; }
@@ -50,6 +52,9 @@ public sealed class WidgetModel
 
     /// <summary>The note shown (notes.json); created with the widget.</summary>
     public string? NoteId { get; set; }
+
+    /// <summary>A note can show a small month calendar above its text (clicking a day writes the date into the note).</summary>
+    public bool ShowCalendar { get; set; }
 
     // ---- Weather -------------------------------------------------------------------------
     public WeatherPlace? Place { get; set; }
@@ -66,6 +71,8 @@ public sealed class WidgetModel
         WidgetKind.Clock => (260, 128),
         WidgetKind.Weather => (270, 160),
         WidgetKind.Note => (260, 230),
+        WidgetKind.Calendar => (320, 380),
+        WidgetKind.Converter => (200, 124),
         _ => (300, 300),
     };
 
@@ -74,6 +81,8 @@ public sealed class WidgetModel
         WidgetKind.Clock => (150, 70),
         WidgetKind.Weather => (180, 110),
         WidgetKind.Note => (150, 110),
+        WidgetKind.Calendar => (250, 290),
+        WidgetKind.Converter => (150, 90),
         _ => (220, 160),
     };
 }

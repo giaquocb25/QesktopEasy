@@ -22,6 +22,27 @@ public sealed class ReminderModel
 
     public ReminderRepeat Repeat { get; set; }
 
+    /// <summary>
+    /// Minutes between the reminder (<see cref="DueAt"/>) and the appointment itself: 0 = remind at the time, 15 =
+    /// remind a quarter of an hour before. The appointment time is <see cref="EventAt"/>.
+    /// </summary>
+    public int LeadMinutes { get; set; }
+
+    /// <summary>
+    /// Day of the month a monthly reminder is for (0 = the day of <see cref="EventAt"/>). Kept so that "every month on the
+    /// 31st" is on the 30th in April and back on the 31st in May, instead of drifting to the 28th after February.
+    /// </summary>
+    public int MonthDay { get; set; }
+
+    /// <summary>When the appointment is (the reminder goes off <see cref="LeadMinutes"/> earlier).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public DateTimeOffset EventAt => DueAt.AddMinutes(LeadMinutes);
+
+    /// <summary>Lead times offered in the editor and in Settings (minutes).</summary>
+    public static readonly IReadOnlyList<int> LeadChoices = [0, 5, 10, 15, 30, 60, 120, 1440];
+
+    public const int MaxLeadMinutes = 7 * 24 * 60;
+
     /// <summary>A one-time reminder that has gone off (or was missed).</summary>
     public bool Done { get; set; }
 
@@ -62,10 +83,22 @@ public sealed class RemindersDocument
                 fixes.Add("reminder too long");
             }
 
+            if (reminder.LeadMinutes is < 0 or > ReminderModel.MaxLeadMinutes)
+            {
+                reminder.LeadMinutes = Math.Clamp(reminder.LeadMinutes, 0, ReminderModel.MaxLeadMinutes);
+                fixes.Add("reminder lead time");
+            }
+
             if (!Enum.IsDefined(reminder.Repeat))
             {
                 reminder.Repeat = ReminderRepeat.None;
                 fixes.Add("reminder repeat");
+            }
+
+            if (reminder.MonthDay is < 0 or > 31)
+            {
+                reminder.MonthDay = 0;
+                fixes.Add("reminder day of month");
             }
         }
 
@@ -95,18 +128,45 @@ public static class ReminderSchedule
     public static readonly TimeSpan Grace = TimeSpan.FromMinutes(2);
 
     /// <summary>The occurrence after <paramref name="due"/> (calendar arithmetic in local time).</summary>
-    public static DateTimeOffset Next(DateTimeOffset due, ReminderRepeat repeat)
+    /// <param name="monthDay">For monthly repeats: the day of the month it is for (0 = the day of <paramref name="due"/>).</param>
+    public static DateTimeOffset Next(DateTimeOffset due, ReminderRepeat repeat, int monthDay = 0)
     {
         var local = due.ToLocalTime().DateTime;
         var next = repeat switch
         {
             ReminderRepeat.Daily => local.AddDays(1),
             ReminderRepeat.Weekly => local.AddDays(7),
-            ReminderRepeat.Monthly => local.AddMonths(1),
+            ReminderRepeat.Monthly => NextMonth(local, monthDay),
             ReminderRepeat.Weekdays => NextWeekday(local),
             _ => local,
         };
         return new DateTimeOffset(DateTime.SpecifyKind(next, DateTimeKind.Unspecified), TimeZoneInfo.Local.GetUtcOffset(next));
+    }
+
+    /// <summary>
+    /// When <paramref name="reminder"/> goes off next after <paramref name="now"/> (after its current time when
+    /// <paramref name="now"/> is null). Repeats follow the appointment, not the reminder: "weekdays at 9:00, remind a day
+    /// before" goes off Sunday to Thursday.
+    /// </summary>
+    public static DateTimeOffset NextDue(ReminderModel reminder, DateTimeOffset? now = null)
+    {
+        if (reminder.Repeat == ReminderRepeat.None)
+        {
+            return reminder.DueAt;
+        }
+
+        var appointment = reminder.EventAt;
+        var limit = now ?? reminder.DueAt;
+        for (int guard = 0; guard < 5000; guard++)
+        {
+            appointment = Next(appointment, reminder.Repeat, reminder.MonthDay);
+            if (appointment.AddMinutes(-reminder.LeadMinutes) > limit)
+            {
+                break;
+            }
+        }
+
+        return appointment.AddMinutes(-reminder.LeadMinutes);
     }
 
     /// <summary>First occurrence strictly after <paramref name="now"/>.</summary>
@@ -156,7 +216,7 @@ public static class ReminderSchedule
             }
             else
             {
-                reminder.DueAt = NextAfter(reminder.DueAt, reminder.Repeat, now);
+                reminder.DueAt = NextDue(reminder, now);
             }
         }
 
@@ -219,6 +279,18 @@ public static class ReminderSchedule
 
     private static DateTimeOffset Truncate(DateTimeOffset value) =>
         new(value.Year, value.Month, value.Day, value.Hour, value.Minute, 0, value.Offset);
+
+    private static DateTime NextMonth(DateTime local, int monthDay)
+    {
+        var next = local.AddMonths(1);
+        if (monthDay is < 1 or > 31)
+        {
+            return next;
+        }
+
+        int day = Math.Min(monthDay, DateTime.DaysInMonth(next.Year, next.Month));
+        return new DateTime(next.Year, next.Month, day) + local.TimeOfDay;
+    }
 
     private static DateTime NextWeekday(DateTime local)
     {

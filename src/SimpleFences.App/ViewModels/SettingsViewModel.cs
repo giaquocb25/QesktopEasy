@@ -22,6 +22,12 @@ public enum SettingsChange
     Language,
     Graphics,
 
+    /// <summary>Box folder in Quick Access (Open/Save dialogs).</summary>
+    FileDialogs,
+
+    /// <summary>Calendar faith, holiday announcements, default reminder lead time.</summary>
+    Calendar,
+
     /// <summary>Weather place or temperature unit.</summary>
     Weather,
 
@@ -508,6 +514,39 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public string WeatherPlaceText => Settings.WeatherPlace?.Name ?? Loc.T("Widgets_WeatherPlaceNone");
 
+    // ---- Calendar ------------------------------------------------------------------------------
+
+    public IReadOnlyList<Option<Core.Calendar.Faith>> FaithOptions { get; } = Enum.GetValues<Core.Calendar.Faith>()
+        .Select(f => new Option<Core.Calendar.Faith>(f, Loc.T("Calendar_Faith_" + f))).ToList();
+
+    /// <summary>Solar only + Christian feasts, or solar + lunar + the faith's days. Vietnamese holidays for everyone.</summary>
+    public Core.Calendar.Faith CalendarFaith
+    {
+        get => Settings.CalendarFaith;
+        set
+        {
+            Update(value, Settings.CalendarFaith, v => Settings.CalendarFaith = v, SettingsChange.Calendar);
+            OnPropertyChanged(nameof(CalendarFaithDescription));
+        }
+    }
+
+    public string CalendarFaithDescription => Loc.T("Calendar_FaithDesc_" + Settings.CalendarFaith);
+
+    public bool CalendarAnnouncements
+    {
+        get => Settings.CalendarAnnouncements;
+        set => Update(value, Settings.CalendarAnnouncements, v => Settings.CalendarAnnouncements = v, SettingsChange.Calendar);
+    }
+
+    public IReadOnlyList<Option<int>> LeadOptions { get; } = Core.Widgets.ReminderModel.LeadChoices
+        .Select(m => new Option<int>(m, Views.ReminderEditorWindow.LeadLabel(m))).ToList();
+
+    public int DefaultReminderLeadMinutes
+    {
+        get => Settings.DefaultReminderLeadMinutes;
+        set => Update(value, Settings.DefaultReminderLeadMinutes, v => Settings.DefaultReminderLeadMinutes = v, SettingsChange.Other);
+    }
+
     public Core.Widgets.TemperatureUnit TemperatureUnit
     {
         get => Settings.TemperatureUnit;
@@ -827,6 +866,13 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>Box folder pinned to Quick Access, so box files can be picked in Open/Save dialogs.</summary>
+    public bool ShowBoxesInFileDialogs
+    {
+        get => Settings.ShowBoxesInFileDialogs;
+        set => Update(value, Settings.ShowBoxesInFileDialogs, v => Settings.ShowBoxesInFileDialogs = v, SettingsChange.FileDialogs);
+    }
+
     /// <summary>Also hide Public Desktop items (administrator approval each time).</summary>
     public bool HidePublicItems
     {
@@ -973,6 +1019,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                 Settings.ExpandCollapsedOnHover = defaults.ExpandCollapsedOnHover;
                 Settings.DesktopDropAction = defaults.DesktopDropAction;
                 Settings.HideOnDesktop = defaults.HideOnDesktop;
+                Settings.ShowBoxesInFileDialogs = defaults.ShowBoxesInFileDialogs;
                 Settings.ConfirmBulkThreshold = defaults.ConfirmBulkThreshold;
                 Settings.SnapToGrid = defaults.SnapToGrid;
                 Settings.GridSize = defaults.GridSize;
@@ -1149,6 +1196,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _host.OnSettingsChanged(SettingsChange.DesktopMenu);
         _host.OnSettingsChanged(SettingsChange.HideMode);
         _host.OnSettingsChanged(SettingsChange.Hotkey);
+        _host.OnSettingsChanged(SettingsChange.FileDialogs);
         RefreshFromConfig();
     }
 

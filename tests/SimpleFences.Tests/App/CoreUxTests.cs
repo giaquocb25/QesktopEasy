@@ -43,6 +43,17 @@ public sealed class SettingsNavigationTests
         Assert.Equal(StartupCommand.QuickActions, options.Command);
         Assert.Equal(StartupCommand.QuickActions, CommandLineOptions.FromPipeMessage(options.ToPipeMessage()).Command);
     }
+
+    [Fact]
+    public void ConverterCommand_CarriesFilesWithSpacesThroughThePipe()
+    {
+        var options = CommandLineOptions.Parse(["--converter", @"C:\My Files\a b.pdf", @"D:\x.png"]);
+        var received = CommandLineOptions.FromPipeMessage(options.ToPipeMessage());
+
+        Assert.Equal(StartupCommand.Converter, received.Command);
+        Assert.Equal([@"C:\My Files\a b.pdf", @"D:\x.png"], received.Files);
+        Assert.Empty(CommandLineOptions.FromPipeMessage(CommandLineOptions.Parse(["--converter"]).ToPipeMessage()).Files!);
+    }
 }
 
 public sealed class OnboardingTests

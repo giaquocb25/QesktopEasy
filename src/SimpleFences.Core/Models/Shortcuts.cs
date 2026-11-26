@@ -9,8 +9,9 @@ public static class ShortcutActions
     public const string Focus = "focus-mode";
     public const string Screenshot = "screenshot";
     public const string ScreenRecord = "screen-record";
+    public const string Converter = "converter";
 
-    public static IReadOnlyList<string> All { get; } = [ToggleBoxes, QuickActions, Launcher, Focus, Screenshot, ScreenRecord];
+    public static IReadOnlyList<string> All { get; } = [ToggleBoxes, QuickActions, Launcher, Converter, Focus, Screenshot, ScreenRecord];
 
     public static HotkeySetting Get(GlobalSettings settings, string action) => action switch
     {
@@ -20,6 +21,7 @@ public static class ShortcutActions
         Focus => settings.FocusHotkey,
         Screenshot => settings.ScreenshotHotkey,
         ScreenRecord => settings.RecordHotkey,
+        Converter => settings.ConverterHotkey,
         _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
     };
 
@@ -45,6 +47,9 @@ public static class ShortcutActions
             case ScreenRecord:
                 settings.RecordHotkey = hotkey;
                 break;
+            case Converter:
+                settings.ConverterHotkey = hotkey;
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(action), action, null);
         }
@@ -55,6 +60,7 @@ public static class ShortcutActions
         ToggleBoxes => new HotkeySetting(),                    // Ctrl+Alt+D
         QuickActions => new HotkeySetting { Key = "Q" },      // Ctrl+Alt+Q
         Launcher => new HotkeySetting { Key = "Space" },      // Ctrl+Alt+Space
+        Converter => new HotkeySetting { Key = "C" },          // Ctrl+Alt+C
         Focus or Screenshot or ScreenRecord => new HotkeySetting { Control = false, Alt = false, Key = string.Empty }, // off until the user picks one
         _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
     };
